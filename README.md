@@ -17,8 +17,15 @@
 | 🔄 **Self-Healing Backend** | API down? App auto-probes mirrors, switches to a working backend, falls back to HTML scrape — zero user action |
 | 📦 **Endless Scroll** | Home & Search grids auto-append next page so rows always complete — no empty last row |
 | 📜 **Recent Searches** | Tap to re-run, swipe to remove, clear all |
-| ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, Developer Support email |
+| ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, App Fetcher, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
 | 📱 **Update Notifier** | Checks GitHub releases on app start; center popup with "Update Now" when new version available |
+| 🧭 **Discover Hub** | Trending, Top Rated, Genres, Languages, Years and handpicked Collections — powered by the live backend search |
+| 📥 **App Fetcher & Offline Cache** | Background catalog sync for every provider, on-disk snapshots with offline fallback, Wi-Fi-only sync, manual sync and cache size/clear controls |
+| 🕘 **History & Continue Watching** | Full 200-title history page with Continue Watching progress bars and recent titles |
+| 🔔 **Notifications Center** | Update alerts, fetcher new-title notices, mark-all-read and clear |
+| 🎬 **Pro Player Controls** | Sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
+| 🔐 **Privacy Controls** | 4-digit PIN App Lock (re-locks after background), mature-content filter, onboarding, Help/FAQ/Changelog, title request & bug report email |
+| 🔗 **Deep Links & Share** | Share titles with `aplex://watch` deep links; offline banner + saved catalog fallback |
 
 ---
 
@@ -26,7 +33,8 @@
 
 | Version | APK | Date |
 |---------|-----|------|
-| **1.2.2** (build 5) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.2/Aplex.apk) | 23 Dec 2026 |
+| **1.3.0** (build 6) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.3.0/Aplex.apk) | 23 Dec 2026 |
+| 1.2.2 (build 5) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.2/Aplex.apk) | 23 Dec 2026 |
 | 1.2.1 (build 4) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.1/Aplex.apk) | 23 Dec 2026 |
 | 1.2.0 (build 3) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.0/Aplex.apk) | 23 Dec 2026 |
 | 1.1.0 (build 2) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.1.0/Aplex.apk) | 23 Dec 2026 |
