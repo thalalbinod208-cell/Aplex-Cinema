@@ -29,6 +29,7 @@
 | 🌌 **Cinematic UI/UX** | Living aurora backdrop, Ken Burns hero/detail motion, animated hero progress, pull-to-refresh, richer poster badges & resume bars |
 | ♿ **Appearance & Accessibility** | 4 text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
 | 🎭 **Mood Discovery & Voice Search** | Explore-by-mood chips + Surprise Me picker, microphone voice search, popular-search chips |
+| 🧭 **Unified Discover** | Search + Browse (Trending, Top Rated, Genres, Languages, Years, Collections) merged into one tab; top-bar menu icon removed |
 
 ---
 
@@ -36,7 +37,8 @@
 
 | Version | APK | Date |
 |---------|-----|------|
-| **1.4.0** (build 7) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.0/Aplex.apk) | 23 Dec 2026 |
+| **1.4.1** (build 8) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.1/Aplex.apk) | 23 Dec 2026 |
+| 1.4.0 (build 7) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.0/Aplex.apk) | 23 Dec 2026 |
 | 1.3.0 (build 6) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.3.0/Aplex.apk) | 23 Dec 2026 |
 | 1.2.2 (build 5) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.2/Aplex.apk) | 23 Dec 2026 |
 | 1.2.1 (build 4) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.1/Aplex.apk) | 23 Dec 2026 |
