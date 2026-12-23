@@ -30,7 +30,7 @@
 | ♿ **Appearance & Accessibility** | 4 text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
 | 🎭 **Mood Discovery & Voice Search** | Explore-by-mood chips + Surprise Me picker, microphone voice search, popular-search chips |
 | 🧭 **Unified Discover** | Search + Browse (Trending, Top Rated, Genres, Languages, Years, Collections) merged into one tab; live pull-to-refresh; Back returns to idle feed |
-| ☁️ **Aplex Cloud** | Optional account sync for watchlist, history, resume positions and settings; restore and sign-out controls; server notifications in the Bell |
+| ☁️ **Aplex Cloud** | Optional account sync for watchlist, history, resume positions and settings; cloud backups, restore, delete account and server notifications |
 | 🔔 **Top Bar & Notifications** | Clean header with logo, Notifications bell (unread badge) and Shield/Refresh — hidden swipe drawer removed |
 
 ---
@@ -39,7 +39,8 @@
 
 | Version | APK | Date |
 |---------|-----|------|
-| **1.7.0** (build 11) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.7.0/Aplex.apk) | 23 Dec 2026 |
+| **1.8.0** (build 12) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.8.0/Aplex.apk) | 23 Dec 2026 |
+| 1.7.0 (build 11) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.7.0/Aplex.apk) | 23 Dec 2026 |
 | 1.6.0 (build 10) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.6.0/Aplex.apk) | 23 Dec 2026 |
 | 1.5.0 (build 9) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.5.0/Aplex.apk) | 23 Dec 2026 |
 | 1.4.1 (build 8) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.1/Aplex.apk) | 23 Dec 2026 |
