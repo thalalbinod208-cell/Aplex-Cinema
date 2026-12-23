@@ -17,10 +17,10 @@
 | 🔄 **Self-Healing Backend** | API down? App auto-probes mirrors, switches to a working backend, falls back to HTML scrape — zero user action |
 | 📦 **Endless Scroll** | Home & Search grids auto-append next page so rows always complete — no empty last row |
 | 📜 **Recent Searches** | Tap to re-run, swipe to remove, clear all |
-| ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, App Fetcher, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
+| ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, Offline Catalog Sync, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
 | 📱 **Update Notifier** | Checks GitHub releases on app start; center popup with "Update Now" when new version available |
 | 🧭 **Discover Hub** | Trending, Top Rated, Genres, Languages, Years and handpicked Collections — powered by the live backend search |
-| 📥 **App Fetcher & Offline Cache** | Background catalog sync for every provider, on-disk snapshots with offline fallback, Wi-Fi-only sync, manual sync and cache size/clear controls |
+| 📥 **Offline Catalog Sync** | Background catalog sync for every provider, on-disk snapshots with offline fallback, Wi-Fi-only sync, manual sync and cache size/clear controls |
 | 🕘 **History & Continue Watching** | Full 200-title history page with Continue Watching progress bars and recent titles |
 | 🔔 **Notifications Center** | Update alerts, fetcher new-title notices, mark-all-read and clear |
 | 🎬 **Pro Player Controls** | Sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
@@ -29,7 +29,8 @@
 | 🌌 **Cinematic UI/UX** | Living aurora backdrop, Ken Burns hero/detail motion, animated hero progress, pull-to-refresh, richer poster badges & resume bars |
 | ♿ **Appearance & Accessibility** | 4 text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
 | 🎭 **Mood Discovery & Voice Search** | Explore-by-mood chips + Surprise Me picker, microphone voice search, popular-search chips |
-| 🧭 **Unified Discover** | Search + Browse (Trending, Top Rated, Genres, Languages, Years, Collections) merged into one tab; top-bar menu icon removed |
+| 🧭 **Unified Discover** | Search + Browse (Trending, Top Rated, Genres, Languages, Years, Collections) merged into one tab; live pull-to-refresh; Back returns to idle feed |
+| 🔔 **Top Bar & Notifications** | Clean header with logo, Notifications bell (unread badge) and Shield/Refresh — hidden swipe drawer removed |
 
 ---
 
@@ -37,7 +38,8 @@
 
 | Version | APK | Date |
 |---------|-----|------|
-| **1.4.1** (build 8) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.1/Aplex.apk) | 23 Dec 2026 |
+| **1.5.0** (build 9) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.5.0/Aplex.apk) | 23 Dec 2026 |
+| 1.4.1 (build 8) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.1/Aplex.apk) | 23 Dec 2026 |
 | 1.4.0 (build 7) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.0/Aplex.apk) | 23 Dec 2026 |
 | 1.3.0 (build 6) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.3.0/Aplex.apk) | 23 Dec 2026 |
 | 1.2.2 (build 5) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.2/Aplex.apk) | 23 Dec 2026 |
