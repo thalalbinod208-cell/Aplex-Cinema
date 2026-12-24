@@ -17,12 +17,12 @@
 | 🔄 **Self-Healing Backend** | API down? App auto-probes mirrors, switches to a working backend, falls back to HTML scrape — zero user action |
 | 📦 **Endless Scroll** | Home & Search grids auto-append next page so rows always complete — no empty last row |
 | 📜 **Recent Searches** | Tap to re-run, swipe to remove, clear all |
-| ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, Offline Catalog Sync, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
+| ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, advanced Offline Catalog Sync, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
 | 📱 **Update Notifier** | Checks GitHub releases on app start; center popup with "Update Now" when new version available |
 | 🧭 **Discover Hub** | Trending, Top Rated, Genres, Languages, Years and handpicked Collections — powered by the live backend search |
-| 📥 **Offline Catalog Sync** | Background catalog sync for every provider, on-disk snapshots with offline fallback, Wi-Fi-only sync, manual sync and cache size/clear controls |
+| 📥 **Offline Catalog Sync** | On-device sync engine for all 10 providers — live per-provider progress chips, saved offline title counts, new-title deltas, automatic retry of failed providers, single-flight dedupe, Wi-Fi-only enforcement, on-disk snapshots with offline fallback, manual Sync Now and cache clear/reset |
 | 🕘 **History & Continue Watching** | Full 200-title history page with Continue Watching progress bars and recent titles |
-| 🔔 **Notifications Center** | Update alerts, fetcher new-title notices, mark-all-read and clear |
+| 📜 **Help, FAQ & Changelog** | Fast Liquid Glass popup with support email, title requests, bug reports, expandable FAQs and full version history |
 | 🎬 **Pro Player Controls** | Sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
 | 🔐 **Privacy Controls** | 4-digit PIN App Lock (re-locks after background), mature-content filter, onboarding, Help/FAQ/Changelog, title request & bug report email |
 | 🔗 **Deep Links & Share** | Share titles with `aplex://watch` deep links; offline banner + saved catalog fallback |
@@ -30,8 +30,8 @@
 | ♿ **Appearance & Accessibility** | 4 text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
 | 🎭 **Mood Discovery & Voice Search** | Explore-by-mood chips + Surprise Me picker, microphone voice search, popular-search chips |
 | 🧭 **Unified Discover** | Search + Browse (Trending, Top Rated, Genres, Languages, Years, Collections) merged into one tab; live pull-to-refresh; Back returns to idle feed |
-| ☁️ **Aplex Cloud** | Optional account sync for watchlist, history, resume positions and settings; cloud backups, restore, delete account and server notifications |
-| 🔔 **Top Bar & Notifications** | Clean header with logo, Notifications bell (unread badge) and Shield/Refresh — hidden swipe drawer removed |
+| ☁️ **Aplex Cloud** | Optional account sync for watchlist, history, resume positions and settings; cloud backups, restore and delete account |
+| 🎯 **Clean Top Bar** | Centered Aplex logo only — no bell, no shield/refresh clutter; navigation stays in the bottom bar or side rail |
 
 ---
 
@@ -39,6 +39,7 @@
 
 | Version | APK | Date |
 |---------|-----|------|
+| **1.12.0** (build 16) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.12.0/Aplex.apk) | 24 Dec 2026 |
 | **1.11.0** (build 15) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.11.0/Aplex.apk) | 24 Dec 2026 |
 | 1.10.0 (build 14) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.10.0/Aplex.apk) | 24 Dec 2026 |
 | 1.9.0 (build 13) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.9.0/Aplex.apk) | 24 Dec 2026 |
