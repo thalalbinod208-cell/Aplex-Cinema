@@ -10,7 +10,7 @@
 
 | Feature | Description |
 |---------|-------------|
-| 🔍 **Smart Search** | Type anything — auto-corrects spelling, shows poster suggestions while typing, learns from your catalog |
+| 🔍 **Smart Search** | Search bar right on Home and Search — live backend `/api/search.php` results with mirror retry, auto-correct spelling, poster suggestions while typing and catalog learning — never fake homepage results |
 | 🤖 **In-Built AI** | "AI Picks For You" (Home), "More Like This" (Detail), smart Continue Watching order — all learned on-device |
 | 🔁 **Resume Playback** | Back out of a movie, reopen later → continues exactly where you left off |
 | 🛡️ **Zero-Ad Shield V2** | Blocks ad networks, fetch/XHR/beacon/WebSocket calls, pop-unders, casino/push ads, Telegram links, APK downloads — MutationObserver instant sweep |
@@ -19,8 +19,9 @@
 | 📜 **Recent Searches** | Tap to re-run, swipe to remove, clear all |
 | ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, advanced Offline Catalog Sync, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
 | 📱 **Update Notifier** | Checks GitHub releases on app start; center popup with "Update Now" when new version available |
-| 🧭 **Discover Hub** | Trending, Top Rated, Genres, Languages, Years and handpicked Collections — powered by the live backend search |
-| 📥 **Offline Catalog Sync** | On-device sync engine for all 10 providers — live per-provider progress chips, saved offline title counts, new-title deltas, automatic retry of failed providers, single-flight dedupe, Wi-Fi-only enforcement, on-disk snapshots with offline fallback, manual Sync Now and cache clear/reset |
+| 🧭 **Discover Hub & Categories** | Live **Categories** tab with all 16 backend providers/filters (Latest, All, Netflix, Prime Video, JioHotstar, ZEE5, Hollywood, Bollywood, Korean, South, Web Series, Movies, Hindi, English, Tamil, Telugu) with chips, pagination, offline snapshots plus Trending, Top Rated, Genres, Languages, Years and Collections |
+| 📥 **Offline Catalog Sync** | On-device sync engine for all 16 backend category/filter URLs A–Z plus gentle background prefetch — live per-provider progress chips, saved offline title counts, new-title deltas, automatic retry of failed providers, single-flight dedupe, Wi-Fi-only enforcement, on-disk snapshots with offline fallback, manual Sync Now and cache clear/reset |
+| ⏳ **Loading & Splash Polish** | Day/night/Android 12+ branded splash, orbital loaders for search, categories, sync, cloud backup/auth, cache calculation & clear, Watchlist/History loading cards, shimmer poster skeletons and hero/detail image loading spinners |
 | 🕘 **History & Continue Watching** | Full 200-title history page with Continue Watching progress bars and recent titles |
 | 📜 **Help, FAQ & Changelog** | Fast Liquid Glass popup with support email, title requests, bug reports, expandable FAQs and full version history |
 | 🎬 **Pro Player Controls** | Sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
@@ -39,6 +40,7 @@
 
 | Version | APK | Date |
 |---------|-----|------|
+| **1.14.0** (build 20) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.14.0/Aplex.apk) | 24 Dec 2026 |
 | **1.13.0** (build 19) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.13.0/Aplex.apk) | 24 Dec 2026 |
 | **1.12.2** (build 18) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.12.2/Aplex.apk) | 24 Dec 2026 |
 | **1.12.1** (build 17) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.12.1/Aplex.apk) | 24 Dec 2026 |
