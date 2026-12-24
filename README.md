@@ -2,7 +2,7 @@
 
 **Offline-first, AI-powered movie & series browser with zero-ad playback.**
 
-> No account needed • No tracking • Runs entirely on your device
+> No account needed • Optional Aplex Cloud sync • No tracking/ads SDKs • On-device playback
 
 ---
 
@@ -40,6 +40,7 @@
 
 | Version | APK | Date |
 |---------|-----|------|
+| **1.15.3** (build 24) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.3/Aplex.apk) | 24 Dec 2026 |
 | **1.15.2** (build 23) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.2/Aplex.apk) | 24 Dec 2026 |
 | **1.15.1** (build 22) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.1/Aplex.apk) | 24 Dec 2026 |
 | **1.15.0** (build 21) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.0/Aplex.apk) | 24 Dec 2026 |
@@ -69,11 +70,15 @@
 
 ## 🔐 Privacy & Security
 
-- **No network calls for analytics/tracking** — only catalog/media fetches
-- **All AI runs offline** — your watch history never leaves the device
-- **Encrypted Room database** (SQLCipher) for watchlist/history
-- **Network Security Config** enforces HTTPS, pins no certs (public catalog)
-- **WebView locked down** — no file access, no JS-to-Java bridge except player telemetry
+- **No analytics or advertising SDKs** — network calls are for catalog/media pages, GitHub update checks, and (only when signed in) optional Aplex Cloud auth/sync
+- **On-device AI** — recommendations and search correction run locally; watchlist/history/resume data stay in private app storage unless you opt into Aplex Cloud sync or backup
+- **Room database in private app storage** — Android cloud backup and device transfer are disabled (`allowBackup=false`); database files are not SQLCipher-encrypted
+- **Network security config** — HTTPS enforced, with cleartext allowed only for media CDN domains (`*.cloudfront.net`, `*.akamaized.net`); system CAs only, no cert pinning
+- **WebView locked down** — file/content access disabled, Safe Browsing enabled, minimal JS bridge for player telemetry; stream interception only for safe public hosts
+- **Safe URL guards** — deep links, detail pages, update APK/release links, and playback promotion reject private/localhost, credentialed, and untrusted hosts
+- **App Lock** — 4-digit PIN stored as salted PBKDF2-HMAC-SHA1 (120k iterations) with persistent brute-force throttle; legacy SHA-256 PINs upgrade on verify
+- **Optional Aplex Cloud** — email/password auth via Neon Auth, sync data in Neon Postgres; sign out or delete your account and cloud data in Settings
+- **Permissions** — `INTERNET`, `ACCESS_NETWORK_STATE`, and `REQUEST_INSTALL_PACKAGES` (only for in-app update installation); no storage, contacts, or location permissions
 
 ---
 
