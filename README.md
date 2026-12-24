@@ -39,7 +39,8 @@
 
 | Version | APK | Date |
 |---------|-----|------|
-| **1.10.0** (build 14) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.10.0/Aplex.apk) | 24 Dec 2026 |
+| **1.11.0** (build 15) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.11.0/Aplex.apk) | 24 Dec 2026 |
+| 1.10.0 (build 14) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.10.0/Aplex.apk) | 24 Dec 2026 |
 | 1.9.0 (build 13) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.9.0/Aplex.apk) | 24 Dec 2026 |
 | 1.8.0 (build 12) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.8.0/Aplex.apk) | 23 Dec 2026 |
 | 1.7.0 (build 11) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.7.0/Aplex.apk) | 23 Dec 2026 |
