@@ -1,0 +1,158 @@
+# Aplex Cinema — Product Requirements (PRD)
+
+**Package:** `com.aplex` · **Current source version:** 1.15.12 (code 33) ·
+**Platform:** Android (minSdk 24)
+
+## 1. Product summary
+
+Aplex Cinema is an offline-first movie/series browser and player. It does not
+host media; it browses catalogs from approved provider mirrors, opens detail
+pages, and plays streams through a hardened in-app player (direct HLS/MKV/MP4
+or a restricted WebView for embed pages). No account is required. Optional
+Aplex Cloud sync is opt-in.
+
+## 2. Goals
+
+- Fast, complete-feeling browsing: endless grids, complete poster rows, no
+  half-hidden cards at rest.
+- A readable cinematic UI: opaque dark app background, Liquid Glass surfaces,
+  and purposeful chrome that never hides content unintentionally.
+- Reliable playback: range/redirect-safe HLS, explicit play/pause state,
+  buffering UI that never overlaps transport controls.
+- Privacy by default: local-first data, safe URL guards, optional cloud only
+  after sign-in, no ads/tracking SDKs.
+
+## 3. Non-goals
+
+- Hosting, uploading or proxying media files.
+- Account creation during onboarding.
+- Publishing or signing releases from ordinary build commands; release is a
+  separate, explicit operation (see `BUILD.md`).
+
+## 4. Users and journeys
+
+1. **Discover** — open Home, swipe providers (Latest, All, Netflix, Prime,
+   Hotstar, …), hero carousel auto-plays only while visible and idle.
+2. **Browse/Search** — search with hints, correction, voice input; Discover
+   tabs (Categories, Trending, Top Rated, Collections) with pull-to-refresh.
+3. **Detail** — backdrop, synopsis, cast, episodes, servers, recommendations;
+   bookmark, share, trailer.
+4. **Play** — resume position, quality/audio/subtitle/speed/aspect, seek,
+   gestures (brightness/volume, double-tap ±10s), lock controls, sleep timer,
+   next-episode autoplay, PiP, external open.
+5. **Library** — Watchlist and History/Continue Watching with progress bars.
+6. **Settings** — ad shield, promo-popup hiding, offline catalog sync,
+   playback defaults, privacy/App Lock, cloud, cache, appearance.
+
+## 5. Layout requirements (verified in source)
+
+### 5.1 Scrolling header — all main pages
+
+The top header is part of scrollable content and scrolls fully away when the
+user scrolls up:
+
+- Home: logo top bar + provider strip are the first grid item.
+- Discover/Search: logo top bar + search bar are the first grid item.
+- Watchlist: logo top bar is the first grid item.
+- Settings: logo top bar is inside the vertically scrolling column.
+- History: page header is the first grid item.
+- Detail: backdrop header (back/share) scrolls with the `LazyColumn`.
+
+Dialogs (Legal, Help) keep a fixed dialog header by design; their bodies
+scroll.
+
+### 5.2 Bottom dock
+
+- Floating glass dock (Home, Discover, Watchlist, Settings) overlays the
+  bottom with system-bar padding.
+- Screen content is padded above the dock on phones so posters, captions and
+  controls are fully reachable; the dock itself is translucent Liquid Glass
+  over the opaque app background (no wallpaper shows through).
+
+### 5.3 Movie cards
+
+- Poster cards show complete title/subtitle text under the poster; grids
+  auto-append near the bottom so rows stay complete.
+- Header scroll-away (5.1) removes the fixed header that previously cut the
+  first visible row.
+
+### 5.4 Player HUD (narrow phones)
+
+- One compact row fits Quality, Audio, Captions (CC), Speed and highlighted
+  Lock; More/Lock stay pinned while the primary strip can scroll only if a
+  very large system font scale needs it.
+- Secondary actions (Sound, Aspect, Sleep, Share, External, Next Episode)
+  live under **More** on narrow screens; wider screens keep the full strip.
+- While buffering, center transport buttons hide so the buffering card never
+  overlaps play/pause. Seek/resume feedback appears above the bottom dock,
+  not stacked over the center controls.
+- Play/pause sends explicit play or pause commands and state resets per
+  stream, preventing duplicate/stale play-pause icons.
+
+### 5.5 Onboarding
+
+- Three centered steps, one centered primary button (**Continue** /
+  **Agree & Continue**). No visible Back button (system back still moves to
+  the previous step). Consent checkbox gates only the final step.
+
+### 5.6 Settings specifics
+
+- **Text size:** segmented selector (Compact/Default/Large/XL) kept; only the
+  marked "Text size" label above it was removed.
+- **Default quality:** quality chips (Auto Max, 2160p 4K, 1440p 2K, 1080p,
+  720p) kept; only the marked "Default quality" header row (icon/title/
+  subtitle) was removed. Quality is also selectable in the player.
+- Offline-sync provider chips: compact, single-line, swipeable row.
+- App Lock dialog: centered heading/actions; keypad's last slot is a labeled
+  **Clear** button, backspace retained.
+
+## 6. Functional requirements
+
+- Catalog: provider/category paging, search API with mirror fallback,
+  offline snapshots + Wi-Fi-only sync, per-provider status, retry.
+- Playback: HLS byte-range/redirect-safe fetching, Referer handling,
+  MIME sniffing, ad-block/promo hiding, error retry surface.
+- Data: Room (watchlist/history/resume/settings) with explicit migration;
+  DataStore preferences; backups disabled (`allowBackup=false`).
+- Cloud (opt-in): Worker API (`/health`, `/api/config`, `/api/sync`,
+  `/api/notifications`, `/api/backup`, `/api/account`, `/api/sign-out`,
+  `/api/me`), Neon Auth/Postgres; see `API.md`.
+- Updates: GitHub release check with explicit user install confirmation.
+
+## 7. Security and privacy requirements
+
+- HTTPS enforced; cleartext only for configured media CDN domain entries.
+- URL guards reject credentials, private/local/obfuscated hosts and unsafe
+  schemes for catalog, playback, deep links and updates.
+- WebView: file/content access disabled, Safe Browsing on, minimal bridge.
+- App Lock PIN: salted PBKDF2 with persistent throttle.
+- Secrets: signing passwords live only in the ignored local
+  `local-signing.properties` or environment variables; service secrets live
+  in provider secret stores. Never commit `.jks`, keystores, `.env` or
+  `google-services.json` (see `.gitignore`, `BUILD.md`).
+
+## 8. Release requirements
+
+- Version/code live in `app/build.gradle.kts`.
+- Release signing must use the existing upload key so updates install over
+  previous builds. A new key would break in-place updates and must not be
+  used silently.
+- Public release = signed release APK uploaded as a GitHub release asset
+  named `Aplex.apk`, with checksum recorded in `AUDIT_REPORT.md`.
+- Debug-signed APKs are local previews only and are never published as
+  releases.
+
+## 9. QA / acceptance
+
+- `:app:testDebugUnitTest` — all JVM tests pass (currently 65).
+- `:app:lintRelease` — 0 errors.
+- `:app:assembleRelease` — signed APK verifies with `apksigner` using the
+  upload certificate; package/version checked.
+- On-device visual pass still required for player overlay timing and small-
+  screen chip fit (no device is attached in the build environment).
+
+## 10. Known limitations
+
+- No executable Room 1→2 migration test on JVM; migration SQL is reviewed
+  and schema snapshots exported, but not device-tested here.
+- Live playback depends on third-party mirrors/CDNs outside app control.

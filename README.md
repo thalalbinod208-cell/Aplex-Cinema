@@ -28,11 +28,11 @@
 | 🔐 **Privacy Controls** | 4-digit PIN App Lock (re-locks after background), mature-content filter, onboarding, Help/FAQ/Changelog, title request & bug report email |
 | 🔗 **Deep Links & Share** | Share titles with `aplex://watch` deep links; offline banner + saved catalog fallback |
 | 🌌 **Cinematic UI/UX** | Living aurora backdrop, Ken Burns hero/detail motion, animated hero progress, pull-to-refresh, richer poster badges & resume bars |
-| ♿ **Appearance & Accessibility** | 4 text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
+| ♿ **Appearance & Accessibility** | Text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
 | 🎭 **Mood Discovery & Voice Search** | Explore-by-mood chips + Surprise Me picker, microphone voice search, popular-search chips |
 | 🧭 **Unified Discover** | Search + Browse (Trending, Top Rated, Genres, Languages, Years, Collections) merged into one tab; live pull-to-refresh; Back returns to idle feed |
 | ☁️ **Aplex Cloud** | Optional account sync for watchlist, history, resume positions and settings; cloud backups, restore and delete account |
-| 🎯 **Clean Top Bar** | Centered Aplex logo only — no bell, no shield/refresh clutter; navigation stays in the bottom bar or side rail |
+| 🎯 **Scrollable Chrome** | The top header scrolls away with Home, Discover, Watchlist, Settings and History content; the glass bottom dock floats over the opaque app background with content padded above it |
 
 ---
 
@@ -40,6 +40,7 @@
 
 | Version | APK | Date |
 |---------|-----|------|
+| **1.15.12** (build 33) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.12/Aplex.apk) | 24 Dec 2026 |
 | **1.15.5** (build 26) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.5/Aplex.apk) | 24 Dec 2026 |
 | **1.15.4** (build 25) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.4/Aplex.apk) | 24 Dec 2026 |
 | **1.15.3** (build 24) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.3/Aplex.apk) | 24 Dec 2026 |
@@ -66,7 +67,7 @@
 | 1.2.0 (build 3) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.0/Aplex.apk) | 23 Dec 2026 |
 | 1.1.0 (build 2) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.1.0/Aplex.apk) | 23 Dec 2026 |
 
-> Install the APK directly. Same signing key — updates install over previous build without uninstall.
+> Install the APK directly. **v1.15.12 uses a new signing key** (previous upload-key passwords were unavailable), so uninstall the old app first, then install — in-app updates work normally from v1.15.12 onward.
 
 ---
 

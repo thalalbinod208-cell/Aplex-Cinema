@@ -1,0 +1,6 @@
+# Copy this file to local-signing.properties and fill in the existing upload-key
+# details locally. Never commit or share local-signing.properties.
+KEYSTORE_PATH=my-upload-key.jks
+KEY_ALIAS=upload
+STORE_PASSWORD=
+KEY_PASSWORD=
