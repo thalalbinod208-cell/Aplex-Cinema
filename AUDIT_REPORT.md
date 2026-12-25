@@ -48,16 +48,20 @@
 - `DELETE /api/devices/test-id` & `POST /api/profiles` → HTTP `403` (`Client verification required`) without `X-Aplex-Client: android`, HTTP `401` with it.
 - `OPTIONS /api/sync` CORS → `https://aplex.app` echoed; `https://evil.example.com` omitted.
 
-### Verification (v1.0, code 43 — refreshed same-version publish)
-- **Worker:** `npm run check` (`node --check src/index.mjs`) passed (includes `handleProfiles` max-10 cap).
+### Verification (v1.0, code 43 — refreshed same-version publish #2)
+- **Worker:** `npm run check` (`node --check src/index.mjs`) passed (includes `handleProfiles` max-10 cap; live Worker v15 unchanged and healthy).
 - **Unit tests:** `:app:testDebugUnitTest` → **102 tests, 0 failures, 0 errors, 0 skipped**.
 - **Lint:** `:app:lintRelease` → **0 errors, 176 warnings, 1 hint**.
 - **Release build:** `:app:assembleRelease` succeeded (`minifyReleaseWithR8` + resource shrink).
-- **APK:** `Aplex.apk` & `Aplex-local.apk` (`com.aplex`, `1.0`, code `43`), **3,135,503 bytes**, SHA-256 `a8035ea7cf27cfa123f6868e00bd28b107e446d76b883914512eb6f6c86e1da4`.
+- **APK:** `Aplex.apk` & `Aplex-local.apk` (`com.aplex`, `1.0`, code `43`), **3,138,637 bytes**, SHA-256 `e1d5b4e46cba08d5657c79c87b4fdefd5a8f997aed8daa597e27c1514959d281`.
 - **Signature:** `apksigner verify --print-certs` verified v3.0; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (matches earlier installs).
-- **Same-version polish added:**
-  - `MoreScreens.kt`: removed all legacy `v1.15.x–v1.2.0` changelog entries so Help & Support displays only `v1.0` cleanly (and filters pre-v1.0 remote entries).
-  - `DetailAndPlayerScreens.kt`: eliminated double-banner flash — shows clean dark scrim + centered `AplexLoadingOrb` while loading, fades in the real wide backdrop once, and activates the soft `48×32` ambient poster glow only when a title genuinely lacks or fails a wide banner; replaced `Surface(onClick)` 48dp height bloat on `Genres` and `Director` pills with compact uniform stadium pills.
+- **Latest fixes in this same-version v1.0 refresh:**
+  - **24-hour quiet Cloud Auto-Sync + Dock-Safe Toasts:** `CLOUD_AUTO_SYNC_TTL_MS = 24h`, routine auto-sync runs silently (manual Sync/Restore still confirms), and `SnackbarHost` + offline pill raised from `86–88dp` to `112dp` so nothing touches the floating dock.
+  - **Onboarding (all 4 steps):** Removed all infinite repeating/restarting transitions (`rememberInfiniteTransition`, `RepeatMode.Restart` shimmer/orbit/seekbar, `while (true)` auto-flip) in favor of crisp one-shot settled entrances; fixed Page 1 (`Cinema`/`Pro Player` side-by-side below orb), Page 2 (opaque stacked cards, text only on front card), Page 3 (`Watchlist`/`Cloud Sync` above `Cinema Glass Player` with zero overlap), and Page 4 (settled rings + animated consent toggle).
+  - **Private In-App Downloads & Dedicated `DownloadsScreen`:** Rewrote `AplexDownloader` to save direct and unsealed HLS VOD files privately inside `filesDir/downloads/` (removed `DownloadManager`/`MediaStore.Downloads` public storage and `WRITE_EXTERNAL_STORAGE` from manifest); built `DownloadsScreen` (posters, quality/subtitle badges, progress, in-app offline `file://` playback, Retry/Cancel/Delete/Clear All, total storage used) linked from `Settings` and `Detail` download sheet.
+  - **Aplex-Branded Notifications & Launcher Shortcuts:** Added monochrome `ic_stat_aplex.xml` + brand `ic_aplex_brand` large icon via `AplexNotifications.kt` (no notification toggle in Settings; one-time Android 13+ `POST_NOTIFICATIONS` prompt post-onboarding), plus custom circular amber/obsidian `ic_shortcut_discover`, `ic_shortcut_watchlist`, and `ic_shortcut_history` icons in `res/xml/shortcuts.xml`.
+  - **Player, Subtitles, Audio & Filter Pills:** Translucent Liquid Glass center Play/Pause orb, clean floating shadow subtitles with no background box by default (Compose + injected WebView `::cue` CSS), proportional `FIT` default (never persists `FILL` globally), clean WebView `volume = 1.0` lock + native `LoudnessEnhancer(400)` (+4 dB dialogue boost synced with mute), sleek uniform `32dp` horizontal stadium filter chips in Discover `Filter Catalog` & Watchlist, and updated `25 Dec 2026` legal pages (`filesDir/downloads/`, zero storage permission, 24h cloud sync) + `v1.0`-only changelog.
+  - **A–Z Audit Check:** Zero insecure hardcoded `http://` URLs (all matches are scheme checks/XML namespaces), zero leftover `Downloads/Aplex` or `WRITE_EXTERNAL_STORAGE` references in `app/src/main/`, zero looping transitions in `OnboardingScreen.kt`, zero source/secret files tracked in public `Aplex-Cinema`, and `HdPlay4uParser.cleanRating()` / `qualityRank()` + `AplexAdBlocker` rules confirmed active.
 
 ### Still Pending / Requires External Action or Heavy New SDKs
 - **Real device visual QA (`adb` unavailable here):** Install `Aplex.apk` / `Aplex-local.apk` on a phone to visually verify the real circular Splash Screen icon, monochrome themed icon, 4-page Onboarding card deck, `Continue Watching` across endless scroll, Detail ambient banner fallback, Official Download sheet & notifications, Settings paged provider slider, and portrait/landscape player dock.

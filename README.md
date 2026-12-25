@@ -1,6 +1,6 @@
 # 🎬 Aplex Cinema
 
-**Offline-first, AI-powered movie & series browser with zero-ad playback and official mobile downloads.**
+**Offline-first, AI-powered movie & series browser with zero-ad playback and private in-app downloads.**
 
 > Release-only repository — **no app source code is included here.**  
 > No account needed • Optional Aplex Cloud sync • No tracking/ads SDKs • On-device playback
@@ -13,7 +13,7 @@
 |---------|-------|-----|------|------|
 | **v1.0** (`Latest`) | 43 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0/Aplex.apk) | 3.14 MB | 25 Dec 2026 |
 
-- **SHA-256:** `a8035ea7cf27cfa123f6868e00bd28b107e446d76b883914512eb6f6c86e1da4`
+- **SHA-256:** `e1d5b4e46cba08d5657c79c87b4fdefd5a8f997aed8daa597e27c1514959d281`
 - **Signing cert SHA-256 (V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
 - **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
 - **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0
@@ -26,19 +26,20 @@
 
 | Feature | Description |
 |---------|-------------|
-| 📥 **Official Mobile Downloads** | Detail top-right Download button & sheet: direct MP4/MKV/WebM files use Android `DownloadManager`; unsealed HLS VOD streams (with optional `AES-128` decryption) save via `MediaStore.Downloads` into `Downloads/Aplex/` with real system notifications and per-episode download buttons |
-| 🎬 **4-Page 3D Onboarding** | Swipeable Liquid Glass card deck with perspective parallax, tap-to-fan welcome cards, tap-to-flip discover deck, living mini-player mockup, spotlight/bokeh atmosphere, glass shimmer sweep, Back/Skip/tappable progress pills, and animated consent card |
+| 📥 **Private In-App Downloads** | Dedicated **Settings → Downloads** library & Detail Download sheet — saves direct MP4/MKV/WebM and unsealed HLS VOD (with optional `AES-128` decryption) **privately inside app storage (`filesDir/downloads/`)**, never in phone Gallery or Downloads folder, with poster thumbnails, live progress, offline in-app playback, Retry/Cancel/Delete/Clear All, and zero storage permission required |
+| 🔔 **Aplex-Branded Notifications & Shortcuts** | Custom monochrome status-bar icon (`ic_stat_aplex`) + full Aplex logo large icon for download, update, and sync notifications via OS `POST_NOTIFICATIONS` permission (no confusing toggle), plus crisp circular `Discover`, `Watchlist`, and `History` launcher shortcut icons |
+| 🎬 **Clean 4-Page Onboarding** | Swipeable 3D Liquid Glass card deck with one-shot settled entrance animations (zero endless loops/restarts), non-overlapping cards across all 4 steps, opaque stacked discover deck (manual flip), Back/Skip/tappable progress pills, and animated consent card |
 | 🖼️ **Clean Single-Fade Detail Hero** | Shows a clean dark scrim + centered loading orb while loading, then fades in the real wide backdrop **once** (no double-banner flash). Falls back to a soft ambient poster glow only when a title lacks or fails a wide banner |
 | 🔍 **Smart Discover & Multi-Filter** | Search with live JSON API results, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, voice search, mood chips, Surprise Me, and 16 provider/category feeds (14/16 accelerated via fast JSON API) |
 | 🤖 **On-Device Taste AI** | "AI Picks For You" (Home), "More Like This" (Detail), and smart Continue Watching ordering — learned strictly on-device with shelves staying visible across endless scroll |
-| 🎚️ **Uniform Player Dock & Pro Controls** | Sleek 34dp elongated horizontal stadium pills snapped edge-to-edge (zero clipping, zero dead gaps), swipe-to-seek, hold-`2x` speed, real PiP Play/Pause/`±10s` controls, external `.srt`/`.vtt` subtitles, persisted speed/aspect & audio/sub preferences, 3s server auto-failover, 5s cancellable Next Episode countdown, sleep timer, and screen lock |
+| 🎚️ **Glass Player, Subtitles & Audio** | Translucent Liquid Glass center Play/Pause orb, clean floating white subtitles with dark shadow (no background box by default + WebView cue CSS), proportional **Fit** default on open (never stretches faces vertically), clean volume lock + safe `+4 dB` `LoudnessEnhancer` dialogue boost, uniform 34dp horizontal dock pills snapped edge-to-edge, swipe-to-seek, hold-`2x` speed, real PiP Play/Pause/`±10s` controls, external `.srt`/`.vtt` loader, 3s auto-failover, 5s Next Episode countdown, sleep timer, and screen lock |
 | 🛡️ **Zero-Ad Shield V2** | Blocks known ad networks, pop-unders, casino/push cards, Telegram links, and fake APK banners at network and DOM level |
 | 🔄 **Self-Healing Backend** | Auto-probes approved catalog mirrors and falls back cleanly when a mirror fails |
 | 📡 **Offline Catalog Sync** | On-device sync engine for all 16 feeds with Wi-Fi-only mode, retry of failed feeds, cache size/clear, and an edge-to-edge paged provider status slider (exact whole pills per line + live auto-follow) |
 | 🕘 **Watchlist & 1,000-Title History** | Watchlist filter/sort + Clear All, 1,000-title History with per-item remove + Undo snackbars, resume progress bars, and clickable Genre/Director chips |
 | 🌑 **Themes & Accessibility** | Liquid Glass dark UI, AMOLED pure black theme, text-size presets, Reduce Motion (skips decorative infinite transitions & orb spinning), Haptics toggle, and launcher shortcuts |
 | ⏳ **Real Splash & Themed Icon** | Circular-masked `576×576` RGBA splash icon matching `#0C1117` seamlessly across Android 7–16, plus an Android 13+ monochrome themed icon |
-| ☁️ **Optional Aplex Cloud (Worker v15)** | Free opt-in sync across devices (watchlist, history, progress, settings), cloud backups/restore, device list, profile endpoints (max 10/user), and full account deletion — no account required |
+| ☁️ **Optional Aplex Cloud (Worker v15)** | Free opt-in sync across devices (quiet 24-hour background auto-sync, immediate on manual changes/Sync, toast elevated cleanly above bottom dock), cloud backups/restore, device list, profile endpoints (max 10/user), and full account deletion — no account required |
 | 📜 **Help, Support & Legal** | Liquid Glass Help & Support popup (`v1.0`-only changelog), local crash log viewer/clear, SAF local JSON backup export/import, and updated `25 Dec 2026` Privacy Policy, Terms of Use, DMCA, and Disclaimer |
 
 ---
@@ -53,9 +54,9 @@
 - **Safe URL & WebView guards** — HTTPS enforced (cleartext only for `*.cloudfront.net` / `*.akamaized.net` media CDNs), file/content access disabled on WebViews, Safe Browsing enabled, private/loopback/credentialed URLs blocked
 - **Permissions:**
   - `INTERNET` & `ACCESS_NETWORK_STATE` — catalog browsing, streaming, updates, optional cloud sync
-  - `POST_NOTIFICATIONS` *(optional, Android 13+)* — download progress & completion notifications
-  - `WRITE_EXTERNAL_STORAGE` *(Android 7–9 only, `maxSdkVersion="28"`)* — saving downloads into `Downloads/Aplex/`
+  - `POST_NOTIFICATIONS` *(optional, Android 13+)* — Aplex-branded system notifications (downloads, updates, sync summaries)
   - `REQUEST_INSTALL_PACKAGES` — in-app APK update installation with signature verification
+  - *No storage permission required* — offline downloads stay strictly inside private app storage (`filesDir/downloads/`)
 
 ---
 
