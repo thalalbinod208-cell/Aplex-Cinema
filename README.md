@@ -11,24 +11,24 @@
 
 | Version | Build | APK | Size | Date |
 |---------|-------|-----|------|------|
-| **v1.0** (`Latest`) | 43 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0/Aplex.apk) | 3.14 MB | 25 Dec 2026 |
+| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.17 MB | 25 Dec 2026 |
 
-- **SHA-256:** `e1d5b4e46cba08d5657c79c87b4fdefd5a8f997aed8daa597e27c1514959d281`
+- **SHA-256:** `7552aa6daffa103fb1e38501672acf9ce123f72029ced144eeb4653f4be2109d`
 - **Signing cert SHA-256 (V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
 - **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
-- **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0
+- **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0.1
 
-> Built with `versionCode = 43` and the same V3.0 signing key so devices on earlier builds (`v1.15.12+`) update cleanly in place without losing Watchlist, History, or settings. Devices coming from `v1.11.0` or earlier should uninstall the old app once before installing `v1.0`.
+> Built with `versionCode = 44` and the same V3.0 signing key so devices on `v1.0` (or earlier `v1.15.12+`) update cleanly in place without losing Watchlist, History, offline downloads, or settings. Devices coming from `v1.11.0` or earlier should uninstall the old app once before installing `v1.0.1`.
 
 ---
 
-## ✨ What's in v1.0
+## ✨ What's in v1.0.1
 
 | Feature | Description |
 |---------|-------------|
-| 📥 **Private In-App Downloads** | Dedicated **Settings → Downloads** library & Detail Download sheet — saves direct MP4/MKV/WebM and unsealed HLS VOD (with optional `AES-128` decryption) **privately inside app storage (`filesDir/downloads/`)**, never in phone Gallery or Downloads folder, with poster thumbnails, live progress, offline in-app playback, Retry/Cancel/Delete/Clear All, and zero storage permission required |
-| 🔔 **Aplex-Branded Notifications & Shortcuts** | Custom monochrome status-bar icon (`ic_stat_aplex`) + full Aplex logo large icon for download, update, and sync notifications via OS `POST_NOTIFICATIONS` permission (no confusing toggle), plus crisp circular `Discover`, `Watchlist`, and `History` launcher shortcut icons |
-| 🎬 **Clean 4-Page Onboarding** | Swipeable 3D Liquid Glass card deck with one-shot settled entrance animations (zero endless loops/restarts), non-overlapping cards across all 4 steps, opaque stacked discover deck (manual flip), Back/Skip/tappable progress pills, and animated consent card |
+| 📥 **Private In-App Downloads & Background Service** | Dedicated **Settings → Downloads** library & Detail Download sheet — saves direct MP4/MKV/WebM and unsealed HLS VOD (optional `AES-128` decryption) privately inside app storage (`filesDir/downloads/`), runs inside a `dataSync` **Foreground Service** with `Range`/HLS segment resume & notification `Cancel` button so downloads continue when the app closes, poster artwork in notifications, and zero storage permission required |
+| 🔔 **Automatic New Release Alerts & Shortcuts** | Background `JobScheduler` checker (~3 hours, reboot-safe) + real **poster & 16:9 `BigPictureStyle`** notifications when new movies/web series arrive (tap opens title directly, silent baseline seed, respects Mature Filter, no toggle in Settings), plus crisp circular `Discover`, `Watchlist`, and `History` launcher shortcut icons |
+| 🎬 **Smooth 4-Page Onboarding** | Swipeable 3D Liquid Glass card deck with seamless `RepeatMode.Reverse` breathing/sway animations (zero jump/restart seam), non-overlapping cards across all 4 steps, opaque stacked discover deck (manual flip), Back/Skip/tappable progress pills, and animated consent card |
 | 🖼️ **Clean Single-Fade Detail Hero** | Shows a clean dark scrim + centered loading orb while loading, then fades in the real wide backdrop **once** (no double-banner flash). Falls back to a soft ambient poster glow only when a title lacks or fails a wide banner |
 | 🔍 **Smart Discover & Multi-Filter** | Search with live JSON API results, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, voice search, mood chips, Surprise Me, and 16 provider/category feeds (14/16 accelerated via fast JSON API) |
 | 🤖 **On-Device Taste AI** | "AI Picks For You" (Home), "More Like This" (Detail), and smart Continue Watching ordering — learned strictly on-device with shelves staying visible across endless scroll |
@@ -54,8 +54,10 @@
 - **Safe URL & WebView guards** — HTTPS enforced (cleartext only for `*.cloudfront.net` / `*.akamaized.net` media CDNs), file/content access disabled on WebViews, Safe Browsing enabled, private/loopback/credentialed URLs blocked
 - **Permissions:**
   - `INTERNET` & `ACCESS_NETWORK_STATE` — catalog browsing, streaming, updates, optional cloud sync
-  - `POST_NOTIFICATIONS` *(optional, Android 13+)* — Aplex-branded system notifications (downloads, updates, sync summaries)
-  - `REQUEST_INSTALL_PACKAGES` — in-app APK update installation with signature verification
+  - `POST_NOTIFICATIONS` *(optional, Android 13+)* — real-image download, new release, update, and sync notifications
+  - `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_DATA_SYNC` / `WAKE_LOCK` — keep active offline downloads running when the app closes
+  - `RECEIVE_BOOT_COMPLETED` — reschedule the native 3-hour background New Release `JobScheduler` check after reboot
+  - `REQUEST_INSTALL_PACKAGES` — in-app APK update installation with signature verification (includes redirect fallback if GitHub REST API rate-limits)
   - *No storage permission required* — offline downloads stay strictly inside private app storage (`filesDir/downloads/`)
 
 ---

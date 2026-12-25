@@ -1,6 +1,6 @@
 # Aplex Cinema — External Services & API Overview
 
-> This is a **release-only repository** — no Android or backend source code is included here. This document summarizes public service endpoints used by `Aplex.apk` **v1.0** (build `43`).
+> This is a **release-only repository** — no Android or backend source code is included here. This document summarizes public service endpoints used by `Aplex.apk` **v1.0.1** (build `44`).
 
 ## Catalog & Media
 

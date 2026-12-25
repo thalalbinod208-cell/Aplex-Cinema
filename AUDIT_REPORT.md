@@ -3,7 +3,26 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Public A–Z Audit (v1.0, code 43 — Fresh Public Release)
+## Current Public Release & A–Z Audit (v1.0.1, code 44)
+
+- **Package / Version:** `com.aplex` · **`1.0.1`** (`versionCode = 44`) · `minSdk 24` · `targetSdk 37`
+- **APK:** `Aplex.apk` (**3,171,663 bytes** / 3.17 MB)
+- **SHA-256:** `7552aa6daffa103fb1e38501672acf9ce123f72029ced144eeb4653f4be2109d`
+- **Signature:** V3.0 verified; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (in-place upgrade over `v1.0` / `v1.15.12+`)
+- **Unit tests:** **103 passed, 0 failures, 0 errors, 0 skipped** (includes `UpdateChecker` redirect fallback test)
+- **Release lint:** **0 errors**, 182 warnings, 1 hint
+- **Room schema v2:** `watchlist` & `history` columns verified byte-exact against `MIGRATION_1_2`
+- **Live read-only audit (25 Dec 2026):** `hdplay4u.net` & `www.hdplay4u.net` HTTP `200`, `15/15` `/api/search.php` feeds HTTP `200`, TMDB `w780` HTTP `200`, Worker `aplex-api` v15 `/health` `200` (`db: true`), `/api/config` `200` (`authBaseUrl` absent), `/api/sync`/`/api/devices`/`/api/profiles` unauth `401`, CSRF `403`, CORS strict.
+- **Included in v1.0.1:**
+  - Real-poster download notifications (`192×192` upper-biased square crop, `LruCache`).
+  - Background `AplexDownloadService` (`dataSync` Foreground Service + `WAKE_LOCK` + `isRunning` guard + notification `Cancel` action) so downloads stay alive when Aplex closes or is swiped away, plus `Range` & HLS segment `.part` resume (`segmentsTotal` match guard).
+  - Automatic `AplexReleaseCheckService` (`JobScheduler`, ~3h, reboot-safe) + `Sync Now` / `LATEST` refresh hooks posting rich 16:9 `BigPictureStyle` real-artwork notifications (tap deep-links straight into title detail; silent baseline seed; respects Mature Filter; zero Settings toggle).
+  - Centered `Filter Catalog` dialog with equal-width `HorizontalPager` sliders + tappable page dots; removed redundant storage banners/subtitles from `Downloads` & `Settings`; accurate active/saved count header.
+  - Restored seamless `RepeatMode.Reverse` living cinema animations across all 4 onboarding steps (zero restart jump, zero card overlap, obeys Reduce Motion).
+  - `UpdateChecker` `releases/latest` `302 Location` redirect fallback when `api.github.com` hits `403`/`429` rate limits (strict host/path validation + APK signature check).
+  - Updated `25 Dec 2026` Legal pages, `1.0.1` changelog, `README.md`, `PRD.md`, and `API.md`.
+
+## Previous Public A–Z Audit (v1.0, code 43 — Fresh Public Release)
 
 **Fresh public launch (`v1.0`, `versionCode = 43` so Android updates seamlessly over earlier `v1.15.x` builds). All 31 legacy public GitHub releases and tags (`v1.1.0`–`v1.15.17`) are removed at the user's explicit request and replaced by `v1.0`.**
 
