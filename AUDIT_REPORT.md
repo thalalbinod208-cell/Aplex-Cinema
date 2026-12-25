@@ -45,13 +45,16 @@
 - `https://aplex-api.aplex-cinema.workers.dev/api/me` → HTTP `200` (`user: null`).
 - `https://aplex-api.aplex-cinema.workers.dev/api/config` → HTTP `200` (**still returns `"authBaseUrl"` — live Worker deployment drift**).
 
-### Verification (v1.0, code 43)
+### Verification (v1.0, code 43 — refreshed same-version publish)
 - **Worker:** `npm run check` (`node --check src/index.mjs`) passed (includes `handleProfiles` max-10 cap).
-- **Unit tests:** `:app:testDebugUnitTest` → **102 tests, 0 failures, 0 errors, 0 skipped** (includes `OnboardingTransformTest`, `ProviderSyncRowLayoutTest`, `HlsPlaylistParserTest`, `SubtitleParserTest`, `PlayerControlLayoutTest`, and `CatalogUrlBuilderTest`).
+- **Unit tests:** `:app:testDebugUnitTest` → **102 tests, 0 failures, 0 errors, 0 skipped**.
 - **Lint:** `:app:lintRelease` → **0 errors, 176 warnings, 1 hint**.
 - **Release build:** `:app:assembleRelease` succeeded (`minifyReleaseWithR8` + resource shrink).
-- **APK:** `Aplex.apk` & `Aplex-local.apk` (`com.aplex`, `1.0`, code `43`), **3,135,508 bytes**, SHA-256 `873226190e82b92e0b014f401799a5dd6181642efa8f74903b745492e90a34c1`.
-- **Signature:** `apksigner verify --print-certs` verified v3.0; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (matches v1.15.12–v1.15.21).
+- **APK:** `Aplex.apk` & `Aplex-local.apk` (`com.aplex`, `1.0`, code `43`), **3,135,503 bytes**, SHA-256 `a8035ea7cf27cfa123f6868e00bd28b107e446d76b883914512eb6f6c86e1da4`.
+- **Signature:** `apksigner verify --print-certs` verified v3.0; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (matches earlier installs).
+- **Same-version polish added:**
+  - `MoreScreens.kt`: removed all legacy `v1.15.x–v1.2.0` changelog entries so Help & Support displays only `v1.0` cleanly (and filters pre-v1.0 remote entries).
+  - `DetailAndPlayerScreens.kt`: eliminated double-banner flash — shows clean dark scrim + centered `AplexLoadingOrb` while loading, fades in the real wide backdrop once, and activates the soft `48×32` ambient poster glow only when a title genuinely lacks or fails a wide banner; replaced `Surface(onClick)` 48dp height bloat on `Genres` and `Director` pills with compact uniform stadium pills.
 
 ### Still Pending / Requires External Action or Heavy New SDKs
 - **Live Worker deploy approval (High):** Live `aplex-api.aplex-cinema.workers.dev/api/config` still returns `authBaseUrl` and lacks the new local `/api/devices` and `/api/profiles` routes until `wrangler deploy` is approved and run.
