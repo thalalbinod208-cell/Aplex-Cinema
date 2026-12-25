@@ -3,22 +3,27 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Public Release & A–Z Audit (v1.0.1, code 44)
+## Current Public Release & A–Z Audit (v1.0.1, code 44 — refreshed 25 Dec 2026)
 
 - **Package / Version:** `com.aplex` · **`1.0.1`** (`versionCode = 44`) · `minSdk 24` · `targetSdk 37`
-- **APK:** `Aplex.apk` (**3,171,663 bytes** / 3.17 MB)
-- **SHA-256:** `7552aa6daffa103fb1e38501672acf9ce123f72029ced144eeb4653f4be2109d`
+- **APK:** `Aplex.apk` (**3,188,048 bytes** / 3.19 MB)
+- **SHA-256:** `c560f28742d9dbb518613d6307e6060027410d47abc1d293488eaaaafbdcabc7`
 - **Signature:** V3.0 verified; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (in-place upgrade over `v1.0` / `v1.15.12+`)
-- **Unit tests:** **103 passed, 0 failures, 0 errors, 0 skipped** (includes `UpdateChecker` redirect fallback test)
-- **Release lint:** **0 errors**, 182 warnings, 1 hint
-- **Room schema v2:** `watchlist` & `history` columns verified byte-exact against `MIGRATION_1_2`
-- **Live read-only audit (25 Dec 2026):** `hdplay4u.net` & `www.hdplay4u.net` HTTP `200`, `15/15` `/api/search.php` feeds HTTP `200`, TMDB `w780` HTTP `200`, Worker `aplex-api` v15 `/health` `200` (`db: true`), `/api/config` `200` (`authBaseUrl` absent), `/api/sync`/`/api/devices`/`/api/profiles` unauth `401`, CSRF `403`, CORS strict.
-- **Included in v1.0.1:**
+- **Unit tests:** **104 passed, 0 failures, 0 errors, 0 skipped** (includes `OwnHlsPlayerHtmlTest` subtitle-box regressions & `UpdateCheckerTest` redirect fallback)
+- **Release lint:** **0 errors**, 183 warnings, 1 hint
+- **Room schema v2:** `watchlist` & `history` columns verified byte-exact against `MIGRATION_1_2` (no destructive fallback)
+- **Live read-only audit (25 Dec 2026):** `hdplay4u.net` & `www.hdplay4u.net` HTTP `200`, `10/10` sampled `/api/search.php` provider/filter feeds HTTP `200` (`BAD=[]`), TMDB `w780` HTTP `200`, Worker `aplex-api` v15 (`https://aplex-api.aplex-cinema.workers.dev`) `/health` `200` (`db: true`), `/api/config` `200`, `/api/me` `200`, `/api/sync`/`/api/devices`/`/api/profiles` unauth `401`, evil-origin CORS omitted, CSRF POST `403`.
+- **Static security & hygiene audit:** SSL handlers both call `handler?.cancel()`; zero `TrustManager`/`HostnameVerifier` overrides; zero risky WebView flags; zero `MODE_WORLD_*` prefs; zero `TODO`/`FIXME`/`HACK`; zero empty `contentDescription=""`; `backup_rules.xml` & `data_extraction_rules.xml` exclude everything; `network_security_config.xml` cleartext off globally except `*.cloudfront.net`/`*.akamaized.net`; all loading states use branded `AplexLoadingOrb` (`CircularProgressIndicator` used only for determinate download progress); `RepeatMode.Restart` only on `AplexLoadingOrb` spin and `rememberShimmerBrush` (both obey `Reduce Motion`).
+- **New fixes included in this refreshed v1.0.1 build:**
+  - **Box-free fixed-size Compose subtitles (`WebViewHelpers.kt`, `PlayerScreen.kt`, `PlayerHudComponents.kt`, `OwnHlsPlayerHtmlTest.kt`):** Disabled Chromium native cue boxes (`hls.subtitleDisplay = false` + `::cue`/`::-webkit-media-text-track-display-backdrop` suppression), bridged `activeCues` via `AplexBridge.onCueText`, rendered all embedded + external captions through a single crisp rounded-stroke Compose overlay (zero background box by default, consistent size across portrait/landscape, anchored cleanly inside the rendered video frame).
+  - **Flagship Onboarding Animations (`OnboardingScreen.kt`):** Multi-oscillator seamless `RepeatMode.Reverse` motion, dual crossing projector spotlights, morphing aurora bloom, visible upper optical lens-flare arc (`22°`–`158°`), anamorphic light streak, 3-depth parallax bokeh (16 pre-allocated seeds), traveling glass border glint, 3D tilt/flip card deck, live 5-bar staggered audio equalizer, comet-trail seekbar + live timestamp, gliding dock highlight (`Fit | CC | 2× | PiP`), and 16-particle radial sparkle celebration burst on consent. Fixed 2 `AnimatedVisibility` DSL scope errors found during compilation.
+  - **Opaque Bottom Dock & Solid System Bars (`AplexGlass.kt`, `AplexMotionComponents.kt`, `AplexApp.kt`):** Upgraded `DockFillBrush` to 100% opaque obsidian (+ `DockFillBrushAmoled`), wrapped `FloatingBottomNavPill` in a full-width opaque dock container with `14dp` fade scrim & `1dp` top hairline, added missing `.consumeWindowInsets(innerPadding)` (fixes double `navigationBarsPadding()` poster peek!), added solid opaque `statusBars`/`navigationBars` framing on every non-player screen + `12dp` top fade scrim on tab pages, solid `NavigationRail`, and opaque `SnackbarHost` / `Offline` pill backing cleanly elevated to `96dp`.
+  - **Uniform Logo & Header Alignment (`SearchScreen.kt`, `WatchlistAndSettingsScreens.kt`, `DownloadsScreen.kt`):** Aligned top padding to `8dp` across Home, Discover, Watchlist, Settings, History, and Downloads so the Aplex logo orb stays locked at the exact same `(centerX, y = 16dp)` coordinate when switching tabs.
+- **Previously included in v1.0.1:**
   - Real-poster download notifications (`192×192` upper-biased square crop, `LruCache`).
   - Background `AplexDownloadService` (`dataSync` Foreground Service + `WAKE_LOCK` + `isRunning` guard + notification `Cancel` action) so downloads stay alive when Aplex closes or is swiped away, plus `Range` & HLS segment `.part` resume (`segmentsTotal` match guard).
   - Automatic `AplexReleaseCheckService` (`JobScheduler`, ~3h, reboot-safe) + `Sync Now` / `LATEST` refresh hooks posting rich 16:9 `BigPictureStyle` real-artwork notifications (tap deep-links straight into title detail; silent baseline seed; respects Mature Filter; zero Settings toggle).
   - Centered `Filter Catalog` dialog with equal-width `HorizontalPager` sliders + tappable page dots; removed redundant storage banners/subtitles from `Downloads` & `Settings`; accurate active/saved count header.
-  - Restored seamless `RepeatMode.Reverse` living cinema animations across all 4 onboarding steps (zero restart jump, zero card overlap, obeys Reduce Motion).
   - `UpdateChecker` `releases/latest` `302 Location` redirect fallback when `api.github.com` hits `403`/`429` rate limits (strict host/path validation + APK signature check).
   - Updated `25 Dec 2026` Legal pages, `1.0.1` changelog, `README.md`, `PRD.md`, and `API.md`.
 

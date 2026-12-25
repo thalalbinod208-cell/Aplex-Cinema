@@ -11,9 +11,9 @@
 
 | Version | Build | APK | Size | Date |
 |---------|-------|-----|------|------|
-| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.17 MB | 25 Dec 2026 |
+| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.19 MB | 25 Dec 2026 |
 
-- **SHA-256:** `7552aa6daffa103fb1e38501672acf9ce123f72029ced144eeb4653f4be2109d`
+- **SHA-256:** `c560f28742d9dbb518613d6307e6060027410d47abc1d293488eaaaafbdcabc7`
 - **Signing cert SHA-256 (V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
 - **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
 - **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0.1
@@ -28,11 +28,12 @@
 |---------|-------------|
 | 📥 **Private In-App Downloads & Background Service** | Dedicated **Settings → Downloads** library & Detail Download sheet — saves direct MP4/MKV/WebM and unsealed HLS VOD (optional `AES-128` decryption) privately inside app storage (`filesDir/downloads/`), runs inside a `dataSync` **Foreground Service** with `Range`/HLS segment resume & notification `Cancel` button so downloads continue when the app closes, poster artwork in notifications, and zero storage permission required |
 | 🔔 **Automatic New Release Alerts & Shortcuts** | Background `JobScheduler` checker (~3 hours, reboot-safe) + real **poster & 16:9 `BigPictureStyle`** notifications when new movies/web series arrive (tap opens title directly, silent baseline seed, respects Mature Filter, no toggle in Settings), plus crisp circular `Discover`, `Watchlist`, and `History` launcher shortcut icons |
-| 🎬 **Smooth 4-Page Onboarding** | Swipeable 3D Liquid Glass card deck with seamless `RepeatMode.Reverse` breathing/sway animations (zero jump/restart seam), non-overlapping cards across all 4 steps, opaque stacked discover deck (manual flip), Back/Skip/tappable progress pills, and animated consent card |
+| 🎬 **Flagship 4-Page Onboarding** | Swipeable 3D Liquid Glass card deck with multi-oscillator seamless `RepeatMode.Reverse` motion (zero jump/restart seam), dual crossing projector spotlights, morphing aurora bloom, optical lens-flare arc, 3-depth parallax bokeh, traveling glass border glint, 3D flip deck, live 5-bar equalizer, comet-trail seekbar, gliding dock highlight, and 16-particle sparkle burst on consent |
+| 🧱 **Opaque Dock, System Bars & Uniform Logo** | Solid opaque obsidian/AMOLED bottom navigation dock with 14dp fade scrim + double-inset fix (zero poster bleed or peeking behind gesture bar), solid status-bar & gesture-bar framing on every non-player screen with 12dp top scroll fade, opaque Snackbar/Offline pill/NavigationRail backing, and pixel-uniform `top = 8dp` logo alignment across Home, Discover, Watchlist, Settings, History, and Downloads |
 | 🖼️ **Clean Single-Fade Detail Hero** | Shows a clean dark scrim + centered loading orb while loading, then fades in the real wide backdrop **once** (no double-banner flash). Falls back to a soft ambient poster glow only when a title lacks or fails a wide banner |
 | 🔍 **Smart Discover & Multi-Filter** | Search with live JSON API results, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, voice search, mood chips, Surprise Me, and 16 provider/category feeds (14/16 accelerated via fast JSON API) |
 | 🤖 **On-Device Taste AI** | "AI Picks For You" (Home), "More Like This" (Detail), and smart Continue Watching ordering — learned strictly on-device with shelves staying visible across endless scroll |
-| 🎚️ **Glass Player, Subtitles & Audio** | Translucent Liquid Glass center Play/Pause orb, clean floating white subtitles with dark shadow (no background box by default + WebView cue CSS), proportional **Fit** default on open (never stretches faces vertically), clean volume lock + safe `+4 dB` `LoudnessEnhancer` dialogue boost, uniform 34dp horizontal dock pills snapped edge-to-edge, swipe-to-seek, hold-`2x` speed, real PiP Play/Pause/`±10s` controls, external `.srt`/`.vtt` loader, 3s auto-failover, 5s Next Episode countdown, sleep timer, and screen lock |
+| 🎚️ **Glass Player, Box-Free Subtitles & Audio** | Translucent Liquid Glass center Play/Pause orb, **unified box-free fixed-size Compose subtitles** for both embedded HLS/WebView and external `.srt`/`.vtt` tracks (crisp rounded dark stroke + shadow, exact bottom-center inside visible video frame, size/box toggles work for built-in tracks too), proportional **Fit** default on open, clean volume lock + safe `+4 dB` `LoudnessEnhancer` dialogue boost, uniform 34dp horizontal dock pills snapped edge-to-edge, swipe-to-seek, hold-`2x` speed, real PiP Play/Pause/`±10s` controls, 3s auto-failover, 5s Next Episode countdown, sleep timer, and screen lock |
 | 🛡️ **Zero-Ad Shield V2** | Blocks known ad networks, pop-unders, casino/push cards, Telegram links, and fake APK banners at network and DOM level |
 | 🔄 **Self-Healing Backend** | Auto-probes approved catalog mirrors and falls back cleanly when a mirror fails |
 | 📡 **Offline Catalog Sync** | On-device sync engine for all 16 feeds with Wi-Fi-only mode, retry of failed feeds, cache size/clear, and an edge-to-edge paged provider status slider (exact whole pills per line + live auto-follow) |
