@@ -9,7 +9,7 @@ Aplex Cinema is an offline-first movie and series browser with zero-ad playback 
 ## 2. Core Flows
 
 1. **Onboarding (4 pages):** Swipeable 3D Liquid Glass card deck with multi-oscillator seamless `RepeatMode.Reverse` motion (zero jump/restart seam), dual crossing spotlights, aurora bloom, optical lens flare, 3-depth bokeh, traveling glass border glint, 3D flip deck, live 5-bar audio equalizer, comet-trail seekbar, gliding dock highlight, 16-particle sparkle consent burst, and full Reduce Motion + AMOLED support.
-2. **Unified Chrome & Logo Alignment:** Original translucent Liquid Glass floating bottom nav pill (`0.34f/0.42f/0.54f`) hovering directly over scrolling posters with seamless warm aurora behind status bar and gesture handle (zero flat black strips), `consumeWindowInsets` double-inset fix, opaque Snackbar/Offline pill/NavigationRail backing, and pixel-uniform `top = 0dp` + `4dp` bar padding logo alignment across Home, Discover, Watchlist, Settings, History, and Downloads.
+2. **Unified Chrome & Logo Alignment:** Original translucent Liquid Glass floating bottom nav pill (`0.34f/0.42f/0.54f`) hovering directly over scrolling posters with seamless warm aurora behind status bar and gesture handle (zero flat black strips), `consumeWindowInsets` double-inset fix, opaque Snackbar/Offline pill/NavigationRail backing, and lossless `768×768` PNG brand logo (`FilterQuality.High`), `49dp` (+2%) orb aligned high (`top = 0dp`, `bottom = 12dp` gap), GPU-translated bottom nav capsule, and zero-recomposition loading/shimmer animations across all screens.
 3. **Discover:** Unified Search + Browse (`Categories`, `Trending`, `Top Rated`, `Collections`), 16 backend feeds (14/16 on fast JSON API), multi-filter sheet (type, language, genre, year, rating), voice search, mood chips, Surprise Me, and pull-to-refresh.
 4. **Detail:** Clean single-fade hero backdrop (dark scrim + centered loading orb while loading, real wide banner once, soft ambient poster glow fallback only if missing or failed), top-right Official Download button & bottom sheet, uniform compact pills (`Languages`, clickable `Genres` & `Director`, `Released`, qualities), season filter tabs, episode watch progress + quick download button, cast portraits, trailer link, and `More Like This`.
 5. **Private In-App Downloads, Background Service & Library:** Dedicated `Settings → Downloads` page with poster thumbnails, quality/subtitle badges, live progress, offline in-app playback, Retry/Cancel/Delete/Clear All, and clean active/saved counts. Direct MP4/MKV/WebM and unsealed HLS VOD (optional `AES-128` decryption) save strictly inside `filesDir/downloads/` (zero storage permission), run inside a `dataSync` Foreground Service with `WAKE_LOCK` + notification `Cancel` action so downloads keep running when Aplex closes, and support `Range` / HLS segment resume.
@@ -25,8 +25,8 @@ Aplex Cinema is an offline-first movie and series browser with zero-ad playback 
 ## 4. Verification Baseline (v1.0.1, build 44 — refreshed 25 Dec 2026)
 
 - Unit tests: **104 passed, 0 failed, 0 errors, 0 skipped**
-- Release lint: **0 errors**, 183 warnings, 1 hint
-- Release APK: **`Aplex.apk`** (**3,179,731 bytes**), V3.0 signed, SHA-256 `d82f56aa4c7ca404718d495260ece2efe816aa00537189165f4eb92ff21037df`
+- Release lint: **0 errors**, 182 warnings, 1 hint
+- Release APK: **`Aplex.apk`** (**3,256,719 bytes**), V3.0 signed, SHA-256 `9019159c592a44782c8d8bd3242e30c84a3cbdf78932aaec4b1aedbcb8aadf02`
 - Live Worker endpoints and CORS verified post-deployment.
 - Real-device visual QA remains recommended since no `adb` device is attached in the build environment.
 
