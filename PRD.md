@@ -1,6 +1,6 @@
 # Aplex Cinema — Product Requirements (PRD)
 
-**Package:** `com.aplex` · **Current source version:** 1.15.14 (code 35) ·
+**Package:** `com.aplex` · **Current source version:** 1.15.15 (code 36) ·
 **Platform:** Android (minSdk 24)
 
 ## 1. Product summary
@@ -78,6 +78,10 @@ scroll.
 
 - Poster cards show complete title/subtitle text under the poster; grids
   auto-append near the bottom so rows stay complete.
+- Home horizontal shelves (Continue Watching and AI Picks For You) compute
+  card width from the screen width and grid gaps so exactly one complete grid
+  row fits edge-to-edge — 3 cards on phones, matching the Latest grid, with no
+  clipped or peeking next card. Wider layouts match 4/5 grid columns.
 - Header scroll-away (5.1) removes the fixed header that previously cut the
   first visible row.
 
@@ -155,7 +159,7 @@ scroll.
 
 ## 9. QA / acceptance
 
-- `:app:testDebugUnitTest` — all JVM tests pass (currently 67).
+- `:app:testDebugUnitTest` — all JVM tests pass (currently 69).
 - `:app:lintRelease` — 0 errors.
 - `:app:assembleRelease` — signed APK verifies with `apksigner` using the
   upload certificate; package/version checked.

@@ -3,7 +3,32 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Local Follow-up Audit (v1.15.14, code 35)
+## Current Local Follow-up Audit (v1.15.15, code 36)
+
+**v1.15.15 makes Home shelves show exactly 3 cards per row cleanly.**
+
+- The "AI Picks For You" and "Continue Watching" shelves used fixed 108dp
+  cards, which showed three cards with a half-clipped fourth or right-edge
+  card depending on screen width. Home shelves now compute each card width
+  from the screen width, grid outer padding (12dp) and 10dp gaps so exactly
+  one complete grid row fits edge-to-edge: **3 cards on phones**, matching the
+  3-column Latest grid, and 4/5 columns on wider layouts.
+- Both shelves use `Modifier.fillMaxWidth()` and the same computed
+  `homeShelfCardWidthDp` shared with `HomeShelfWidthTest`; the peeking/clipped
+  next card is gone.
+- Final v1.15.15 verification: `:app:testDebugUnitTest` passed with **69 tests,
+  0 failures, 0 errors** (including `HomeShelfWidthTest` filling 360/393/600/
+  900dp viewports exactly); `:app:lintRelease` passed with **0 errors and 150
+  warnings**; `:app:assembleRelease` succeeded. The signed release APK is
+  **2,904,029 bytes**, SHA-256
+  `6aea600cd9175fab05042ae7cf7306dd26d7232616dbe8123557df6e513f78c6`, package
+  `com.aplex` v1.15.15 (code 36). `apksigner` verifies it (v2+v3) with the same
+  upload certificate as v1.15.12 (SHA-256
+  `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`). No
+  Android device/emulator was attached, so live visual verification remains
+  pending.
+
+## Local Follow-up Audit (v1.15.14, code 35)
 
 **v1.15.14 fixes player first-open poster flash, forced autoplay and play/pause blinking.**
 

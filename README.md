@@ -11,7 +11,7 @@
 | Feature | Description |
 |---------|-------------|
 | 🔍 **Smart Search** | Search bar right on Home and Search — live backend `/api/search.php` results with mirror retry, auto-correct spelling, poster suggestions while typing and catalog learning — never fake homepage results |
-| 🤖 **In-Built AI** | "AI Picks For You" (Home), "More Like This" (Detail), smart Continue Watching order — all learned on-device |
+| 🤖 **In-Built AI** | "AI Picks For You" (Home, 3 cards per row cleanly aligned with the grid), "More Like This" (Detail), smart Continue Watching order — all learned on-device |
 | 🔁 **Resume Playback** | Back out of a movie, reopen later → resumes from your saved position when you tap Play — never auto-plays |
 | 🛡️ **Zero-Ad Shield V2** | Blocks ad networks, fetch/XHR/beacon/WebSocket calls, pop-unders, casino/push ads, Telegram links, APK downloads — MutationObserver instant sweep |
 | 🔄 **Self-Healing Backend** | API down? App auto-probes mirrors, switches to a working backend, falls back to HTML scrape — zero user action |
@@ -40,6 +40,7 @@
 
 | Version | APK | Date |
 |---------|-----|------|
+| **1.15.15** (build 36) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.15/Aplex.apk) | 25 Dec 2026 |
 | **1.15.14** (build 35) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.14/Aplex.apk) | 25 Dec 2026 |
 | **1.15.13** (build 34) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.13/Aplex.apk) | 25 Dec 2026 |
 | **1.15.12** (build 33) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.12/Aplex.apk) | 24 Dec 2026 |
