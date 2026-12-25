@@ -26,8 +26,9 @@
 - Worker API: `https://aplex-api.aplex-cinema.workers.dev`
 - Auth origin: the Neon Auth endpoint configured in `AplexCloud.kt`.
 - Worker routes: `/health`, `/api/config`, `/api/sync`, `/api/notifications`,
-  `/api/backup` (including an individual backup id), `/api/account`,
-  `/api/sign-out` and `/api/me`.
+  `/api/backup` (including an individual backup id), `/api/devices` (and
+  `/api/devices/:id`), `/api/profiles`, `/api/account`, `/api/sign-out` and
+  `/api/me`.
 - Cloud sync is opt-in and authenticated. Worker/database credentials belong in
   the deployment provider's secret store; client signing passwords belong only
   in the ignored local signing file or environment variables.

@@ -3,7 +3,164 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Follow-up Audit (v1.15.17, code 38)
+## Current Public A–Z Audit (v1.0, code 43 — Fresh Public Release)
+
+**Fresh public launch (`v1.0`, `versionCode = 43` so Android updates seamlessly over earlier `v1.15.x` builds). All 31 legacy public GitHub releases and tags (`v1.1.0`–`v1.15.17`) are removed at the user's explicit request and replaced by `v1.0`.**
+
+### Fixes & Upgrades Built in v1.16.0
+1. **Home Shelves Intermittent Visibility Fix (`HomeCatalogScreen.kt`, `AplexMotionComponents.kt`)**
+   - Root cause 1: `Continue Watching` and `AI Picks For You` checked `currentPage == 1`, so the moment endless scroll appended page 2 (`1–59 of 863`), `currentPage` became `2` and the shelves vanished. Fixed to check `selectedProvider == OttProvider.LATEST` with `currentPage == 1 || range.startsWith("1–") || range.startsWith("1-")` plus stable grid keys (`home_cw_shelf`, `home_ai_shelf`).
+   - Root cause 2: `AnimatedPosterCard` initialized `cardVisible = false` (`alpha = 0f`), leaving empty dark holes underneath the shelf headers during cold start / rapid recomposition. Cards now render immediately at `alpha = 1f`.
+2. **Detail Missing Banner / Backdrop Fix (`HdPlay4uParser.kt`, `DetailAndPlayerScreens.kt`)**
+   - Live API check on `Avengers: Doomsday *V3Cam` (`tt21357150`) showed TMDB backdrop `w780/tXNt66khUBZcusc22INKCeGRr4l.jpg` returns HTTP `200` (107 KB), and page HTML stored it under `"landscape"` rather than `"backdrop"`.
+   - Expanded `JSON_BACKDROP_REGEX` to match `backdrop|backdrop_url|backdrop_path|landscape`, added backdrop extraction to `collectMediaItemsFromJson()`, added `twitter:image` fallback in `parseDetail()`, and optimized `/t/p/w1280/` → `/t/p/w780/`.
+   - When any title genuinely lacks a wide backdrop or fails to load, `MediaDetailScreen` now renders a soft atmospheric blurred hero backdrop from `posterUrl` decoded at `48×32` (bilinear hardware blur + warm radial amber vignette + deep bottom scrim) instead of an empty dark rectangle.
+3. **Splash Screen & Adaptive Monochrome Icon Fix (`res/drawable-nodpi/`, `res/drawable/`, `res/values*/themes.xml`, `res/mipmap-anydpi-v26/`)**
+   - Generated a real circular-masked **`576×576` RGBA PNG** (`drawable-nodpi/ic_aplex_splash_icon.png`, exact `#FF0C1117` match to `@color/aplex_splash_bg`) directly from the authentic `ic_aplex_brand.jpg` artwork so Android 12–16 SplashScreen renders the exact original Aplex logo with zero distortion or clipping (replaced the temporary hand-drawn `ic_aplex_splash_vector.xml`).
+   - Added a proper **Android 13+ monochrome themed vector icon** (`ic_aplex_monochrome.xml`) so themed launchers no longer turn the opaque JPEG into a solid square blob.
+   - Wired `@drawable/splash_screen` to `values/themes.xml` and `values-night/themes.xml` for API 24–30 and cleaned `values-v31/themes.xml` and `values-night-v31/themes.xml` (`windowSplashScreenAnimationDuration = 220`).
+4. **Official Mobile Download System (`HlsPlaylistParser.kt`, `AplexDownloader.kt`, `DetailAndPlayerScreens.kt`, `AplexViewModel.kt`, `AndroidManifest.xml`)**
+   - Replaced `MediaDetailScreen`'s top-right Share icon with an **Official Download button** (`detail_download_button`) showing live circular progress or emerald completion check, opening `OfficialDownloadSheetContent`.
+   - Direct video files (`.mp4`/`.mkv`/`.webm`/`.mov`) enqueue into Android's official **`DownloadManager`** (`Downloads/Aplex/`).
+   - Unsealed HLS `.m3u8` / `/range/` VOD streams download via OkHttp (manual redirect check via `PlaybackUrl.isAllowedStreamRedirect`, optional RFC 8216 `AES-128` decryption, rejects DRM/`SAMPLE-AES` & live playlists honestly) directly to official **`MediaStore.Downloads` (`Download/Aplex/`)** on API 29+ (public `Downloads/Aplex/` on API 24–28) with real `NotificationCompat` progress/completion notifications.
+   - Protected/sealed/embed-only servers fail honestly with a clear message instead of creating broken files. Added per-episode download buttons on series rows.
+   - Added `POST_NOTIFICATIONS` (optional runtime prompt on API 33+) and `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion="28"`).
+5. **Redesigned Advanced Onboarding (`OnboardingScreen.kt`, `OnboardingTransformTest.kt`)**
+   - Rebuilt as a 4-page swipeable 3D card deck (`HorizontalPager`) with perspective `rotationY`/`rotationZ`/scale/parallax depth transforms, tap-to-fan welcome cards, tap-to-flip stacked discover deck, living mini-player mockup card with animated seek bar & floating satellite cards, cinema spotlight + bokeh atmosphere, glass shimmer sweep, Back/Skip/tappable progress pills, animated consent card, and full `reduceMotion` / `amoledBlack` support.
+6. **Settings Offline Catalog Sync Paged Slider (`WatchlistAndSettingsScreens.kt`, `ProviderSyncRowLayoutTest.kt`)**
+   - Replaced the clipped `LazyRow` (`"Bollywo..."`) with an edge-to-edge `HorizontalPager` powered by `providerSyncStatusRowLayout(...)`: shows only exact complete uniform pills per line (4 balanced pages × 4 pills on 360–412dp phones, 3/page on narrow phones), tappable page dots, and auto-follow of the actively syncing provider.
+7. **Core v1.16.0 Security, Player, Backend & Library Upgrades**
+   - Keystore AES-256-GCM encryption for `cloud_session_cookie` (`AplexKeystoreCrypto.kt`), Screen Privacy (`FLAG_SECURE`), privacy-safe local crash log viewer (`AplexCrashLogger.kt`), Change PIN flow, SAF JSON local backup export/import, and launcher shortcuts (`shortcuts.xml`).
+   - Player: swipe-to-seek, press-and-hold `2x` speed, PiP Play/Pause/±10s `RemoteAction` buttons, external `.srt`/`.vtt` loader (`SubtitleParser.kt`) + size/box styling, persisted speed/aspect & preferred audio/sub language, 3s server auto-failover, and 5s Next Episode countdown.
+   - Backend & UI: 14/16 providers accelerated via `/api/search.php` JSON API (`LATEST` & `ALL` remain on HTML/DOM), `/api/config` remote changelog/flags/min-version wiring, History limit `200 → 1000`, Watchlist filter/sort/Clear All, per-item History remove + Undo snackbar, clickable Genre/Director chips, Series season filter tabs + watched progress, Discover multi-filter dialog, AMOLED pure black theme, `AplexLoadingOrb` respects `Reduce Motion`, and renamed `ic_aplex_brand.jpg` + deleted scratch `inter_detail.html`.
+   - Local Worker (`cloud-backend/worker/src/index.mjs`, not deployed): added `GET /api/devices`, `DELETE /api/devices/:id`, and `GET/POST /api/profiles` with a `MAX_PROFILES_PER_USER = 10` cap (HTTP `409`).
+8. **Legal Pages & Documentation (`LegalScreen.kt`, `README.md`, `PRD.md`, `API.md`)**
+   - Updated all 4 legal documents (`Privacy Policy`, `Terms of Use`, `DMCA`, `Disclaimer`) to **25 December 2026**, accurately covering Official Downloads, Keystore AES-256-GCM encryption, `POST_NOTIFICATIONS` / legacy API 24–28 storage permission, `FLAG_SECURE`, local crash log, local JSON backups, and `/api/config`. Removed literal markdown backticks from Compose `Text`.
+   - Public launch version set to `versionName = "1.0"` with `versionCode = 43` so Android installs cleanly as an upgrade over `v1.15.x` without forcing uninstall.
+
+### Live Read-Only Endpoint Check (25 Dec 2026)
+- `https://hdplay4u.net/api/search.php?q=Avengers&per_page=3&page=1` → HTTP `200` (`engine: searchdb`).
+- `https://image.tmdb.org/t/p/w780/tXNt66khUBZcusc22INKCeGRr4l.jpg` → HTTP `200` (`image/jpeg`, 107,925 bytes).
+- `https://aplex-api.aplex-cinema.workers.dev/health` → HTTP `200` (`db: true`).
+- `https://aplex-api.aplex-cinema.workers.dev/api/me` → HTTP `200` (`user: null`).
+- `https://aplex-api.aplex-cinema.workers.dev/api/config` → HTTP `200` (**still returns `"authBaseUrl"` — live Worker deployment drift**).
+
+### Verification (v1.0, code 43)
+- **Worker:** `npm run check` (`node --check src/index.mjs`) passed (includes `handleProfiles` max-10 cap).
+- **Unit tests:** `:app:testDebugUnitTest` → **102 tests, 0 failures, 0 errors, 0 skipped** (includes `OnboardingTransformTest`, `ProviderSyncRowLayoutTest`, `HlsPlaylistParserTest`, `SubtitleParserTest`, `PlayerControlLayoutTest`, and `CatalogUrlBuilderTest`).
+- **Lint:** `:app:lintRelease` → **0 errors, 176 warnings, 1 hint**.
+- **Release build:** `:app:assembleRelease` succeeded (`minifyReleaseWithR8` + resource shrink).
+- **APK:** `Aplex.apk` & `Aplex-local.apk` (`com.aplex`, `1.0`, code `43`), **3,135,508 bytes**, SHA-256 `873226190e82b92e0b014f401799a5dd6181642efa8f74903b745492e90a34c1`.
+- **Signature:** `apksigner verify --print-certs` verified v3.0; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (matches v1.15.12–v1.15.21).
+
+### Still Pending / Requires External Action or Heavy New SDKs
+- **Live Worker deploy approval (High):** Live `aplex-api.aplex-cinema.workers.dev/api/config` still returns `authBaseUrl` and lacks the new local `/api/devices` and `/api/profiles` routes until `wrangler deploy` is approved and run.
+- **Real device visual QA (`adb` unavailable here):** Install `Aplex.apk` / `Aplex-local.apk` on a phone to visually verify the real circular Splash Screen icon, monochrome themed icon, 4-page Onboarding card deck, `Continue Watching` across endless scroll, Detail ambient banner fallback, Official Download sheet & notifications, Settings paged provider slider, and portrait/landscape player dock.
+- **Out of scope / requires heavy new dependencies or services:** Media3/ExoPlayer migration, Chromecast SDK, BiometricPrompt dependency, WorkManager background scheduler, SQLCipher, certificate pinning, Android TV Leanback, multi-profile UI, and Hindi/Nepali translations.
+
+## Previous Local A–Z Audit (v1.15.21, code 42 — not published)
+
+**This is a local review APK for user testing. No public release, git push, or live backend mutation was performed.**
+
+### Fixes Implemented in v1.15.21
+1. **Player Bottom Dock & Button Slider (`PlayerHudComponents.kt`, `PlayerScreen.kt`)**
+   - Root cause of ugly tall circles/ovals: `GlassChipButton` applied `heightIn(min = 48.dp)` / `minimumInteractiveComponentSize()` directly to the visible `CircleShape` `Surface`, stretching short labels (`1x`, `EN`, `Fit`, `Sound`, `Lock`) into vertical eggs or bulky circles.
+   - Root cause of clipped portrait buttons and landscape empty gap: a free-scrolling `LazyRow` let buttons clip half-off at the right edge in portrait (and under the old `>` arrow) and left dead space before `Lock` in landscape.
+   - Fix: every dock button and server chip now renders a **uniform 34dp-tall elongated horizontal stadium pill** inside a transparent **48dp-tall touch target**. `playerControlRowLayout(...)` calculates the exact integer number of complete buttons per row edge-to-edge:
+     - Portrait (~360–412dp): **4 complete elongated pills** per line edge-to-edge (63.75–76.75dp × 34dp, ratio 1.88–2.26:1), zero clipped buttons, clean horizontal paging with subtle pill indicator dots when `pageCount > 1`, plus a matching 48×34dp amber `Lock` pill.
+     - Landscape (~760–839dp inner row): **all 10 actions + labeled 72×34dp `Lock` pill** fit edge-to-edge on 1 line with zero blank gap.
+     - Active sleep timer now displays its compact countdown (`14:52`) in amber instead of static `"Sleep"`.
+     - Added 8dp outer horizontal dock margin and adjusted seek-feedback bottom offset (`160dp` landscape / `148dp` portrait).
+2. **Backend / Catalog / Parser / Fetcher (`HdPlay4uRepository.kt`, `HdPlay4uParser.kt`)**
+   - Fixed `fetchSearchViaApi()` mirror fallback bug: `!it.startsWith("www.")` filtered out `https://www.hdplay4u.net` when `base` was `https://hdplay4u.net`. Changed to `!it.equals(baseHost, ignoreCase = true)`.
+   - Hardened `resolveHlsQualities()` with a manual redirect-checked OkHttp client (`followRedirects(false)`, `PlaybackUrl.isAllowedStreamRedirect`, 5s/8s/10s timeouts) and `UrlGuard.isSafeHttpUrl` check on `masterUrl`.
+   - Fixed `parseSearchApi()` dropping `quality`, `availableQualities`, `releaseDate`, `isSeries`, `totalSeasons`, and `totalEpisodes` from live `/api/search.php` responses.
+   - Normalized trailing slashes in `resolvePosterUrl`, `resolveUrl`, and `parseSearchApi`; enforced `UrlGuard.isAllowedDetailUrl` on search `watch` URLs and `UrlGuard.isSafeHttpUrl` on `VIDEO_SRC_REGEX`, `RANGE_URL_REGEX`, and `IFRAME_REGEX` detail fallback streams.
+   - Extracted `"landscape"` from `__PA_PLAY__` `item` JSON and removed dead `val similar = ...take(0)` code and unused `val base` local.
+3. **Database, Deep Links, History & Pagination (`AplexDeepLink.kt`, `AplexViewModel.kt`)**
+   - Aligned `AplexDeepLink.parseQuery()` item IDs to the same SHA-256 16-hex hash of `detailUrl` used by `HdPlay4uParser`/`HdPlay4uRepository` (fixes duplicate Watchlist/History rows and unmatched bookmark state when opening shared links).
+   - Enriched existing Room `HistoryEntity` rows after `DetailResult.Success` (preserving original `viewedAt`).
+   - Fixed `loadNextCatalogPage()` and `loadNextSearchPage()` `rangeLabel` math so short final pages never produce inverted totals (e.g., `"1–813 of 84"`).
+4. **Ad Shield (`AplexAdBlocker.kt`, `PlayerScreen.kt`)**
+   - Split `MEDIA_NAVIGATION_EXTENSIONS` (`.m3u8`, `.mpd`, `.mp4`, `.mkv`, `.webm`) from `MEDIA_SAFE_EXTENSIONS` so fonts/CSS aren't treated as navigable direct media.
+   - Removed overly generic keywords (`"olympus"`, `"bonanza"`, `"aviator"`, `"scatter"`, `"it-sec"`) that could falsely block legitimate titles/hosts (*Olympus Has Fallen*, *The Aviator*), keeping real gambling brands/phrases intact.
+5. **Icons, Animations, Reduce Motion & ProGuard**
+   - Replaced repeated generic `Icons.Filled.Info` icons with semantic icons: `FormatQuote` (Tagline), `HighQuality` (Credits & Quality), `Groups` / `Person` (Cast & avatar fallback), `ErrorOutline` (Detail error), `CloudQueue` (Cloud backups), and `AutoMirrored.Filled.Help` (Help, FAQ & Changelog).
+   - Replaced repeated `Movie` / `Public` icons with distinct semantic icons across all 16 `OttProviderStrip` chips and all 10 `BROWSE_COLLECTIONS` cards; removed contradictory `minimumInteractiveComponentSize()` from `ProviderChip`.
+   - `AplexAmbientBackdrop`, `FeaturedHeroCarousel`, and `MediaDetailScreen` now skip allocating/ticking `rememberInfiniteTransition()` when `Reduce Motion` is enabled.
+   - Removed duplicate `kotlinx.coroutines` and dead `exoplayer2` rules from `app/proguard-rules.pro`; removed unused `AplexLoadingPill` import in `HomeCatalogScreen.kt`.
+
+### Live Read-Only Endpoint Audit (25 Dec 2026)
+- **Catalog origin:** `https://hdplay4u.net/` → `200`, `https://www.hdplay4u.net/` → `200`.
+- **All 16 `OttProvider` endpoints:** all 16 returned HTTP `200` (`?cat=latest`, `/`, `?tag=netflix`, `?tag=prime-video`, `?tag=jiohotstar`, `?tag=zee5`, `?industry=hollywood`, `?industry=bollywood`, `?industry=korean`, `?tag=south`, `?type=series`, `?type=movie`, `?lang=hi`, `?lang=en`, `?lang=ta`, `?lang=te`).
+- **Search API:** `https://hdplay4u.net/api/search.php?q=batman&per_page=1&page=1` → `200`, `engine: "searchdb"`, `ok: true`; also accepts category filters (`?q=&tag=netflix&per_page=1&page=1` → `200`).
+- **Cloud Worker:** `/health` → `200` (`db: true`), `/api/me` unauth → `200` (`user: null`), `/api/sync` unauth → `401` (`Sign in required`), Neon Auth `/get-session` → `200`.
+- **GitHub Releases:** latest public release is `v1.15.17` (`Aplex.apk`, 2,904,022 bytes).
+- **Secrets check:** `git ls-files` shows only `.env.example` and `local-signing.properties.example` (no keystores, passwords, or `wrangler.toml` tracked).
+
+### Open / Pending Audit Findings (Action Not Taken Without Approval)
+1. **LIVE WORKER DEPLOYMENT DRIFT (High):** Live `https://aplex-api.aplex-cinema.workers.dev/api/config` still returns `"authBaseUrl"` even though local `cloud-backend/worker/src/index.mjs` removed it in v1.15.12. Redeploying the Worker updates live hardening (`wrangler deploy` inside `cloud-backend/worker/`).
+2. **Cloud session cookie storage (Medium):** `aplex_prefs` stores the Neon Auth session cookie unencrypted in app-private SharedPreferences (`allowBackup=false`, device transfer disabled). Android Keystore / encrypted storage remains a follow-up hardening item.
+3. **Stale documentation & leftover root files (Low):** `README.md` still mentions the removed Home search bar (removed v1.15.6), removed `Genres, Languages, Years` Discover tabs (removed v1.15.8), and `≈ 2 MB` APK size (~2.92 MB actual). `inter_detail.html` (178 KB scratch HTML) sits in the repo root.
+4. **Search API category optimization (Info):** `/api/search.php` supports `tag`, `industry`, `lang`, and `type` filters directly as JSON, which could eventually speed up category loading compared to the Tier-2 headless WebView DOM bridge (needs parity testing before switching).
+5. **Minor code notes (Low):** `AplexPreferences.saveTitleGenres()` still uses comma-joined strings rather than JSON arrays; `AplexDatabase.observeHistory()` caps display at `LIMIT 200` while cloud sync pulls up to `1000`; `ic_aplex_foreground_1797988185363.jpg` uses a timestamped filename; no instrumented Room 1→2 migration test runs in this JVM-only environment.
+6. **Device/Visual verification gap:** No Android device/emulator is attached (`adb`), so live visual inspection on phone portrait and landscape screens is pending user install of `Aplex-local.apk`.
+
+### Verification (v1.15.21, code 42)
+- **Worker:** `npm run check` (`node --check src/index.mjs`) passed.
+- **Unit tests:** `:app:testDebugUnitTest` → **87 tests, 0 failures, 0 errors, 0 skipped** (includes new `playerControlRowLayout` portrait/landscape tests, `search.php` quality badge check, deep-link SHA-256 ID match check, and private-host fallback stream rejection check).
+- **Lint:** `:app:lintRelease` → **0 errors, 149 warnings**.
+- **Release build:** `:app:assembleRelease` succeeded.
+- **Local APK:** `Aplex-local.apk` (`com.aplex`, `1.15.21`, code `42`), **2,920,419 bytes**, SHA-256 `ddda5fde1fd31039375b678d2408d875cf0b554fb0511d7a9849a9619c90e451`.
+- **Signature:** `apksigner verify --print-certs` verified v3.0; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (matches v1.15.12–v1.15.20). Public `Aplex.apk` unchanged.
+
+## Previous Local A–Z Audit (v1.15.20, code 41 — not published)
+
+**This is a local review APK for user testing. No public release or backend
+mutation was performed.**
+
+- **Video and player UI:** portrait playback now defaults to Fit, preserving the
+  source aspect ratio instead of stretching faces and scenery. Zoom performs a
+  uniform center crop; Fill remains an explicit stretch option. Standalone and
+  isolated WebView video default to `object-fit: contain`. The immersive player
+  keeps one glass dock in portrait and landscape; every available action and
+  server selector is in one horizontal row. Landscape actions spread across the
+  dock instead of leaving a large blank gap; floating scroll arrows were removed
+  so they cannot cover portrait buttons. Dock padding was reduced without
+  increasing button-row height; Lock stays pinned at the row edge.
+- **Catalog URL:** the normalized, HTTPS-only source is
+  `https://hdplay4u.net`; the allowed origin returned HTTP 200 during this
+  read-only audit. URL policy restricts catalog hosts and rejects credentials
+  and local/private destinations.
+- **Cloud API:** `https://aplex-api.aplex-cinema.workers.dev/health` returned
+  HTTP 200 with `db: true`; public config returned API v1; unauthenticated
+  `/api/sync` returned HTTP 401. No sync, backup, account or other mutating
+  operation was called. Worker SQL is parameterized and scoped by authenticated
+  user; mutation routes enforce client/origin checks.
+- **Database:** local Room is schema v2 with an explicit 1→2 migration and no
+  destructive fallback. Cloud schema is Neon Postgres; live health confirms the
+  Worker can query it. Cloud session cookies are held in app-private
+  SharedPreferences and app backup/transfer is disabled; Android app-layer
+  encryption for that cookie remains a security-hardening follow-up.
+- **Security/config:** Android cleartext is disabled except the documented
+  CloudFront/Akamai media domains. Catalog, cloud, auth and update clients use
+  HTTPS host/path checks; the cloud client disables redirects. No signing
+  keystore or local-signing properties are tracked by Git.
+- **Verification:** 85 JVM tests passed (0 failures/errors/skips);
+  `:app:lintRelease` passed with 0 errors and 148 warnings; `:app:assembleRelease`
+  succeeded; Worker `npm run check` passed. The remaining lint findings are
+  warnings (mostly KTX/style/resource and dependency-freshness suggestions).
+- **Local APK:** `Aplex-local.apk`, package `com.aplex`, version 1.15.20 (code
+  41), 2,904,028 bytes; SHA-256
+  `f2c1050b0d36311b65505ab9c5c3d7fe5f25977998586dfdc42a86369f786d0e`.
+  `apksigner` verified v2+v3; certificate SHA-256
+  `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`.
+  Public `Aplex.apk` remains unchanged.
+- **Visual limitation:** no Android device/emulator is connected, so this build
+  has not had live portrait/landscape visual testing. The user should verify
+  the local APK before deciding whether to publish.
+
+## Published Follow-up Audit (v1.15.17, code 38)
 
 **v1.15.17 includes the latest local player, quality and History-screen fixes.**
 

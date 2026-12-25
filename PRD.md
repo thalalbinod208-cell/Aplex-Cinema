@@ -1,6 +1,6 @@
 # Aplex Cinema — Product Requirements (PRD)
 
-**Package:** `com.aplex` · **Current source version:** 1.15.17 (code 38) ·
+**Package:** `com.aplex` · **Current source version:** 1.16.0 (code 43) ·
 **Platform:** Android (minSdk 24)
 
 ## 1. Product summary
@@ -99,13 +99,13 @@ scroll.
 - Header scroll-away (5.1) removes the fixed header that previously cut the
   first visible row.
 
-### 5.4 Player HUD (narrow phones)
+### 5.4 Player HUD (uniform elongated pills)
 
-- One compact row fits Quality, Audio, Captions (CC), Speed and highlighted
-  Lock; More/Lock stay pinned while the primary strip can scroll only if a
-  very large system font scale needs it.
-- Secondary actions (Sound, Aspect, Sleep, Share, External, Next Episode)
-  live under **More** on narrow screens; wider screens keep the full strip.
+- Every bottom-dock action and server chip renders a uniform 34dp-tall elongated
+  horizontal stadium pill inside a transparent 48dp touch target.
+- `playerControlRowLayout` computes the exact integer count of complete buttons
+  that fit per row edge-to-edge (zero clipped buttons in portrait with subtle
+  page dots; all actions + labeled Lock edge-to-edge in landscape).
 - While buffering, center transport buttons hide so the buffering card never
   overlaps play/pause. Seek/resume feedback appears above the bottom dock,
   not stacked over the center controls.
@@ -142,11 +142,11 @@ scroll.
 - Playback: explicit user-started HLS byte-range/redirect-safe fetching,
   Referer handling, MIME sniffing, no forced autoplay or first-open poster
   artwork, ad-block/promo hiding, error retry surface.
-- Data: Room (watchlist/history/resume/settings) with explicit migration;
-  DataStore preferences; backups disabled (`allowBackup=false`).
+- Data: Room (watchlist/history/resume/settings, history limit 1000) with explicit migration;
+  SharedPreferences (cloud cookie encrypted via Android Keystore AES-256-GCM); backups disabled (`allowBackup=false`).
 - Cloud (opt-in): Worker API (`/health`, `/api/config`, `/api/sync`,
-  `/api/notifications`, `/api/backup`, `/api/account`, `/api/sign-out`,
-  `/api/me`), Neon Auth/Postgres; see `API.md`.
+  `/api/notifications`, `/api/backup`, `/api/devices`, `/api/profiles`,
+  `/api/account`, `/api/sign-out`, `/api/me`), Neon Auth/Postgres; see `API.md`.
 - Updates: GitHub release check with explicit user install confirmation.
 
 ## 7. Security and privacy requirements

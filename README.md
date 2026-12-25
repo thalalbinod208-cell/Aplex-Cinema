@@ -10,7 +10,7 @@
 
 | Feature | Description |
 |---------|-------------|
-| 🔍 **Smart Search** | Search bar right on Home and Search — live backend `/api/search.php` results with mirror retry, auto-correct spelling, poster suggestions while typing and catalog learning — never fake homepage results |
+| 🔍 **Smart Search** | Search inside Discover — live backend `/api/search.php` results with mirror retry, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, poster suggestions while typing and catalog learning — never fake homepage results |
 | 🤖 **In-Built AI** | "AI Picks For You" (Home, 3 cards per row cleanly aligned with the grid), "More Like This" (Detail), smart Continue Watching order — all learned on-device |
 | 🔁 **Resume Playback** | Back out of a movie, reopen later → resumes from your saved position when you tap Play — never auto-plays |
 | 🛡️ **Zero-Ad Shield V2** | Blocks ad networks, fetch/XHR/beacon/WebSocket calls, pop-unders, casino/push ads, Telegram links, APK downloads — MutationObserver instant sweep |
@@ -19,10 +19,12 @@
 | 📜 **Recent Searches** | Tap to re-run, swipe to remove, clear all |
 | ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, advanced Offline Catalog Sync, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
 | 📱 **Update Notifier** | Checks GitHub releases on app start; center popup with "Update Now" when new version available |
-| 🧭 **Discover Hub & Categories** | Live **Categories** tab with all 16 backend providers/filters (Latest, All, Netflix, Prime Video, JioHotstar, ZEE5, Hollywood, Bollywood, Korean, South, Web Series, Movies, Hindi, English, Tamil, Telugu) with chips, pagination, offline snapshots plus Trending, Top Rated, Genres, Languages, Years and Collections |
+| 🧭 **Discover Hub & Categories** | Live **Categories** tab with all 16 backend providers/filters (14/16 accelerated via `/api/search.php` JSON API) with chips, pagination, offline snapshots plus Trending, Top Rated and Collections |
 | 📥 **Offline Catalog Sync** | On-device sync engine for all 16 backend category/filter URLs A–Z plus gentle background prefetch — live per-provider progress chips, saved offline title counts, new-title deltas, automatic retry of failed providers, single-flight dedupe, Wi-Fi-only enforcement, on-disk snapshots with offline fallback, manual Sync Now and cache clear/reset |
-| ⏳ **Loading & Splash Polish** | Day/night/Android 12+ branded splash, orbital loaders for search, categories, sync, cloud backup/auth, cache calculation & clear, Watchlist/History loading cards, shimmer poster skeletons and hero/detail image loading spinners |
-| 🕘 **History & Continue Watching** | Full 200-title history page with Continue Watching progress bars and recent titles |
+| ⏳ **Loading & Splash Polish** | Real circular 576×576 RGBA splash icon matching `#0C1117` across Android 7–16 + Android 13+ monochrome icon, orbital loaders respecting Reduce Motion, shimmer poster skeletons and hero/detail image loading states |
+| 🕘 **History & Continue Watching** | Full 1,000-title history page with Continue Watching progress bars, per-item remove + Undo snackbar; shelves remain visible during endless scroll |
+| 📥 **Official Mobile Downloads** | Detail top-right Download button & sheet: direct MP4/MKV/WebM via Android `DownloadManager`, unsealed HLS VOD via OkHttp (`AES-128` supported) to `Downloads/Aplex/`, system notifications, per-episode downloads |
+| 🎬 **New 4-Page Onboarding** | 3D swipeable glass card deck with parallax layers, tap-to-flip cards, orbital glow rings, shimmer sweep, Skip/Back/tappable progress pills, and animated consent card |
 | 📜 **Help, FAQ & Changelog** | Fast Liquid Glass popup with support email, title requests, bug reports, expandable FAQs and full version history |
 | 🎬 **Pro Player Controls** | Clean black first open (no poster/autoplay), explicit Play/Pause, sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
 | 🔐 **Privacy Controls** | 4-digit PIN App Lock (re-locks after background), mature-content filter, onboarding, Help/FAQ/Changelog, title request & bug report email |
@@ -30,7 +32,7 @@
 | 🌌 **Cinematic UI/UX** | Living aurora backdrop, Ken Burns hero/detail motion, animated hero progress, pull-to-refresh, richer poster badges & resume bars |
 | ♿ **Appearance & Accessibility** | Text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
 | 🎭 **Mood Discovery & Voice Search** | Discover's Explore-by-mood chips + Surprise Me picker, microphone voice search and popular-search chips |
-| 🧭 **Unified Discover** | Search + Browse (Trending, Top Rated, Genres, Languages, Years, Collections) merged into one tab; live pull-to-refresh; Back returns to idle feed |
+| 🧭 **Unified Discover** | Search + multi-filter sheet + Browse (Categories, Trending, Top Rated, Collections) merged into one tab; live pull-to-refresh; Back returns to idle feed |
 | ☁️ **Aplex Cloud** | Optional account sync for watchlist, history, resume positions and settings; cloud backups, restore and delete account |
 | 🎯 **Scrollable Chrome** | The top header scrolls away with Home, Discover, Watchlist, Settings and History content; posters and rows scroll underneath the lighter translucent bottom dock with no blank band beneath it, and bottom content padding keeps the last items reachable |
 
@@ -40,14 +42,7 @@
 
 | Version | APK | Date |
 |---------|-----|------|
-| **1.15.17** (build 38) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.17/Aplex.apk) | 25 Dec 2026 |
-| **1.15.16** (build 37) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.16/Aplex.apk) | 25 Dec 2026 |
-| **1.15.15** (build 36) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.15/Aplex.apk) | 25 Dec 2026 |
-| **1.15.14** (build 35) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.14/Aplex.apk) | 25 Dec 2026 |
-| **1.15.13** (build 34) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.13/Aplex.apk) | 25 Dec 2026 |
-| **1.15.12** (build 33) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.12/Aplex.apk) | 24 Dec 2026 |
-| **1.15.5** (build 26) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.5/Aplex.apk) | 24 Dec 2026 |
-| **1.15.4** (build 25) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.4/Aplex.apk) | 24 Dec 2026 |
+| **1.0** (build 43) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0/Aplex.apk) | 25 Dec 2026 |
 | **1.15.3** (build 24) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.3/Aplex.apk) | 24 Dec 2026 |
 | **1.15.2** (build 23) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.2/Aplex.apk) | 24 Dec 2026 |
 | **1.15.1** (build 22) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.1/Aplex.apk) | 24 Dec 2026 |
@@ -96,7 +91,7 @@
 - Room + Flow + Coroutines
 - OkHttp + headless WebView (DOM bridge)
 - HLS.js / native VideoView playback
-- R8 / ProGuard minified release (≈ 2 MB)
+- R8 / ProGuard minified release (≈ 2.9 MB)
 
 ---
 
