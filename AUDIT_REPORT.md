@@ -3,7 +3,29 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Local Follow-up Audit (v1.15.12, code 33)
+## Current Local Follow-up Audit (v1.15.13, code 34)
+
+**v1.15.13 restores the classic Home feed density and translucent dock overlay.**
+
+- Home's Latest grid again shows two poster rows at rest like classic Aplex:
+  the Explore-by-mood block moved to idle Discover, the hero carousel is
+  tightened from 238dp to 200dp, and the reserved 136dp dock gap was removed.
+- The floating bottom dock overlays scrolling content again on every tab
+  (Home, Discover, Watchlist, History, Settings) with a lighter glass fill
+  (alpha 0.34/0.42/0.54) so posters and rows remain visible through it and no
+  empty dark band sits beneath the footer.
+- Each tab keeps 118dp bottom content padding so the last poster, row or
+  settings control can scroll clear of the dock and stays reachable.
+- Final v1.15.13 verification: `:app:testDebugUnitTest` passed with **65 tests,
+  0 failures, 0 errors**; `:app:lintRelease` passed with **0 errors and 150
+  warnings**; `:app:assembleRelease` succeeded. The signed release APK is
+  **2,904,040 bytes**, SHA-256
+  `38a1e6f0098e40f4ca56682b8a272cf86be125bffb1eea705297161549b8a618`, package
+  `com.aplex` v1.15.13 (code 34). `apksigner` verifies it (v2+v3) with the same
+  upload certificate as v1.15.12 (SHA-256
+  `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`).
+
+## Local Follow-up Audit (v1.15.12, code 33)
 
 **v1.15.12 published as a public GitHub release with a new signing key (see below).**
 

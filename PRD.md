@@ -1,6 +1,6 @@
 # Aplex Cinema — Product Requirements (PRD)
 
-**Package:** `com.aplex` · **Current source version:** 1.15.12 (code 33) ·
+**Package:** `com.aplex` · **Current source version:** 1.15.13 (code 34) ·
 **Platform:** Android (minSdk 24)
 
 ## 1. Product summary
@@ -63,11 +63,16 @@ scroll.
 
 ### 5.2 Bottom dock
 
-- Floating glass dock (Home, Discover, Watchlist, Settings) overlays the
-  bottom with system-bar padding.
-- Screen content is padded above the dock on phones so posters, captions and
-  controls are fully reachable; the dock itself is translucent Liquid Glass
-  over the opaque app background (no wallpaper shows through).
+- Floating glass dock (Home, Discover, Watchlist, Settings, History) overlays
+  the bottom with system-bar padding, like classic Aplex.
+- Screen content scrolls continuously behind the dock; there is no reserved
+  blank strip or empty background under the glass. The dock uses lighter
+  translucent Liquid Glass so posters and rows stay readable through it.
+- Each scrollable tab keeps bottom content padding so the final row, control
+  or caption can scroll fully clear of the dock and remain reachable.
+- Home removes the Explore-by-mood block from above Latest (moved to idle
+  Discover) and uses a tighter 200dp hero so two rows of Latest posters are
+  visible at rest like the classic feed.
 
 ### 5.3 Movie cards
 
