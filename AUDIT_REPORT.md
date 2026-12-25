@@ -33,7 +33,7 @@
    - Keystore AES-256-GCM encryption for `cloud_session_cookie` (`AplexKeystoreCrypto.kt`), Screen Privacy (`FLAG_SECURE`), privacy-safe local crash log viewer (`AplexCrashLogger.kt`), Change PIN flow, SAF JSON local backup export/import, and launcher shortcuts (`shortcuts.xml`).
    - Player: swipe-to-seek, press-and-hold `2x` speed, PiP Play/Pause/±10s `RemoteAction` buttons, external `.srt`/`.vtt` loader (`SubtitleParser.kt`) + size/box styling, persisted speed/aspect & preferred audio/sub language, 3s server auto-failover, and 5s Next Episode countdown.
    - Backend & UI: 14/16 providers accelerated via `/api/search.php` JSON API (`LATEST` & `ALL` remain on HTML/DOM), `/api/config` remote changelog/flags/min-version wiring, History limit `200 → 1000`, Watchlist filter/sort/Clear All, per-item History remove + Undo snackbar, clickable Genre/Director chips, Series season filter tabs + watched progress, Discover multi-filter dialog, AMOLED pure black theme, `AplexLoadingOrb` respects `Reduce Motion`, and renamed `ic_aplex_brand.jpg` + deleted scratch `inter_detail.html`.
-   - Local Worker (`cloud-backend/worker/src/index.mjs`, not deployed): added `GET /api/devices`, `DELETE /api/devices/:id`, and `GET/POST /api/profiles` with a `MAX_PROFILES_PER_USER = 10` cap (HTTP `409`).
+   - Deployed Worker (`cloud-backend/worker/src/index.mjs`, live version **15**, `16250857-8f3b-4acd-b10b-ec49f7465a21`, `2026-12-25T08:37:21Z`): removed `authBaseUrl` from `/api/config`, added `GET /api/devices`, `DELETE /api/devices/:id`, and `GET/POST /api/profiles` with a `MAX_PROFILES_PER_USER = 10` cap (HTTP `409`).
 8. **Legal Pages & Documentation (`LegalScreen.kt`, `README.md`, `PRD.md`, `API.md`)**
    - Updated all 4 legal documents (`Privacy Policy`, `Terms of Use`, `DMCA`, `Disclaimer`) to **25 December 2026**, accurately covering Official Downloads, Keystore AES-256-GCM encryption, `POST_NOTIFICATIONS` / legacy API 24–28 storage permission, `FLAG_SECURE`, local crash log, local JSON backups, and `/api/config`. Removed literal markdown backticks from Compose `Text`.
    - Public launch version set to `versionName = "1.0"` with `versionCode = 43` so Android installs cleanly as an upgrade over `v1.15.x` without forcing uninstall.
@@ -43,7 +43,10 @@
 - `https://image.tmdb.org/t/p/w780/tXNt66khUBZcusc22INKCeGRr4l.jpg` → HTTP `200` (`image/jpeg`, 107,925 bytes).
 - `https://aplex-api.aplex-cinema.workers.dev/health` → HTTP `200` (`db: true`).
 - `https://aplex-api.aplex-cinema.workers.dev/api/me` → HTTP `200` (`user: null`).
-- `https://aplex-api.aplex-cinema.workers.dev/api/config` → HTTP `200` (**still returns `"authBaseUrl"` — live Worker deployment drift**).
+- `https://aplex-api.aplex-cinema.workers.dev/api/config` → HTTP `200`, `authBaseUrl` removed (keys: `apiVersion`, `changelog`, `config`, `flags`, `ok`, `serverTime`); security headers verified (`cache-control: no-store`, `referrer-policy: no-referrer`, `x-content-type-options: nosniff`, `x-frame-options: DENY`).
+- `https://aplex-api.aplex-cinema.workers.dev/api/sync`, `/api/backup`, `/api/notifications`, `/api/devices`, `/api/profiles` → HTTP `401` (`Sign in required`).
+- `DELETE /api/devices/test-id` & `POST /api/profiles` → HTTP `403` (`Client verification required`) without `X-Aplex-Client: android`, HTTP `401` with it.
+- `OPTIONS /api/sync` CORS → `https://aplex.app` echoed; `https://evil.example.com` omitted.
 
 ### Verification (v1.0, code 43 — refreshed same-version publish)
 - **Worker:** `npm run check` (`node --check src/index.mjs`) passed (includes `handleProfiles` max-10 cap).
@@ -57,7 +60,6 @@
   - `DetailAndPlayerScreens.kt`: eliminated double-banner flash — shows clean dark scrim + centered `AplexLoadingOrb` while loading, fades in the real wide backdrop once, and activates the soft `48×32` ambient poster glow only when a title genuinely lacks or fails a wide banner; replaced `Surface(onClick)` 48dp height bloat on `Genres` and `Director` pills with compact uniform stadium pills.
 
 ### Still Pending / Requires External Action or Heavy New SDKs
-- **Live Worker deploy approval (High):** Live `aplex-api.aplex-cinema.workers.dev/api/config` still returns `authBaseUrl` and lacks the new local `/api/devices` and `/api/profiles` routes until `wrangler deploy` is approved and run.
 - **Real device visual QA (`adb` unavailable here):** Install `Aplex.apk` / `Aplex-local.apk` on a phone to visually verify the real circular Splash Screen icon, monochrome themed icon, 4-page Onboarding card deck, `Continue Watching` across endless scroll, Detail ambient banner fallback, Official Download sheet & notifications, Settings paged provider slider, and portrait/landscape player dock.
 - **Out of scope / requires heavy new dependencies or services:** Media3/ExoPlayer migration, Chromecast SDK, BiometricPrompt dependency, WorkManager background scheduler, SQLCipher, certificate pinning, Android TV Leanback, multi-profile UI, and Hindi/Nepali translations.
 
