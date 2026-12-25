@@ -12,7 +12,7 @@
 |---------|-------------|
 | 🔍 **Smart Search** | Search bar right on Home and Search — live backend `/api/search.php` results with mirror retry, auto-correct spelling, poster suggestions while typing and catalog learning — never fake homepage results |
 | 🤖 **In-Built AI** | "AI Picks For You" (Home), "More Like This" (Detail), smart Continue Watching order — all learned on-device |
-| 🔁 **Resume Playback** | Back out of a movie, reopen later → continues exactly where you left off |
+| 🔁 **Resume Playback** | Back out of a movie, reopen later → resumes from your saved position when you tap Play — never auto-plays |
 | 🛡️ **Zero-Ad Shield V2** | Blocks ad networks, fetch/XHR/beacon/WebSocket calls, pop-unders, casino/push ads, Telegram links, APK downloads — MutationObserver instant sweep |
 | 🔄 **Self-Healing Backend** | API down? App auto-probes mirrors, switches to a working backend, falls back to HTML scrape — zero user action |
 | 📦 **Endless Scroll** | Home & Search grids auto-append next page so rows always complete — no empty last row |
@@ -24,7 +24,7 @@
 | ⏳ **Loading & Splash Polish** | Day/night/Android 12+ branded splash, orbital loaders for search, categories, sync, cloud backup/auth, cache calculation & clear, Watchlist/History loading cards, shimmer poster skeletons and hero/detail image loading spinners |
 | 🕘 **History & Continue Watching** | Full 200-title history page with Continue Watching progress bars and recent titles |
 | 📜 **Help, FAQ & Changelog** | Fast Liquid Glass popup with support email, title requests, bug reports, expandable FAQs and full version history |
-| 🎬 **Pro Player Controls** | Sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
+| 🎬 **Pro Player Controls** | Clean black first open (no poster/autoplay), explicit Play/Pause, sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
 | 🔐 **Privacy Controls** | 4-digit PIN App Lock (re-locks after background), mature-content filter, onboarding, Help/FAQ/Changelog, title request & bug report email |
 | 🔗 **Deep Links & Share** | Share titles with `aplex://watch` deep links; offline banner + saved catalog fallback |
 | 🌌 **Cinematic UI/UX** | Living aurora backdrop, Ken Burns hero/detail motion, animated hero progress, pull-to-refresh, richer poster badges & resume bars |
@@ -40,6 +40,7 @@
 
 | Version | APK | Date |
 |---------|-----|------|
+| **1.15.14** (build 35) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.14/Aplex.apk) | 25 Dec 2026 |
 | **1.15.13** (build 34) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.13/Aplex.apk) | 25 Dec 2026 |
 | **1.15.12** (build 33) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.12/Aplex.apk) | 24 Dec 2026 |
 | **1.15.5** (build 26) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.5/Aplex.apk) | 24 Dec 2026 |

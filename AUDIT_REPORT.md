@@ -3,7 +3,47 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Local Follow-up Audit (v1.15.13, code 34)
+## Current Local Follow-up Audit (v1.15.14, code 35)
+
+**v1.15.14 fixes player first-open poster flash, forced autoplay and play/pause blinking.**
+
+- The own-HLS player page no longer embeds `POSTER_URL`/`v.poster` or any
+  title artwork, and site-page isolation strips `poster` attributes and
+  backgrounds. Opening a title shows a clean black surface while connecting
+  and before the first real `playing` event (the `<video>` stays at
+  `opacity: 0` until playback actually starts).
+- Removed forced autoplay from the own-HLS page (`MANIFEST_PARSED` and
+  `loadedmetadata` no longer call `play()`) and from the site-page isolation
+  focus script. Playback starts only from an explicit HUD Play tap.
+- Removed app-level audio-focus requests for WebView/Chromium playback; the
+  duplicate focus request caused an `AUDIOFOCUS_LOSS` callback that paused
+  Chromium right after start, producing the poster → black and pause → play
+  icon blink. Native VideoView keeps its API-26-guarded focus handling.
+- `PLAYER_CONTROLLER_JS` now queues explicit Play until media is ready
+  (`__aplexPlayRequested`), retries on `loadedmetadata`/`canplay`, cancels the
+  queue on Pause, and uses a generation token (`__aplexPlaySeq`) so stale
+  `play()` promise rejections cannot cancel a newer Play request. Telemetry
+  reports `pendingPlay` so the HUD icon follows real state.
+- Initial player state is paused (`isPlaying = false`) for both WebView and
+  native VideoView pages; native direct files prepare and seek to the resume
+  position but wait for Play, with pre-prepare Play/Pause intent preserved.
+- Resume position still applies silently once metadata arrives; the initial
+  "Resumed playback" pill was removed so no overlay pops over the black first
+  frame. Tests updated in `OwnHlsPlayerHtmlTest` (poster/autoplay absence and
+  play queue/token assertions).
+- Final v1.15.14 verification: `:app:testDebugUnitTest` passed with **67 tests,
+  0 failures, 0 errors**; `:app:lintRelease` passed with **0 errors and 150
+  warnings**; `:app:assembleRelease` succeeded. The signed release APK is
+  **2,904,036 bytes**, SHA-256
+  `deeb7b2c7517001a889f321f6e06c1533c3e6df353cc13e5e867e4628a830ede`, package
+  `com.aplex` v1.15.14 (code 35). `apksigner` verifies it (v2+v3) with the same
+  upload certificate as v1.15.12 (SHA-256
+  `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`). No
+  Android device/emulator was attached, so live visual verification remains
+  pending; the fix was validated by the bug recording timeline, source review,
+  unit tests, lint and the signed release build.
+
+## Local Follow-up Audit (v1.15.13, code 34)
 
 **v1.15.13 restores the classic Home feed density and translucent dock overlay.**
 

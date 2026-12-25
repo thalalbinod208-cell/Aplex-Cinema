@@ -1,6 +1,6 @@
 # Aplex Cinema — Product Requirements (PRD)
 
-**Package:** `com.aplex` · **Current source version:** 1.15.13 (code 34) ·
+**Package:** `com.aplex` · **Current source version:** 1.15.14 (code 35) ·
 **Platform:** Android (minSdk 24)
 
 ## 1. Product summary
@@ -93,6 +93,11 @@ scroll.
   not stacked over the center controls.
 - Play/pause sends explicit play or pause commands and state resets per
   stream, preventing duplicate/stale play-pause icons.
+- First player open is clean black with no title poster or movie/series
+  artwork, and playback never auto-starts. The stream stays paused until an
+  explicit Play tap; Play is queued safely until media is ready and Pause
+  cancels it. Resume position is applied silently without an initial resume
+  pill. Native direct-video files follow the same explicit Play behavior.
 
 ### 5.5 Onboarding
 
@@ -115,8 +120,9 @@ scroll.
 
 - Catalog: provider/category paging, search API with mirror fallback,
   offline snapshots + Wi-Fi-only sync, per-provider status, retry.
-- Playback: HLS byte-range/redirect-safe fetching, Referer handling,
-  MIME sniffing, ad-block/promo hiding, error retry surface.
+- Playback: explicit user-started HLS byte-range/redirect-safe fetching,
+  Referer handling, MIME sniffing, no forced autoplay or first-open poster
+  artwork, ad-block/promo hiding, error retry surface.
 - Data: Room (watchlist/history/resume/settings) with explicit migration;
   DataStore preferences; backups disabled (`allowBackup=false`).
 - Cloud (opt-in): Worker API (`/health`, `/api/config`, `/api/sync`,
@@ -149,7 +155,7 @@ scroll.
 
 ## 9. QA / acceptance
 
-- `:app:testDebugUnitTest` — all JVM tests pass (currently 65).
+- `:app:testDebugUnitTest` — all JVM tests pass (currently 67).
 - `:app:lintRelease` — 0 errors.
 - `:app:assembleRelease` — signed APK verifies with `apksigner` using the
   upload certificate; package/version checked.
