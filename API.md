@@ -1,43 +1,32 @@
-# Frontend, backend and URL/API notes
+# Aplex Cinema — External Services & API Overview
 
-## Android frontend
+> This is a **release-only repository** — no Android or backend source code is included here. This document summarizes public service endpoints used by `Aplex.apk` **v1.0** (build `43`).
 
-- `app/` is the Kotlin/Jetpack Compose Android application.
-- Main screens live in `app/src/main/java/com/example/ui/screens/`.
-- Catalog, playback, update and optional cloud clients live in
-  `app/src/main/java/com/example/data/remote/`.
-- The app id is `com.aplex`; the source version is declared in
-  `app/build.gradle.kts`.
+## Catalog & Media
 
-## Catalog and playback source
+- **Default catalog origin:** `https://hdplay4u.net` (HTTPS enforced; mirror fallback supported)
+- **Search & accelerated categories:** `/api/search.php` (14/16 provider/filter feeds use fast JSON responses; `Latest` and `All` use page parsing)
+- **Images:** TMDB poster and backdrop CDN (`w780` optimized backdrops with safe-URL checks)
+- **Safety:** All detail, stream, redirect, deep-link, and update URLs are validated against private/loopback/credentialed host rules.
 
-- Default catalog origin: `https://hdplay4u.net` (see
-  `BackendUrlPolicy.DEFAULT_BASE_URL`).
-- Search uses `/api/search.php?q=…&per_page=30&page=…`.
-- Provider/category URLs are built by `CatalogUrlBuilder`; the selected base
-  URL is normalized and allow-list checked before requests.
-- Detail pages and playback sources are treated as untrusted input. URL guards
-  reject unsafe hosts, credentials and local/private network targets.
-- Media requests may need per-session Referer/Range headers. The Android player
-  handles direct HLS in a restricted WebView and MP4/MKV in `VideoView`.
+## Optional Aplex Cloud (Live Worker v15)
 
-## Optional Aplex Cloud
+- **Base URL:** `https://aplex-api.aplex-cinema.workers.dev`
+- **Database & Auth:** Neon Postgres + Neon Auth (opt-in; passwords never stored on device; local session cookie encrypted with Android Keystore AES-256-GCM)
+- **Endpoints:**
+  - `GET /health` — public service and database readiness check
+  - `GET /api/config` — public config (`apiVersion`, `flags`, `config`, `changelog`; **`authBaseUrl` removed**)
+  - `GET /api/me` — optional session lookup
+  - `GET / POST /api/sync` — authenticated library/progress/settings sync
+  - `GET / POST /api/notifications` — authenticated notification read state
+  - `GET / POST /api/backup` and `GET / DELETE /api/backup/:id` — authenticated cloud backups (limit: 10 / 12 MB)
+  - `GET /api/devices` and `DELETE /api/devices/:id` — authenticated device management
+  - `GET / POST /api/profiles` — authenticated profile records (limit: 10/user)
+  - `DELETE /api/account` — authenticated account and cloud data deletion
+  - `POST /api/sign-out` — authenticated session revocation
+- **Protections:** CSRF origin / `X-Aplex-Client: android` verification on mutations, strict CORS allow-list, rate limiting, `cache-control: no-store`, `x-content-type-options: nosniff`, `x-frame-options: DENY`, `referrer-policy: no-referrer`.
 
-- Worker API: `https://aplex-api.aplex-cinema.workers.dev`
-- Auth origin: the Neon Auth endpoint configured in `AplexCloud.kt`.
-- Worker routes: `/health`, `/api/config`, `/api/sync`, `/api/notifications`,
-  `/api/backup` (including an individual backup id), `/api/devices` (and
-  `/api/devices/:id`), `/api/profiles`, `/api/account`, `/api/sign-out` and
-  `/api/me`.
-- Cloud sync is opt-in and authenticated. Worker/database credentials belong in
-  the deployment provider's secret store; client signing passwords belong only
-  in the ignored local signing file or environment variables.
-- Worker source and database schema are under `cloud-backend/worker/` and
-  `cloud-backend/schema.sql`.
+## Updates
 
-## Other external URLs
-
-- Update metadata and release downloads use the Aplex GitHub repository.
-- Poster/backdrop metadata uses TMDB image URLs; trailer links are validated
-  before opening.
-- Never add API tokens, passwords, cookies or private keys to this document.
+- App update checks query GitHub Releases on `thalalbinod208-cell/Aplex-Cinema` and verify APK package name, version, and signing certificate before opening the system installer.
+- Never place API keys, tokens, cookies, passwords, or private keys in this document.

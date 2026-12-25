@@ -1,100 +1,70 @@
 # 🎬 Aplex Cinema
 
-**Offline-first, AI-powered movie & series browser with zero-ad playback.**
+**Offline-first, AI-powered movie & series browser with zero-ad playback and official mobile downloads.**
 
+> Release-only repository — **no app source code is included here.**  
 > No account needed • Optional Aplex Cloud sync • No tracking/ads SDKs • On-device playback
 
 ---
 
-## ✨ Features
+## 📥 Download Latest Release
+
+| Version | Build | APK | Size | Date |
+|---------|-------|-----|------|------|
+| **v1.0** (`Latest`) | 43 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0/Aplex.apk) | 3.14 MB | 25 Dec 2026 |
+
+- **SHA-256:** `a8035ea7cf27cfa123f6868e00bd28b107e446d76b883914512eb6f6c86e1da4`
+- **Signing cert SHA-256 (V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
+- **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
+- **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0
+
+> Built with `versionCode = 43` and the same V3.0 signing key so devices on earlier builds (`v1.15.12+`) update cleanly in place without losing Watchlist, History, or settings. Devices coming from `v1.11.0` or earlier should uninstall the old app once before installing `v1.0`.
+
+---
+
+## ✨ What's in v1.0
 
 | Feature | Description |
 |---------|-------------|
-| 🔍 **Smart Search** | Search inside Discover — live backend `/api/search.php` results with mirror retry, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, poster suggestions while typing and catalog learning — never fake homepage results |
-| 🤖 **In-Built AI** | "AI Picks For You" (Home, 3 cards per row cleanly aligned with the grid), "More Like This" (Detail), smart Continue Watching order — all learned on-device |
-| 🔁 **Resume Playback** | Back out of a movie, reopen later → resumes from your saved position when you tap Play — never auto-plays |
-| 🛡️ **Zero-Ad Shield V2** | Blocks ad networks, fetch/XHR/beacon/WebSocket calls, pop-unders, casino/push ads, Telegram links, APK downloads — MutationObserver instant sweep |
-| 🔄 **Self-Healing Backend** | API down? App auto-probes mirrors, switches to a working backend, falls back to HTML scrape — zero user action |
-| 📦 **Endless Scroll** | Home & Search grids auto-append next page so rows always complete — no empty last row |
-| 📜 **Recent Searches** | Tap to re-run, swipe to remove, clear all |
-| ⚙️ **Settings** | Hide promotional popups, Zero-Ad Shield on/off, advanced Offline Catalog Sync, Data Saver, default quality, resume/autoplay, mature filter, App Lock PIN, cache stats/clear, Developer Support email |
-| 📱 **Update Notifier** | Checks GitHub releases on app start; center popup with "Update Now" when new version available |
-| 🧭 **Discover Hub & Categories** | Live **Categories** tab with all 16 backend providers/filters (14/16 accelerated via `/api/search.php` JSON API) with chips, pagination, offline snapshots plus Trending, Top Rated and Collections |
-| 📥 **Offline Catalog Sync** | On-device sync engine for all 16 backend category/filter URLs A–Z plus gentle background prefetch — live per-provider progress chips, saved offline title counts, new-title deltas, automatic retry of failed providers, single-flight dedupe, Wi-Fi-only enforcement, on-disk snapshots with offline fallback, manual Sync Now and cache clear/reset |
-| ⏳ **Loading & Splash Polish** | Real circular 576×576 RGBA splash icon matching `#0C1117` across Android 7–16 + Android 13+ monochrome icon, orbital loaders respecting Reduce Motion, shimmer poster skeletons and hero/detail image loading states |
-| 🕘 **History & Continue Watching** | Full 1,000-title history page with Continue Watching progress bars, per-item remove + Undo snackbar; shelves remain visible during endless scroll |
-| 📥 **Official Mobile Downloads** | Detail top-right Download button & sheet: direct MP4/MKV/WebM via Android `DownloadManager`, unsealed HLS VOD via OkHttp (`AES-128` supported) to `Downloads/Aplex/`, system notifications, per-episode downloads |
-| 🎬 **New 4-Page Onboarding** | 3D swipeable glass card deck with parallax layers, tap-to-flip cards, orbital glow rings, shimmer sweep, Skip/Back/tappable progress pills, and animated consent card |
-| 📜 **Help, FAQ & Changelog** | Fast Liquid Glass popup with support email, title requests, bug reports, expandable FAQs and full version history |
-| 🎬 **Pro Player Controls** | Clean black first open (no poster/autoplay), explicit Play/Pause, sleep timer, Next Episode + autoplay, share title, open stream externally, plus quality/audio/subtitle/speed/aspect/PiP/gestures/lock |
-| 🔐 **Privacy Controls** | 4-digit PIN App Lock (re-locks after background), mature-content filter, onboarding, Help/FAQ/Changelog, title request & bug report email |
-| 🔗 **Deep Links & Share** | Share titles with `aplex://watch` deep links; offline banner + saved catalog fallback |
-| 🌌 **Cinematic UI/UX** | Living aurora backdrop, Ken Burns hero/detail motion, animated hero progress, pull-to-refresh, richer poster badges & resume bars |
-| ♿ **Appearance & Accessibility** | Text-size presets, Reduce Motion, Haptic Feedback toggle, Replay welcome tour |
-| 🎭 **Mood Discovery & Voice Search** | Discover's Explore-by-mood chips + Surprise Me picker, microphone voice search and popular-search chips |
-| 🧭 **Unified Discover** | Search + multi-filter sheet + Browse (Categories, Trending, Top Rated, Collections) merged into one tab; live pull-to-refresh; Back returns to idle feed |
-| ☁️ **Aplex Cloud** | Optional account sync for watchlist, history, resume positions and settings; cloud backups, restore and delete account |
-| 🎯 **Scrollable Chrome** | The top header scrolls away with Home, Discover, Watchlist, Settings and History content; posters and rows scroll underneath the lighter translucent bottom dock with no blank band beneath it, and bottom content padding keeps the last items reachable |
+| 📥 **Official Mobile Downloads** | Detail top-right Download button & sheet: direct MP4/MKV/WebM files use Android `DownloadManager`; unsealed HLS VOD streams (with optional `AES-128` decryption) save via `MediaStore.Downloads` into `Downloads/Aplex/` with real system notifications and per-episode download buttons |
+| 🎬 **4-Page 3D Onboarding** | Swipeable Liquid Glass card deck with perspective parallax, tap-to-fan welcome cards, tap-to-flip discover deck, living mini-player mockup, spotlight/bokeh atmosphere, glass shimmer sweep, Back/Skip/tappable progress pills, and animated consent card |
+| 🖼️ **Clean Single-Fade Detail Hero** | Shows a clean dark scrim + centered loading orb while loading, then fades in the real wide backdrop **once** (no double-banner flash). Falls back to a soft ambient poster glow only when a title lacks or fails a wide banner |
+| 🔍 **Smart Discover & Multi-Filter** | Search with live JSON API results, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, voice search, mood chips, Surprise Me, and 16 provider/category feeds (14/16 accelerated via fast JSON API) |
+| 🤖 **On-Device Taste AI** | "AI Picks For You" (Home), "More Like This" (Detail), and smart Continue Watching ordering — learned strictly on-device with shelves staying visible across endless scroll |
+| 🎚️ **Uniform Player Dock & Pro Controls** | Sleek 34dp elongated horizontal stadium pills snapped edge-to-edge (zero clipping, zero dead gaps), swipe-to-seek, hold-`2x` speed, real PiP Play/Pause/`±10s` controls, external `.srt`/`.vtt` subtitles, persisted speed/aspect & audio/sub preferences, 3s server auto-failover, 5s cancellable Next Episode countdown, sleep timer, and screen lock |
+| 🛡️ **Zero-Ad Shield V2** | Blocks known ad networks, pop-unders, casino/push cards, Telegram links, and fake APK banners at network and DOM level |
+| 🔄 **Self-Healing Backend** | Auto-probes approved catalog mirrors and falls back cleanly when a mirror fails |
+| 📡 **Offline Catalog Sync** | On-device sync engine for all 16 feeds with Wi-Fi-only mode, retry of failed feeds, cache size/clear, and an edge-to-edge paged provider status slider (exact whole pills per line + live auto-follow) |
+| 🕘 **Watchlist & 1,000-Title History** | Watchlist filter/sort + Clear All, 1,000-title History with per-item remove + Undo snackbars, resume progress bars, and clickable Genre/Director chips |
+| 🌑 **Themes & Accessibility** | Liquid Glass dark UI, AMOLED pure black theme, text-size presets, Reduce Motion (skips decorative infinite transitions & orb spinning), Haptics toggle, and launcher shortcuts |
+| ⏳ **Real Splash & Themed Icon** | Circular-masked `576×576` RGBA splash icon matching `#0C1117` seamlessly across Android 7–16, plus an Android 13+ monochrome themed icon |
+| ☁️ **Optional Aplex Cloud (Worker v15)** | Free opt-in sync across devices (watchlist, history, progress, settings), cloud backups/restore, device list, profile endpoints (max 10/user), and full account deletion — no account required |
+| 📜 **Help, Support & Legal** | Liquid Glass Help & Support popup (`v1.0`-only changelog), local crash log viewer/clear, SAF local JSON backup export/import, and updated `25 Dec 2026` Privacy Policy, Terms of Use, DMCA, and Disclaimer |
 
 ---
 
-## 📥 Download
+## 🔐 Privacy, Security & Permissions
 
-| Version | APK | Date |
-|---------|-----|------|
-| **1.0** (build 43) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0/Aplex.apk) | 25 Dec 2026 |
-| **1.15.3** (build 24) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.3/Aplex.apk) | 24 Dec 2026 |
-| **1.15.2** (build 23) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.2/Aplex.apk) | 24 Dec 2026 |
-| **1.15.1** (build 22) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.1/Aplex.apk) | 24 Dec 2026 |
-| **1.15.0** (build 21) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.15.0/Aplex.apk) | 24 Dec 2026 |
-| **1.14.0** (build 20) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.14.0/Aplex.apk) | 24 Dec 2026 |
-| **1.13.0** (build 19) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.13.0/Aplex.apk) | 24 Dec 2026 |
-| **1.12.2** (build 18) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.12.2/Aplex.apk) | 24 Dec 2026 |
-| **1.12.1** (build 17) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.12.1/Aplex.apk) | 24 Dec 2026 |
-| **1.12.0** (build 16) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.12.0/Aplex.apk) | 24 Dec 2026 |
-| **1.11.0** (build 15) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.11.0/Aplex.apk) | 24 Dec 2026 |
-| 1.10.0 (build 14) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.10.0/Aplex.apk) | 24 Dec 2026 |
-| 1.9.0 (build 13) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.9.0/Aplex.apk) | 24 Dec 2026 |
-| 1.8.0 (build 12) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.8.0/Aplex.apk) | 23 Dec 2026 |
-| 1.7.0 (build 11) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.7.0/Aplex.apk) | 23 Dec 2026 |
-| 1.6.0 (build 10) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.6.0/Aplex.apk) | 23 Dec 2026 |
-| 1.5.0 (build 9) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.5.0/Aplex.apk) | 23 Dec 2026 |
-| 1.4.1 (build 8) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.1/Aplex.apk) | 23 Dec 2026 |
-| 1.4.0 (build 7) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.4.0/Aplex.apk) | 23 Dec 2026 |
-| 1.3.0 (build 6) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.3.0/Aplex.apk) | 23 Dec 2026 |
-| 1.2.2 (build 5) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.2/Aplex.apk) | 23 Dec 2026 |
-| 1.2.1 (build 4) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.1/Aplex.apk) | 23 Dec 2026 |
-| 1.2.0 (build 3) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.2.0/Aplex.apk) | 23 Dec 2026 |
-| 1.1.0 (build 2) | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.1.0/Aplex.apk) | 23 Dec 2026 |
-
-> Install the APK directly. **v1.15.12 introduced a new signing key** (previous upload-key passwords were unavailable), so devices coming from v1.11.0 or earlier must uninstall the old app once; v1.15.12 and newer install over the top and update normally in-app.
+- **No tracking or ad SDKs** — network requests go only to catalog/media sources, GitHub release checks, and (when opted in) Aplex Cloud
+- **Local-first storage** — Watchlist, History, resume positions, and settings stay on-device in private storage; Android cloud backup and device transfer are disabled (`allowBackup=false`)
+- **Encrypted cloud session cookie** — stored using Android Keystore **AES-256-GCM** encryption
+- **Privacy & Security controls** — 4-digit PIN App Lock (salted PBKDF2-HMAC-SHA1 with persistent brute-force lockout + Change PIN flow), Screen Privacy (`FLAG_SECURE`), mature-content filter, and on-device privacy-safe crash log
+- **Hardened Cloud API (`aplex-api` v15)** — parameterized Neon Postgres queries scoped per authenticated user, CSRF origin + `X-Aplex-Client: android` enforcement, strict CORS, rate limiting, security headers (`nosniff`, `no-store`, `no-referrer`, `X-Frame-Options: DENY`), and `authBaseUrl` removed from public `/api/config`
+- **Safe URL & WebView guards** — HTTPS enforced (cleartext only for `*.cloudfront.net` / `*.akamaized.net` media CDNs), file/content access disabled on WebViews, Safe Browsing enabled, private/loopback/credentialed URLs blocked
+- **Permissions:**
+  - `INTERNET` & `ACCESS_NETWORK_STATE` — catalog browsing, streaming, updates, optional cloud sync
+  - `POST_NOTIFICATIONS` *(optional, Android 13+)* — download progress & completion notifications
+  - `WRITE_EXTERNAL_STORAGE` *(Android 7–9 only, `maxSdkVersion="28"`)* — saving downloads into `Downloads/Aplex/`
+  - `REQUEST_INSTALL_PACKAGES` — in-app APK update installation with signature verification
 
 ---
 
-## 🔐 Privacy & Security
+## 📄 Repository Policy & License
 
-- **No analytics or advertising SDKs** — network calls are for catalog/media pages, GitHub update checks, and (only when signed in) optional Aplex Cloud auth/sync
-- **On-device AI** — recommendations and search correction run locally; watchlist/history/resume data stay in private app storage unless you opt into Aplex Cloud sync or backup
-- **Room database in private app storage** — Android cloud backup and device transfer are disabled (`allowBackup=false`); database files are not SQLCipher-encrypted
-- **Network security config** — HTTPS enforced, with cleartext allowed only for media CDN domains (`*.cloudfront.net`, `*.akamaized.net`); system CAs only, no cert pinning
-- **WebView locked down** — file/content access disabled, Safe Browsing enabled, minimal JS bridge for player telemetry; stream interception only for safe public hosts
-- **Safe URL guards** — deep links, detail pages, update APK/release links, and playback promotion reject private/localhost, credentialed, and untrusted hosts
-- **App Lock** — 4-digit PIN stored as salted PBKDF2-HMAC-SHA1 (120k iterations) with persistent brute-force throttle; legacy SHA-256 PINs upgrade on verify
-- **Optional Aplex Cloud** — email/password auth via Neon Auth, sync data in Neon Postgres; sign out or delete your account and cloud data in Settings
-- **Permissions** — `INTERNET`, `ACCESS_NETWORK_STATE`, and `REQUEST_INSTALL_PACKAGES` (only for in-app update installation); no storage, contacts, or location permissions
+**Proprietary — Release-Only Repository.**  
+This public repository contains **only** the signed release APK (`Aplex.apk`), documentation, and audit reports. **Zero application or backend source code, signing keys, or credentials are stored here.**
 
----
-
-## 🛠 Tech Stack
-
-- Kotlin + Jetpack Compose (Material 3)
-- Room + Flow + Coroutines
-- OkHttp + headless WebView (DOM bridge)
-- HLS.js / native VideoView playback
-- R8 / ProGuard minified release (≈ 2.9 MB)
-
----
-
-## 📄 License
-
-Proprietary — release-only repository. Source code not included.
+- Detailed verification and audit notes: [AUDIT_REPORT.md](AUDIT_REPORT.md)
+- Product overview: [PRD.md](PRD.md)
+- Service endpoints overview: [API.md](API.md)
+- Support: `hii.binodthalal@gmail.com`
