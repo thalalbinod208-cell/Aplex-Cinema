@@ -3,7 +3,41 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Local Follow-up Audit (v1.15.15, code 36)
+## Current Local Follow-up Audit (v1.15.16, code 37)
+
+**v1.15.16 combines the remaining user-reported history, artwork, rating and
+player-layout fixes.**
+
+- Continue Watching history is observed eagerly by the ViewModel so a lifecycle
+  unsubscribe/reset does not replace saved history with an empty transient
+  state. Home shows a tagged restore indicator until Room's first persisted
+  history query completes; the shelf stays in its expected location on return.
+- Catalog parsing no longer copies poster URLs into the backdrop field when no
+  wide image is supplied. Detail parsing also rejects poster/backdrop aliases,
+  then prefers the real wide image from the detail payload. The detail hero
+  displays the Aplex loading orb while the backdrop is loading and a broken
+  image icon if its request fails.
+- Rating parsing validates the provider value and drops non-finite, zero and
+  out-of-range scores rather than showing a false `0.0`; positive scores remain
+  formatted to one decimal.
+- Player controls use `LocalWindowInfo` width for responsive layout. Wide
+  landscape uses compact labels for the complete control set in one row;
+  narrow portrait/landscape keeps the compact More menu rather than clipping
+  the last chip. Added unit tests for layout modes.
+- Regression coverage adds tests for missing/duplicate poster-as-backdrop,
+  zero/positive detail ratings and landscape/compact player control modes.
+- Final verification: `:app:testDebugUnitTest` passed with **75 tests, 0
+  failures, 0 errors, 0 skipped**; `:app:lintRelease` passed with **0 errors
+  and 148 warnings**; `:app:assembleRelease` succeeded. The signed release APK
+  is **2,904,025 bytes**, SHA-256
+  `54659958f6a56a8abf60e6297c637475ebca5f66f18bdf2efdf1837966069ee4`,
+  package `com.aplex` v1.15.16 (code 37). `apksigner` verifies v2+v3 with the
+  same upload certificate as the preceding releases (SHA-256
+  `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`).
+- Android device/emulator is not attached. Visual/device-specific verification
+  remains pending; source tests, lint and signed release build are used below.
+
+## Local Follow-up Audit (v1.15.15, code 36)
 
 **v1.15.15 makes Home shelves show exactly 3 cards per row cleanly.**
 

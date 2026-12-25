@@ -1,6 +1,6 @@
 # Aplex Cinema — Product Requirements (PRD)
 
-**Package:** `com.aplex` · **Current source version:** 1.15.15 (code 36) ·
+**Package:** `com.aplex` · **Current source version:** 1.15.16 (code 37) ·
 **Platform:** Android (minSdk 24)
 
 ## 1. Product summary
@@ -82,6 +82,14 @@ scroll.
   card width from the screen width and grid gaps so exactly one complete grid
   row fits edge-to-edge — 3 cards on phones, matching the Latest grid, with no
   clipped or peeking next card. Wider layouts match 4/5 grid columns.
+- Continue Watching history is kept observed across app background/foreground
+  transitions; Home shows a restore indicator while Room loads persisted rows
+  instead of briefly hiding the shelf.
+- Detail pages use distinct landscape artwork for the backdrop, show a loading
+  indicator while it loads, and never pass invalid zero ratings off as scores.
+- Landscape player HUD uses dense labels to keep the full set of available
+  controls in one row; narrow portrait/landscape layouts retain the compact
+  More menu to avoid clipping.
 - Header scroll-away (5.1) removes the fixed header that previously cut the
   first visible row.
 
@@ -159,7 +167,7 @@ scroll.
 
 ## 9. QA / acceptance
 
-- `:app:testDebugUnitTest` — all JVM tests pass (currently 69).
+- `:app:testDebugUnitTest` — all JVM tests pass (currently 75).
 - `:app:lintRelease` — 0 errors.
 - `:app:assembleRelease` — signed APK verifies with `apksigner` using the
   upload certificate; package/version checked.
