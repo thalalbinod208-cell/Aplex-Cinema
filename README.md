@@ -11,9 +11,9 @@
 
 | Version | Build | APK | Size | Date |
 |---------|-------|-----|------|------|
-| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.19 MB | 25 Dec 2026 |
+| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.18 MB | 25 Dec 2026 |
 
-- **SHA-256:** `71fe28eb988c9fc98d5d343fb06a61364a47e8db3153ab0ccb07d53c62d52929`
+- **SHA-256:** `d82f56aa4c7ca404718d495260ece2efe816aa00537189165f4eb92ff21037df`
 - **Signing cert SHA-256 (V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
 - **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
 - **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0.1
@@ -29,7 +29,7 @@
 | 📥 **Private In-App Downloads & Background Service** | Dedicated **Settings → Downloads** library & Detail Download sheet — saves direct MP4/MKV/WebM and unsealed HLS VOD (optional `AES-128` decryption) privately inside app storage (`filesDir/downloads/`), runs inside a `dataSync` **Foreground Service** with `Range`/HLS segment resume & notification `Cancel` button so downloads continue when the app closes, poster artwork in notifications, and zero storage permission required |
 | 🔔 **Automatic New Release Alerts & Shortcuts** | Background `JobScheduler` checker (~3 hours, reboot-safe) + real **poster & 16:9 `BigPictureStyle`** notifications when new movies/web series arrive (tap opens title directly, silent baseline seed, respects Mature Filter, no toggle in Settings), plus crisp circular `Discover`, `Watchlist`, and `History` launcher shortcut icons |
 | 🎬 **Flagship 4-Page Onboarding** | Swipeable 3D Liquid Glass card deck with multi-oscillator seamless `RepeatMode.Reverse` motion (zero jump/restart seam), dual crossing projector spotlights, morphing aurora bloom, optical lens-flare arc, 3-depth parallax bokeh, traveling glass border glint, 3D flip deck, live 5-bar equalizer, comet-trail seekbar, gliding dock highlight, and 16-particle sparkle burst on consent |
-| 🧱 **Translucent Glass Footer, Seamless Aurora & Uniform Logo** | Original translucent Liquid Glass floating bottom nav pill (`0.34f/0.42f/0.54f`) hovering directly over scrolling posters with seamless warm aurora behind the status bar and gesture handle (no flat black strips), double-inset fix via `consumeWindowInsets`, opaque readable Snackbar/Offline pill/NavigationRail backing, and pixel-uniform `top = 8dp` logo alignment across Home, Discover, Watchlist, Settings, History, and Downloads |
+| 🧱 **Translucent Glass Footer, Seamless Aurora & Uniform Logo** | Original translucent Liquid Glass floating bottom nav pill (`0.34f/0.42f/0.54f`) hovering directly over scrolling posters with seamless warm aurora behind the status bar and gesture handle (no flat black strips), double-inset fix via `consumeWindowInsets`, opaque readable Snackbar/Offline pill/NavigationRail backing, and pixel-uniform `top = 0dp` + `4dp` bar padding logo alignment across Home, Discover, Watchlist, Settings, History, and Downloads |
 | 🖼️ **Clean Single-Fade Detail Hero** | Shows a clean dark scrim + centered loading orb while loading, then fades in the real wide backdrop **once** (no double-banner flash). Falls back to a soft ambient poster glow only when a title lacks or fails a wide banner |
 | 🔍 **Smart Discover & Multi-Filter** | Search with live JSON API results, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, voice search, mood chips, Surprise Me, and 16 provider/category feeds (14/16 accelerated via fast JSON API) |
 | 🤖 **On-Device Taste AI** | "AI Picks For You" (Home), "More Like This" (Detail), and smart Continue Watching ordering — learned strictly on-device with shelves staying visible across endless scroll |
