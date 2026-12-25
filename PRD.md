@@ -1,6 +1,6 @@
 # Aplex Cinema — Product Requirements (PRD)
 
-**Package:** `com.aplex` · **Current source version:** 1.15.16 (code 37) ·
+**Package:** `com.aplex` · **Current source version:** 1.15.17 (code 38) ·
 **Platform:** Android (minSdk 24)
 
 ## 1. Product summary
@@ -56,6 +56,7 @@ user scrolls up:
 - Watchlist: logo top bar is the first grid item.
 - Settings: logo top bar is inside the vertically scrolling column.
 - History: page header is the first grid item.
+- History title and subtitle are centered independently of the back/clear actions.
 - Detail: backdrop header (back/share) scrolls with the `LazyColumn`.
 
 Dialogs (Legal, Help) keep a fixed dialog header by design; their bodies
@@ -82,6 +83,11 @@ scroll.
   card width from the screen width and grid gaps so exactly one complete grid
   row fits edge-to-edge — 3 cards on phones, matching the Latest grid, with no
   clipped or peeking next card. Wider layouts match 4/5 grid columns.
+- History's Continue Watching shelf computes three large cards from its
+  available width and keeps further titles swipeable in the same row.
+- Detail quality badges include every unique quality level found in the item
+  and its streams, sorted highest-first; a server quality is used when no
+  variant list is supplied.
 - Continue Watching history is kept observed across app background/foreground
   transitions; Home shows a restore indicator while Room loads persisted rows
   instead of briefly hiding the shelf.
@@ -122,8 +128,9 @@ scroll.
 - **Text size:** segmented selector (Compact/Default/Large/XL) kept; only the
   marked "Text size" label above it was removed.
 - **Default quality:** quality chips (Auto Max, 2160p 4K, 1440p 2K, 1080p,
-  720p) kept; only the marked "Default quality" header row (icon/title/
-  subtitle) was removed. Quality is also selectable in the player.
+  720p) kept; 480p is omitted, and an older saved 480p default resets to Auto
+  Max. Only the marked "Default quality" header row (icon/title/subtitle) was
+  removed. Quality is also selectable in the player.
 - Offline-sync provider chips: compact, single-line, swipeable row.
 - App Lock dialog: centered heading/actions; keypad's last slot is a labeled
   **Clear** button, backspace retained.
@@ -167,7 +174,7 @@ scroll.
 
 ## 9. QA / acceptance
 
-- `:app:testDebugUnitTest` — all JVM tests pass (currently 75).
+- `:app:testDebugUnitTest` — all JVM tests pass (currently 82).
 - `:app:lintRelease` — 0 errors.
 - `:app:assembleRelease` — signed APK verifies with `apksigner` using the
   upload certificate; package/version checked.

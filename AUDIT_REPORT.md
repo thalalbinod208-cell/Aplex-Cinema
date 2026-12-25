@@ -3,7 +3,35 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Local Follow-up Audit (v1.15.16, code 37)
+## Current Follow-up Audit (v1.15.17, code 38)
+
+**v1.15.17 includes the latest local player, quality and History-screen fixes.**
+
+- Player starts in Fill mode. HTML video uses `object-fit: fill`; native
+  direct video is stretched non-uniformly to the player viewport after its
+  dimensions are known. This intentionally changes the picture's proportions
+  to remove black gaps, as requested.
+- Settings no longer offers 480p as a default quality. An older saved 480p
+  default migrates to Auto Max; per-stream quality choices remain available
+  in the player.
+- Detail parsing collects quality levels from the item and every stream,
+  deduplicates and sorts them highest-first. Credits & Quality now displays
+  every available level as wrapping chips instead of a single metadata label.
+- History's Continue Watching row calculates card width to fit three large
+  cards across, with more items available by horizontal swipe. History title
+  and subtitle are centered independently of its back and clear buttons.
+- Final verification: `:app:testDebugUnitTest` passed with **82 tests, 0
+  failures, 0 errors, 0 skipped**; `:app:lintRelease` passed with **0 errors
+  and 149 warnings**; `:app:assembleRelease` succeeded. APK: **2,904,022
+  bytes**, SHA-256
+  `97f16d678089e30616b0ced57a9950a7b34eb52a5d5dad6d5b9727df4add17f5`,
+  package `com.aplex` v1.15.17 (code 38). `apksigner` verified v2+v3; signing
+  certificate SHA-256
+  `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`.
+- No Android device/emulator is attached, so live visual verification remains
+  pending.
+
+## Local Follow-up Audit (v1.15.16, code 37)
 
 **v1.15.16 combines the remaining user-reported history, artwork, rating and
 player-layout fixes.**
