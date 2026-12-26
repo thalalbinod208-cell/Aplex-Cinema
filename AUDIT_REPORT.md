@@ -3,11 +3,11 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Public Release & A–Z Audit (v1.0.1, code 44 — refreshed 26 Dec 2026)
+## Current Public Release & A–Z Audit (v1.0.1, code 45 — refreshed 26 Dec 2026)
 
-- **Package / Version:** `com.aplex` · **`1.0.1`** (`versionCode = 44`) · `minSdk 24` · `targetSdk 37`
-- **APK:** `Aplex.apk` (**3,934,710 bytes** / 3.93 MB decimal, 3.75 MiB)
-- **SHA-256:** `1fec25725bd288956596f071d4c220cba2df5dab78bd828c3949e0790057d371`
+- **Package / Version:** `com.aplex` · **`1.0.1`** (`versionCode = 45`) · `minSdk 24` · `targetSdk 37`
+- **APK:** `Aplex.apk` (**3,954,090 bytes** / 3.95 MB decimal, 3.77 MiB)
+- **SHA-256:** `7e21ae7782f8e6d8a5447d01032fdb9ac10e273117b0acaced7d9436dd427094`
 - **Signature:** V2 + V3.0 verified; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (in-place upgrade over `v1.0` / `v1.15.12+`)
 - **Android unit tests:** **121 passed, 0 failed, 0 errors, 0 skipped** across 27 suites (`:app:testDebugUnitTest`)
 - **Cloud Worker checks & unit tests:** **8 passed, 0 failed, 0 skipped** (`cd cloud-backend/worker && npm run check && npm test`)
@@ -35,6 +35,7 @@
   - **Translucent Glass Footer Pill & Seamless Aurora Bars (`AplexGlass.kt`, `AplexMotionComponents.kt`, `AplexApp.kt`):** Removed flat solid black status-bar/gesture-bar boxes and `1dp` divider so `AplexAmbientBackdrop` flows seamlessly edge-to-edge behind the status bar and gesture handle restored original translucent Liquid Glass `DockFillBrush` (`0.34f/0.42f/0.54f`) hovering directly over scrolling posters in `Box` overlay (`contentPadding.bottom = 118dp`, `120dp` Downloads, `.consumeWindowInsets(innerPadding)` double-inset fix). Solid `NavigationRail` and opaque `SnackbarHost` / `Offline` pill backing at `96dp`.
   - **55-File Code & JS Audit Cleanup:** Syntax-checked all embedded JS bundles with `node --check` (`ALL_JS_OK`), verified all 11 `data/local/*.kt` files (`OK`), replaced lone Kotlin `tier1Parsed!!` force-unwrap in `HdPlay4uRepository.kt:623`, and removed redundant `.toDouble()` warning in `OnboardingScreen.kt:2490`.
   - **Uniform Logo & Header Alignment (`SearchScreen.kt`, `WatchlistAndSettingsScreens.kt`, `DownloadsScreen.kt`):** Aligned `top = 0dp` + `4dp` top bar padding across Home, Discover, Watchlist, Settings, History, and Downloads (`y = 4dp`, 12dp higher). Refit `ic_aplex_splash_icon.png` to 58.2% diameter (radius 167.5px inside Android 12–16 192px safe zone, zero clipping) and unified `200dp` Android 7–11 splash sizing. Deferred aurora, hero/detail Ken Burns, and onboarding infinite animation reads to `graphicsLayer`/`Canvas` (`State<Float>`) + paused aurora behind `PlayerScreen` to eliminate 60–120Hz recomposition lag.
+- **A–Z Completion Pass (build 45, local-first):** Always-dark enforcement (system light theme no longer flips the app; `BRAND_KIT.md` is the single source of truth for every color/button/text token), fingerprint unlock alongside the 4-digit PIN (platform `BiometricPrompt`, API 29+, opt-in in Settings → Privacy, `USE_BIOMETRIC`), Detail **Tags** chips (API `tags` → `MediaDetail.tags` → tap-to-search), trailer opens in YouTube via `ACTION_VIEW` (in-app embed dropped after on-device Error 153), smoother HLS buffering (60s / 120s max / 60MB, Auto-Max starts at the highest level), poster re-entry blink fix (session `PosterImageRegistry` so scrolled-back artwork renders instantly), `animateItem` placement animations on every poster grid/shelf, smooth tab-reselect scroll-to-top, Filter Catalog prev/next arrows, Liquid-Glass filter dialog, Downloads status morphs, compact above-dock toasts, and edge-to-edge `AplexAppShell` (zero-inset Scaffold + status-zone-only fade) across all pages. Hindi/Nepali localizations intentionally **not** added (user decision). Heavy-SDK items (ExoPlayer/Media3 player replacement, Chromecast, Android TV, SQLCipher, certificate pinning, WorkManager, multi-profile UI) remain out of scope and require a dedicated migration pass.
 - **Previously included in v1.0.1:**
   - Real-poster download notifications (`192×192` upper-biased square crop, `LruCache`).
   - Background `AplexDownloadService` (`dataSync` Foreground Service + `WAKE_LOCK` + `isRunning` guard + notification `Cancel` action) so downloads stay alive when Aplex closes or is swiped away, plus `Range` & HLS segment `.part` resume (`segmentsTotal` match guard).

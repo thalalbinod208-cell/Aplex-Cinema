@@ -169,6 +169,21 @@ No text below `9sp`, and small text is never muted-on-glass.
 - ❌ No `fallbackToDestructiveMigration` in Room (explicit migrations only,
   current DB version 3) and no secrets in the public repo.
 
+## ▶️ Trailer & loading icons (fixed rules)
+
+- Trailer opens **in YouTube itself** (app/browser) via `ACTION_VIEW` on
+  `youtube.com/watch?v=<key>` — one tap, straight out. There is **no in-app
+  embed/dialog**: every WebView embed pattern (direct, iframe wrapper, or
+  `youtube-nocookie`) reliably fails with Error 153 on device, and a fallback
+  error card is a dead end. Do not reintroduce an embed player.
+- **Every async surface shows the branded `AplexLoadingOrb`** while loading
+  and a `BrokenImage`/placeholder icon on error: Downloads
+  poster thumbs, cast photos, search-hint posters, hero mini-poster, detail
+  hero/poster, grids (shimmer skeletons), player buffering, and all
+  cloud/cache/sync rows. A blank dark box while loading is a bug.
+- Determinate progress (download % rings/bars) stays determinate; only
+  indeterminate waits use the orb.
+
 ## 🎬 Player (fixed rules)
 
 - Always dark HUD (palette forced dark inside the player in every settings

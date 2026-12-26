@@ -22,17 +22,17 @@ Aplex Cinema is an offline-first movie and series browser with zero-ad playback 
 - **Database & Auth:** **Firebase Auth (`aplex-cinema-cloud`) + Google Credential Manager** (native on-device Google account chooser displaying the Aplex icon; zero browser popup, zero Firebase Analytics) -> linked to **Neon Postgres** (`aplex_auth_links` + `neon_auth."user"`, keeping legacy session cookie compatibility)
 - **Hardening:** Parameterized SQL scoped per user with composite user/updated-at indexes, Google JWKS + `SESSION_TOKEN_RE` verification, SHA-256 session cache purged on sign-out/account deletion, LWW future-timestamp clamping (`<= now + 300s`) + per-row payload size bounds (`16 KB` item / `2 KB` setting), CSRF origin + `X-Aplex-Client: android` checks, strict CORS, rate limiting, `authBaseUrl` removed from public `/api/config`, security headers (`nosniff`, `no-store`, `no-referrer`, `X-Frame-Options: DENY`), atomic transactional quotas (`pg_advisory_xact_lock`) for backups (10 backups / 12 MB) and profiles (10/user), and batched Android sync uploads (`<= 250` rows / `<= 512 KB` per request).
 
-## 4. Verification Baseline (v1.0.1, build 44 — refreshed 26 Dec 2026)
+## 4. Verification Baseline (v1.0.1, build 45 — refreshed 26 Dec 2026)
 
 - Android unit tests: **121 passed, 0 failed, 0 errors, 0 skipped** (27 suites via `:app:testDebugUnitTest`)
 - Worker syntax & unit tests: **8 passed, 0 failed, 0 skipped** (`npm run check && npm test` in `cloud-backend/worker`)
 - Release lint: **0 errors**, 187 warnings, 1 hint (`:app:lintRelease`)
-- Release APK: **`Aplex.apk`** (**3,934,710 bytes**), V2 + V3.0 signed, SHA-256 `1fec25725bd288956596f071d4c220cba2df5dab78bd828c3949e0790057d371`
+- Release APK: **`Aplex.apk`** (**3,954,090 bytes**), V2 + V3.0 signed, SHA-256 `7e21ae7782f8e6d8a5447d01032fdb9ac10e273117b0acaced7d9436dd427094`
 - Room schema: **`v3`** (`MIGRATION_1_2` + `MIGRATION_2_3`, `3.json` exported via KSP)
 - Live Worker endpoints (`/health`, `/api/config`, `/api/sync`) checked live `2026-12-26`; updated Worker passes `8/8` `node --test` cases.
 - Real-device visual/R8 smoke QA remains recommended since no physical `adb` device test was run in this environment.
 
 ## 5. Known Out-of-Scope Items
 
-- Media3/ExoPlayer migration, Chromecast SDK, BiometricPrompt, WorkManager scheduler, SQLCipher, certificate pinning, Android TV Leanback, multi-profile UI, and Hindi/Nepali translations.
+- Media3/ExoPlayer migration, Chromecast SDK, WorkManager scheduler, SQLCipher, certificate pinning, Android TV Leanback, and multi-profile UI. (Fingerprint unlock via the platform BiometricPrompt shipped in build 45; Hindi/Nepali translations intentionally not added per user decision.)
 - Source code is **not** hosted in this public release-only repository.
