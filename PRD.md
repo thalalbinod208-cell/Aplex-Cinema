@@ -16,20 +16,20 @@ Aplex Cinema is an offline-first movie and series browser with zero-ad playback 
 6. **Player, Universal Box-Free Subtitles & Audio:** Clean black first open (no poster flash or forced autoplay), translucent Liquid Glass center Play/Pause orb, unified box-free fixed-size Compose subtitle engine supporting `hls.js` canonical track keys, CEA-608/708 `NON_NATIVE_TEXT_TRACKS_FOUND`, same-origin `iframe` discovery + CSS injection, paused-seek cue resync, native `MediaPlayer` API 24+/28+ timed/subtitle listeners, offline VOD subtitle sidecars, external UTF-8/UTF-16/Windows-1252 `.srt`/`.vtt` binary-search lookup (`SubtitleIndex` + `X-TIMESTAMP-MAP`), and cross-origin iframe utility dock with manual subtitle clock & `±0.5s` offset (`2.4dp` rounded dark outline, zero background box by default, size & box toggles enabled), proportional Fit default on open, clean volume lock + safe `+4 dB` `LoudnessEnhancer` dialogue boost, uniform 34dp horizontal stadium dock pills snapped whole-button edge-to-edge, swipe-to-seek, hold-`2x` speed, real PiP Play/Pause/`±10s` controls, 3s server auto-failover, 5s cancellable Next Episode countdown, sleep timer, lock, and external open.
 7. **Library, Notifications & Settings:** Centered `Filter Catalog` dialog with equal-width `HorizontalPager` sliders, sleek uniform 32dp Watchlist pills, 1,000-title History (backed by Room `v3` indexes) with per-item remove + Undo snackbars, Offline Catalog Sync with paged provider status slider, automatic 3-hour `JobScheduler` New Release checker with real-image `BigPictureStyle` notifications, real-poster download notifications, custom circular shortcut icons, AMOLED pure black theme, Screen Privacy (`FLAG_SECURE`), App Lock PIN (`v3$` PBKDF2-HMAC-SHA256) + Change PIN, SAF local JSON backup, local crash log viewer, Help & Support (`v1.0`-only changelog), and updated `25 Dec 2026` Legal pages.
 
-## 3. Cloud & Backend Summary (Worker v15 Live + Local Hardening)
+## 3. Cloud & Backend Summary (Live Worker + Firebase Auth + Neon Postgres)
 
-- **API:** `https://aplex-api.aplex-cinema.workers.dev` (live Cloudflare Worker **v15** deployed `2026-12-25`; updated `createWorker` / `schema.sql` hardening verified locally pending deployment)
-- **Database & Auth:** Neon Postgres + Neon Auth (opt-in **Google Sign-In** via Better Auth system browser OAuth + `aplex://auth/callback` / `127.0.0.1` verifier exchange; zero email/password form in app)
-- **Hardening:** Parameterized SQL scoped per user with composite user/updated-at indexes, `SESSION_TOKEN_RE` cookie extraction + SHA-256 session cache purged on sign-out/account deletion, timestamp clamping, CSRF origin + `X-Aplex-Client: android` checks, strict CORS, rate limiting, `authBaseUrl` removed from public `/api/config`, security headers (`nosniff`, `no-store`, `no-referrer`, `X-Frame-Options: DENY`), atomic transactional quotas (`pg_advisory_xact_lock`) for backups (10 backups / 12 MB) and profiles (10/user), and batched Android sync uploads (`<= 250` rows / `<= 512 KB` per request).
+- **API:** `https://aplex-api.aplex-cinema.workers.dev` (Cloudflare Worker deployed live `2026-12-26` with Firebase RS256 JWKS verification, LWW future-timestamp clamping, and sync row size bounds)
+- **Database & Auth:** **Firebase Auth (`aplex-cinema-cloud`) + Google Credential Manager** (native on-device Google account chooser displaying the Aplex icon; zero browser popup, zero Firebase Analytics) -> linked to **Neon Postgres** (`aplex_auth_links` + `neon_auth."user"`, keeping legacy session cookie compatibility)
+- **Hardening:** Parameterized SQL scoped per user with composite user/updated-at indexes, Google JWKS + `SESSION_TOKEN_RE` verification, SHA-256 session cache purged on sign-out/account deletion, LWW future-timestamp clamping (`<= now + 300s`) + per-row payload size bounds (`16 KB` item / `2 KB` setting), CSRF origin + `X-Aplex-Client: android` checks, strict CORS, rate limiting, `authBaseUrl` removed from public `/api/config`, security headers (`nosniff`, `no-store`, `no-referrer`, `X-Frame-Options: DENY`), atomic transactional quotas (`pg_advisory_xact_lock`) for backups (10 backups / 12 MB) and profiles (10/user), and batched Android sync uploads (`<= 250` rows / `<= 512 KB` per request).
 
 ## 4. Verification Baseline (v1.0.1, build 44 — refreshed 26 Dec 2026)
 
-- Android unit tests: **120 passed, 0 failed, 0 errors, 0 skipped** (27 suites via `:app:testDebugUnitTest`)
-- Worker syntax & unit tests: **5 passed, 0 failed, 0 skipped** (`npm run check && npm test` in `cloud-backend/worker`)
-- Release lint: **0 errors**, 188 warnings, 1 hint (`:app:lintRelease`)
-- Release APK: **`Aplex.apk`** (**2,863,214 bytes**), V2 + V3.0 signed, SHA-256 `205bb42af867b07b5b18921cb62d2109ccbeddb497580df07f69cb80f7a58926`
+- Android unit tests: **121 passed, 0 failed, 0 errors, 0 skipped** (27 suites via `:app:testDebugUnitTest`)
+- Worker syntax & unit tests: **8 passed, 0 failed, 0 skipped** (`npm run check && npm test` in `cloud-backend/worker`)
+- Release lint: **0 errors**, 187 warnings, 1 hint (`:app:lintRelease`)
+- Release APK: **`Aplex.apk`** (**3,934,710 bytes**), V2 + V3.0 signed, SHA-256 `1fec25725bd288956596f071d4c220cba2df5dab78bd828c3949e0790057d371`
 - Room schema: **`v3`** (`MIGRATION_1_2` + `MIGRATION_2_3`, `3.json` exported via KSP)
-- Live Worker endpoints and CORS checked against live v15 (`2026-12-25`); updated local Worker source passes local mocked `node:test` (`5/5`) pending deployment.
+- Live Worker endpoints (`/health`, `/api/config`, `/api/sync`) checked live `2026-12-26`; updated Worker passes `8/8` `node --test` cases.
 - Real-device visual/R8 smoke QA remains recommended since no physical `adb` device test was run in this environment.
 
 ## 5. Known Out-of-Scope Items

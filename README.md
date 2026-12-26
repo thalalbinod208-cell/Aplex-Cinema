@@ -11,9 +11,9 @@
 
 | Version | Build | APK | Size | Date |
 |---------|-------|-----|------|------|
-| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 2.86 MB | 26 Dec 2026 |
+| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.93 MB (3.75 MiB) | 26 Dec 2026 |
 
-- **SHA-256:** `205bb42af867b07b5b18921cb62d2109ccbeddb497580df07f69cb80f7a58926`
+- **SHA-256:** `1fec25725bd288956596f071d4c220cba2df5dab78bd828c3949e0790057d371`
 - **Signing cert SHA-256 (V2 + V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
 - **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
 - **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0.1
@@ -40,7 +40,7 @@
 | 🕘 **Watchlist & 1,000-Title History** | Watchlist filter/sort + Clear All, 1,000-title History (backed by Room `v3` indexes) with per-item remove + Undo snackbars, resume progress bars, and clickable Genre/Director chips |
 | 🌑 **Themes & Accessibility** | Liquid Glass dark UI, AMOLED pure black theme, text-size presets, Reduce Motion (skips decorative infinite transitions & orb spinning), Haptics toggle, and launcher shortcuts |
 | ⏳ **Real Splash & Themed Icon** | Circular-masked `576×576` RGBA splash icon matching `#0C1117` seamlessly across Android 7–16, plus an Android 13+ monochrome themed icon |
-| ☁️ **Optional Aplex Cloud (Google Sign-In + Worker v15)** | Free opt-in **Google Sign-In** via Neon Managed Better Auth + system browser / Custom Tab (`aplex://auth/callback` & `127.0.0.1` loopback verifier exchange, zero passwords in app) — syncs watchlist, history, progress, and settings across devices (quiet 24-hour background auto-sync, batched `<= 250` rows / `<= 512 KB` per POST, immediate on manual changes/Sync, toast elevated cleanly above bottom dock), cloud backups/restore, device list, profile endpoints (max 10/user), and full account deletion — no account required |
+| ☁️ **Optional Aplex Cloud (Firebase Google Sign-In + Worker + Neon)** | Free opt-in **native Google Sign-In** via **Firebase Auth (`aplex-cinema-cloud`) + Android Credential Manager** showing the native **"Choose an account for Aplex"** chooser with Aplex's own icon (zero browser/Chrome popup or passwords in app), verified via Google RS256 JWKS in Cloudflare Worker `aplex-api` and linked in Neon Postgres (`aplex_auth_links`) — syncs watchlist, history, progress, and settings across devices (quiet 24-hour background auto-sync, batched `<= 250` rows / `<= 512 KB` per POST, immediate on manual changes/Sync, LWW future-timestamp clamped), cloud backups/restore, device list, profile endpoints (max 10/user), and full account deletion — no account required |
 | 📜 **Help, Support & Legal** | Liquid Glass Help & Support popup (`v1.0`-only changelog), local crash log viewer/clear, SAF local JSON backup export/import, and updated `25 Dec 2026` Privacy Policy, Terms of Use, DMCA, and Disclaimer |
 
 ---
@@ -49,7 +49,8 @@
 
 - **No tracking or ad SDKs** — network requests go only to catalog/media sources, GitHub release checks, and (when opted in) Aplex Cloud
 - **Local-first storage** — Watchlist, History, resume positions, and settings stay on-device in private Room/shared storage; Android cloud backup and device transfer are disabled (`allowBackup=false`)
-- **Encrypted cloud session cookie** — fail-closed Android Keystore **AES-256-GCM** encryption (`encryptStrict`), with volatile-memory fallback instead of plaintext disk writes if OEM Keystore fails
+- **User-data security hardening** — on-device crash logs (`last_crash.txt`) redact Bearer tokens, session cookies, database URIs, emails, and sensitive query parameters before saving; SAF local JSON backup imports are bounded to `4 MB` with recognized-section & URL validation; non-finite numeric settings (`NaN`/`Infinity`) are rejected; LWW sync timestamps are clamped against future-clock tampering; background extractors & own-HLS WebViews block third-party cookies; `Referer`/`Origin` headers are stripped on cleartext HTTP hops; stylesheets/fonts match ad-path patterns
+- **Encrypted cloud session marker** — fail-closed Android Keystore **AES-256-GCM** encryption (`encryptStrict`), with volatile-memory fallback instead of plaintext disk writes if OEM Keystore fails; Firebase Authentication persists user identity strictly for on-device Google Sign-In (zero Firebase Analytics/Crashlytics upload)
 - **Privacy & Security controls** — 4-digit PIN App Lock (`v3$` salted PBKDF2-HMAC-SHA256 at 210,000 iterations with JCA fallback and persistent brute-force lockout + Change PIN flow), Screen Privacy (`FLAG_SECURE`), mature-content filter, and on-device privacy-safe crash log
 - **Hardened Cloud API (`aplex-api`)** — parameterized Neon Postgres queries scoped per authenticated user with composite user/updated-at indexes, atomic `pg_advisory_xact_lock` quota enforcement, `SESSION_TOKEN_RE` cookie extraction + SHA-256 session cache purged on sign-out/account deletion, CSRF origin + `X-Aplex-Client: android` enforcement, strict CORS, rate limiting, security headers (`nosniff`, `no-store`, `no-referrer`, `X-Frame-Options: DENY`), and `authBaseUrl` removed from public `/api/config`
 - **Safe URL, DNS & WebView guards** — HTTPS enforced (cleartext only for `*.cloudfront.net` / `*.akamaized.net` media CDNs), `SafePublicDns` DNS-rebinding protection across OkHttp clients, file/content access disabled on WebViews, Safe Browsing enabled, private/loopback/reserved/credentialed URLs blocked
