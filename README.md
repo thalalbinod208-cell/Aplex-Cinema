@@ -11,14 +11,14 @@
 
 | Version | Build | APK | Size | Date |
 |---------|-------|-----|------|------|
-| **v1.0.1** (`Latest`) | 44 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.93 MB (3.75 MiB) | 26 Dec 2026 |
+| **v1.0.1** (`Latest`) | 45 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 3.95 MB (3.77 MiB) | 26 Dec 2026 |
 
-- **SHA-256:** `1fec25725bd288956596f071d4c220cba2df5dab78bd828c3949e0790057d371`
+- **SHA-256:** `0d3599133debfcd483ad8b2be3b99d9f40f579291df03ae96a2428263716c313`
 - **Signing cert SHA-256 (V2 + V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
 - **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
 - **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0.1
 
-> Built with `versionCode = 44` and the same V3.0 signing key so devices on `v1.0` (or earlier `v1.15.12+`) update cleanly in place without losing Watchlist, History, offline downloads, or settings. Devices coming from `v1.11.0` or earlier should uninstall the old app once before installing `v1.0.1`.
+> Built with `versionCode = 45` and the same V3.0 signing key so devices on `v1.0` / build 44 (or earlier `v1.15.12+`) update cleanly in place without losing Watchlist, History, offline downloads, or settings. Devices coming from `v1.11.0` or earlier should uninstall the old app once before installing `v1.0.1`.
 
 ---
 
@@ -30,6 +30,7 @@
 | 🔔 **Automatic New Release Alerts & Shortcuts** | Background `JobScheduler` checker (~3 hours, reboot-safe) + real **poster & 16:9 `BigPictureStyle`** notifications when new movies/web series arrive (tap opens title directly, silent baseline seed, respects Mature Filter, no toggle in Settings), plus crisp circular `Discover`, `Watchlist`, and `History` launcher shortcut icons |
 | 🎬 **Flagship 4-Page Onboarding** | Swipeable 3D Liquid Glass card deck with unified integer-harmonic `RepeatMode.Restart` draw/layer clocks (zero recomposition and zero `RepeatMode.Reverse` churn), dual crossing projector spotlights, morphing aurora bloom, optical lens-flare arc, 3-depth parallax bokeh, traveling glass border glint, 3D flip deck, live 5-bar equalizer, comet-trail seekbar, GPU gliding dock highlight, and 16-particle sparkle burst on consent |
 | 🧱 **Translucent Glass Footer, Seamless Aurora, Animations & Spacing** | Original translucent Liquid Glass floating bottom nav pill (`0.34f/0.42f/0.54f`) hovering directly over scrolling posters with seamless warm aurora behind the status bar and gesture handle (no flat black strips), double-inset fix via `consumeWindowInsets`, tight `12dp` bottom breathing gap above the dock across all pages (`88dp` shared clearance, `PaginationBar` `bottom = 0dp`, `Detail`/`HelpDialog` `16dp`), screen-scoped `AplexSessionRevealRegistry` & per-screen `AplexRevealPreset` GPU animations across all pages/cards/tabs/pills/FAQ/PIN/dialogs (`aplexCardEntrance`, poster fade-in & shared shimmer, bookmark spring morphs, fixed `UpdatePromptDialog` entrance + `AnimatedContent`, cached off-composition resume progress, all respecting `Reduce Motion`), opaque readable Snackbar/Offline pill/NavigationRail backing, and lossless `768×768` RGB24 PNG brand logo (`drawable-nodpi/ic_aplex_brand.png` + `FilterQuality.High` rendering, `78dp` adaptive icon foreground, exact `#0C1117` match) aligned cleanly high (`top = 0dp`, `bottom = 12dp` gap, `49dp` +2% orb) across Home, Discover, Watchlist, Settings, History, and Downloads |
+| 🧱 **Always-Dark Brand Kit, Edge-to-Edge Shell & Motion Audit** | **Single-source [BRAND_KIT.md](BRAND_KIT.md)** locks every color/button/text token — app is **always dark** (no light-theme picker; AMOLED pure-black stays in Settings), system-bar contrast scrims disabled, one reusable `AplexAppShell` (zero-inset Scaffold, status-zone-only fade, 88dp dock clearance) across all pages, compact above-dock toasts, **Tags section** on Detail (API keywords → searchable chips), smoother playback buffer (60s / 60MB, Auto-Max starts at the highest level), `animateItem` placement animations on every poster grid/shelf, smooth tab-reselect scroll-to-top, Downloads status morphs, Liquid-Glass filter dialog, and a frozen-shimmer fix for Reduce Motion |
 | 🖼️ **Clean Single-Fade Detail Hero** | Shows a clean dark scrim + centered loading orb while loading, then fades in the real wide backdrop via one-shot `heroSettleZoom` **once** (no double-banner flash). Falls back to a soft ambient poster glow only when a title lacks or fails a wide banner |
 | 🔍 **Smart Discover & Multi-Filter** | Search with live JSON API results, multi-filter sheet (type/language/genre/year/rating), auto-correct spelling, voice search, mood chips, Surprise Me, and 16 provider/category feeds (14/16 accelerated via fast JSON API) |
 | 🤖 **On-Device Taste AI** | "AI Picks For You" (Home), "More Like This" (Detail), and smart Continue Watching ordering — learned strictly on-device with shelves staying visible across endless scroll |

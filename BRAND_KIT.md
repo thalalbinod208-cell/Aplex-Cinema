@@ -1,0 +1,182 @@
+# 🎬 Aplex Brand Kit — Single Source of Truth
+
+> **Rule zero: Aplex is always-dark.** There is no light theme and no theme
+> switcher in Settings. The phone's system dark/light setting must never flip
+> the app. The only appearance choice is **AMOLED pure black** (Settings →
+> Appearance & Accessibility), which swaps the canvas to `#000000`.
+>
+> If a color, button, radius, spacing or motion below is needed in code, it
+> must come from its token here — never invent a new hex inline.
+
+Implementation homes: `ui/theme/Color.kt` (palette tokens),
+`ui/theme/Theme.kt` (Material scheme + shapes), `ui/components/AplexGlass.kt`
+(glass brushes + `aplexGlass`/`aplexGlassPill`), `ui/components/AppShell.kt`
+(edge-to-edge shell), `ui/components/AplexMotionComponents.kt` (motion).
+
+---
+
+## 🎨 Colors
+
+### Dark palette (default, `AplexDarkPalette`)
+
+| Token | Hex |
+|---|---|---|
+| `background` | `#0B0F17` | app background |
+| canvas (backdrop) | `#070B12` | ambient backdrop base (deeper than background) |
+| `surface` | `#151B27` | cards / poster placeholder |
+| `surfaceElevated` | `#1E2636` | elevated cards, chips, switches track |
+| `surfaceHighest` | `#273145` | highest elevation / shimmer band |
+| `outline` | `#2E3A52` | borders |
+| `outlineSubtle` | `#1F293B` | hairlines, dividers |
+| overlay popup base | `#0B111E` | under-glass tint for toasts/dialogs only |
+| logo orb interior | `#0C1117` | **must match `ic_aplex_brand.png` exactly** — never change |
+
+### AMOLED palette (`AplexAmoledPalette`, toggle in Settings)
+
+`background #000000`, `surface #0A0D13`, `surfaceElevated #121722`,
+`surfaceHighest #1C2434`; text and outline tokens identical to dark.
+
+### Text
+
+| Token | Hex | Use |
+|---|---|---|
+| `textPrimary` | `#F4F6FA` | titles, primary labels |
+| `textSecondary` | `#9AA4B2` | subtitles, body, inactive nav |
+| `textMuted` | `#7A8699` | meta/hints only — never body text (readability) |
+
+Never put primary/secondary text on artwork without a scrim or shadow.
+
+### Brand accents (same in every mode)
+
+| Token | Hex |
+|---|---|
+| Amber (primary accent / active nav / CTA) | `#F59E0B` |
+| Amber dark (gradient end) | `#D97706` |
+| Amber container | `#3B2806` |
+| Crimson | `#EF4444` |
+| Crimson badge | `#D92638` |
+| Success | `#10B981` |
+| Cert gold | `#E5940A` |
+| Netflix red | `#E50914` |
+| Prime blue | `#00A8E1` |
+| Hotstar gradient | `#0C5BF5` → `#D926AA` |
+| Language-chip bg (over posters) | `#D40B0F17` (alpha `D4`) |
+
+Window/splash: `aplex_bg #0B0F17`, `aplex_splash_bg #0C1117`
+(`res/values/colors.xml` — keep in sync with this file).
+
+Status/nav icons are **always light** (`isAppearanceLightStatusBars=false`)
+because the canvas behind them is always dark.
+
+---
+
+## 🧊 Liquid Glass (all pages, buttons, popups)
+
+One system only — `AplexGlass` brushes + `.aplexGlass()` / `.aplexGlassPill()`:
+
+- **Fill**: `#212D44 @84% → #0E1524 @92% → #090E18 @96%` (vertical)
+- **Elevated fill**: `#26334D @92% → #11192A @96% → #090E18 @98%`
+- **Dock fill**: `#2B3A56 @50% → #131C2E @58% → #0B111E @68%` (posters stay
+  softly visible beneath; labels carry a black shadow for legibility)
+- **Dock fill (AMOLED)**: `#1B2436 @46% → #0B101B @54% → #04060A @66%`
+- **Accent fill**: amber `@28% → #1E293E @76% → crimson @16%` (linear)
+- **Border**: white `@36% → #93C5FD @14% → white @6% → amber @22%`, `1dp`
+- **Accent border**: `#FDE68A @88% → amber @82% → crimson @52% → amber @72%`
+  (active tab capsule, selected chips, pagination active)
+- **Success fill/border**: green-tinted pair for download-complete states
+
+Rules:
+- Popups/dialogs/toasts use `aplexGlass(elevated = true)` (accent for update
+  prompt) — **no solid `Surface(color = …)` under glass**, no bare
+  `.background(0xFF…)` panel fills. The glass brush is the fill.
+- Buttons: primary CTA = `AmberButtonBrush` (`#FBBF24 → #F59E0B → #D97706`)
+  pill with dark text `#0B0F17`; secondary/icon buttons =
+  `aplexGlassPill(elevated = true)` circles; bookmark toggle keeps its spring
+  morph. Press feedback = `aplexPressScale` (`0.90–0.98` by control size).
+- The aurora backdrop (`AplexAmbientBackdrop`) is three cached radial glows
+  (amber top-left, sky/indigo top-right, crimson bottom-left) + bottom
+  vignette — **no brown/warm wash**, no animated repaints.
+
+## 🔲 Shapes & spacing
+
+- Material shapes: `6 / 10 / 14 / 20 / 28 dp` (extraSmall→extraLarge)
+- Poster cards `14dp`, hero `22dp`, cards/dialogs `20–28dp`, pills/capsules fully round
+- Screen side inset `12dp`; card gaps `10dp`; shelf gaps `10dp`
+- **Top (edge-to-edge, eSewa-style):** content draws to the physical top edge
+  behind transparent system bars; zero Scaffold insets; each screen's first
+  element consumes **only** the exact status/cutout height
+  (`aplexTopSafePadding()` in `AppShell.kt`) — no extra band, no solid header
+  bar, no top border line. A gradient fade covers only the status zone.
+- **Bottom:** content scrolls behind the floating dock;
+  `AplexFloatingNavContentBottomPadding = 88dp` on every scrollable page;
+  dock outer padding `14dp × 10dp`, inner `6dp`, tab height `54dp`.
+  Toasts sit as a compact pill directly above the dock (never a full-width
+  bar over cards); privacy/offline notices are short-duration.
+
+## 🧭 Navigation (persistent, one `AplexAppShell` for all routes)
+
+- Tabs: **Home, Discover, Watchlist, Settings** — filled icon + amber
+  (`#F59E0B`) label when active, GPU-translated active capsule, spring
+  indicator; inactive icon `rgba(226,232,240,90%)`.
+- Phone: floating glass dock (above). Tablet (`≥600dp`): navigation rail.
+- Dock/rail hidden only on Detail & Player (immersive). Sub-pages keep the
+  chrome: History highlights Watchlist, Downloads highlights Settings.
+- Category pills under the logo: Latest, All, Netflix, Prime, Hotstar (+more
+  providers) — selected pill is accent-glass with amber border.
+
+## 🎞️ Motion & transitions
+
+- Page transitions (`AnimatedContent` in `AplexApp`): tabs fade+slide
+  `200–220ms`, push pages fade+rise+scale `220–240ms`, exit `140–180ms`;
+  all `FastOutSlowInEasing`; Player/Detail swaps are instant.
+- Card entrances: `aplexCardEntrance` presets per screen (alpha/scale/offset,
+  shown-scale registry so nothing re-hides on scroll-back), poster fade-in,
+  hero one-shot settle zoom (`1.045 → 1.0`, `860ms`).
+- Infinite loops **only** via `RepeatMode.Restart` + `LinearEasing` on GPU
+  transforms (loading orb `1050/1550ms`, shimmer `1200ms`, onboarding ambient)
+  — never `RepeatMode.Reverse` ping-pong, never per-frame recomposition.
+- Hero auto-scroll `4800ms` delay / `550ms` tween, pauses while scrolling.
+- Lazy lists: every poster/details row uses `Modifier.animateItem()`
+  placement (Home shelves + grid, Search/Discover, Watchlist, History,
+  Detail recommendations) — removals/appends glide, never jump.
+- Re-tapping the active tab glides to top (`animateScrollToItem`); provider /
+  query changes jump instantly (correct for fresh content).
+- Status morphs crossfade+rise (`180ms`): Downloads status line
+  (Queued → Downloading → Complete/Failed), download sheet icon, bookmark
+  toggle (spring scale in/out), filter-dialog pager dots (spring width).
+- All popups (Update, Help, Legal, Filter) share one pattern: dim scrim +
+  `aplexAnimatedDialogCard` scale/fade entrance + accent glass surface.
+- **Reduce Motion setting gates every decorative animation above** (entrance
+  = identity, transitions = short fade, orb/shimmer static). Nothing may
+  animate decoratively without that gate.
+
+## ✍️ Typography
+
+Material3 `AplexTypography` (system font family). Section titles
+`titleLarge`, hero titles `headlineMedium` range, meta lines secondary/muted
+per the text table above, letter-spacing tightened only on provider chips.
+No text below `9sp`, and small text is never muted-on-glass.
+
+## ✅ Do / ❌ Don't
+
+- ✅ New surfaces via palette tokens; new glass via `AplexGlass` brushes.
+- ✅ Keep `#0C1117` logo interior and splash colors in sync with the PNG.
+- ❌ No light theme / system-theme following / theme picker button.
+- ❌ No solid header bars, top borders, extra safe-area bands, full-width
+  toast bars, or new hardcoded `Color(0xFF…)` surface fills.
+- ❌ No anniversary/promo badges or one-off decorations on the top bar —
+  the header is logo orb only.
+- ❌ No `fallbackToDestructiveMigration` in Room (explicit migrations only,
+  current DB version 3) and no secrets in the public repo.
+
+## 🎬 Player (fixed rules)
+
+- Always dark HUD (palette forced dark inside the player in every settings
+  combination); system bars hidden immersive, restored on exit.
+- Quality default is **Auto Max**: starts at the highest level,
+  `capLevelToPlayerSize = false`; buffer `60s` (`maxBufferLength 60`,
+  `maxMaxBufferLength 120`, `60MB` cap, `backBuffer 60`) for fewer stalls.
+- Audio: `USAGE_MEDIA` focus-gained playback, max-audio-track picker,
+  `+4dB` loudness/dialogue boost. Sound problems = check focus/route first.
+- Detail page shows **Tags** chips (API `tags` → `MediaDetail.tags` →
+  tap = search), between Genres and Tagline sections.
