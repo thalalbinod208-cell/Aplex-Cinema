@@ -62,8 +62,12 @@ Never put primary/secondary text on artwork without a scrim or shadow.
 | Hotstar gradient | `#0C5BF5` → `#D926AA` |
 | Language-chip bg (over posters) | `#D40B0F17` (alpha `D4`) |
 
-Window/splash: `aplex_bg #0B0F17`, `aplex_splash_bg #0C1117`
-(`res/values/colors.xml` — keep in sync with this file).
+Window/splash: `aplex_bg #000000`, `aplex_splash_bg #000000` (pure-black
+Netflix-style flash screen: `AplexSplashScreen` wipes the APLEX wordmark
+in left-to-right over `1050ms`, holds `650ms`, fades out `320ms`; Reduce
+Motion = instant word + `250ms` hold + `120ms` fade. Logo orb interior
+above stays `#0C1117` — only the window/splash background is pure black,
+`res/values/colors.xml` — keep in sync with this file).
 
 Status/nav icons are **always light** (`isAppearanceLightStatusBars=false`)
 because the canvas behind them is always dark.
