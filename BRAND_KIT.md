@@ -2,8 +2,8 @@
 
 > **Rule zero: Aplex is always-dark.** There is no light theme and no theme
 > switcher in Settings. The phone's system dark/light setting must never flip
-> the app. The only appearance choice is **AMOLED pure black** (Settings →
-> Appearance & Accessibility), which swaps the canvas to `#000000`.
+> the app. Every screen shares a pure `#000000` OLED canvas and neutral
+> charcoal Liquid Glass surfaces (`#141414` / `#1F1F1F`).
 >
 > If a color, button, radius, spacing or motion below is needed in code, it
 > must come from its token here — never invent a new hex inline.
@@ -21,28 +21,28 @@ Implementation homes: `ui/theme/Color.kt` (palette tokens),
 
 | Token | Hex |
 |---|---|---|
-| `background` | `#0B0F17` | app background |
-| canvas (backdrop) | `#070B12` | ambient backdrop base (deeper than background) |
-| `surface` | `#151B27` | cards / poster placeholder |
-| `surfaceElevated` | `#1E2636` | elevated cards, chips, switches track |
-| `surfaceHighest` | `#273145` | highest elevation / shimmer band |
-| `outline` | `#2E3A52` | borders |
-| `outlineSubtle` | `#1F293B` | hairlines, dividers |
-| overlay popup base | `#0B111E` | under-glass tint for toasts/dialogs only |
+| `background` | `#000000` | pure-black OLED app background |
+| canvas (backdrop) | `#000000` | ambient backdrop base |
+| `surface` | `#141414` | cards / poster placeholder |
+| `surfaceElevated` | `#1F1F1F` | elevated cards, chips, switch track |
+| `surfaceHighest` | `#2A2A2A` | highest elevation / shimmer band |
+| `outline` | `#333333` | borders |
+| `outlineSubtle` | `#222222` | hairlines, dividers |
+| overlay popup base | `#141414` | under-glass tint for toasts/dialogs only |
 | logo orb interior | `#0C1117` | **must match `ic_aplex_brand.png` exactly** — never change |
 
-### AMOLED palette (`AplexAmoledPalette`, toggle in Settings)
+### AMOLED palette (`AplexAmoledPalette`)
 
-`background #000000`, `surface #0A0D13`, `surfaceElevated #121722`,
-`surfaceHighest #1C2434`; text and outline tokens identical to dark.
+`background #000000`, `surface #0D0D0D`, `surfaceElevated #181818`,
+`surfaceHighest #242424`; text and outline tokens identical to dark.
 
 ### Text
 
 | Token | Hex | Use |
 |---|---|---|
-| `textPrimary` | `#F4F6FA` | titles, primary labels |
-| `textSecondary` | `#9AA4B2` | subtitles, body, inactive nav |
-| `textMuted` | `#7A8699` | meta/hints only — never body text (readability) |
+| `textPrimary` | `#FFFFFF` | titles, primary labels |
+| `textSecondary` | `#B3B3B3` | subtitles, body, inactive nav |
+| `textMuted` | `#808080` | meta/hints only — never body text (readability) |
 
 Never put primary/secondary text on artwork without a scrim or shadow.
 
@@ -60,7 +60,18 @@ Never put primary/secondary text on artwork without a scrim or shadow.
 | Netflix red | `#E50914` |
 | Prime blue | `#00A8E1` |
 | Hotstar gradient | `#0C5BF5` → `#D926AA` |
-| Language-chip bg (over posters) | `#D40B0F17` (alpha `D4`) |
+| Language-chip bg (over posters) | `#D9000000` (alpha `D9`) |
+
+### Semantic icon palette (natural meaning per action)
+
+| Token | Hex | Use |
+|---|---|---|
+| `AplexIconGreen` | `#22C55E` | Security, Privacy, App Lock, Fingerprint, Wi-Fi only, Data Saver, `U`/`G` cert badge |
+| `AplexIconBlue` | `#38BDF8` | Cloud, Sync, Updates, Search, Watch History, `View all`, `Refresh feed`, `Undo`, `Copy log` |
+| `AplexIconTeal` | `#2DD4BF` | Offline Catalog Sync header, Restore, Resume playback, Downloads, quality badge (`#0D9488`) |
+| `AplexIconPurple` | `#A78BFA` | Help, FAQ, Terms, Legal header, Movie/Series Requests |
+| `AplexIconGold` | `#FBBF24` | Ratings/Stars, AI sparkles, `Aplex Picks For You`, `Surprise Me`, `What's New`, `S01` badge |
+| `AplexIconOrange` | `#FB923C` | Sign out, Mature content filter, DMCA, Bug reports, Diagnostics, offline/error icons |
 
 Window/splash: `aplex_bg #000000`, `aplex_splash_bg #000000` (pure-black
 Netflix-style flash screen: `AplexSplashScreen` wipes the APLEX wordmark
@@ -78,13 +89,13 @@ because the canvas behind them is always dark.
 
 One system only — `AplexGlass` brushes + `.aplexGlass()` / `.aplexGlassPill()`:
 
-- **Fill**: `#212D44 @84% → #0E1524 @92% → #090E18 @96%` (vertical)
-- **Elevated fill**: `#26334D @92% → #11192A @96% → #090E18 @98%`
-- **Dock fill**: `#2B3A56 @50% → #131C2E @58% → #0B111E @68%` (posters stay
+- **Fill**: `#1E1E1E @88% → #111111 @94% → #080808 @97%` (vertical)
+- **Elevated fill**: `#262626 @92% → #141414 @96% → #0A0A0A @98%`
+- **Dock fill**: `#1F1F1F @58% → #121212 @68% → #050505 @78%` (posters stay
   softly visible beneath; labels carry a black shadow for legibility)
-- **Dock fill (AMOLED)**: `#1B2436 @46% → #0B101B @54% → #04060A @66%`
-- **Accent fill**: amber `@28% → #1E293E @76% → crimson @16%` (linear)
-- **Border**: white `@36% → #93C5FD @14% → white @6% → amber @22%`, `1dp`
+- **Dock fill (AMOLED)**: `#181818 @54% → #0B0B0B @64% → #000000 @76%`
+- **Accent fill**: amber `@28% → #1A1A1A @80% → crimson @14%` (linear)
+- **Border**: white `@24% → white @8% → white @5% → white @12%`, `1dp`
 - **Accent border**: `#FDE68A @88% → amber @82% → crimson @52% → amber @72%`
   (active tab capsule, selected chips, pagination active)
 - **Success fill/border**: green-tinted pair for download-complete states
@@ -94,12 +105,12 @@ Rules:
   prompt) — **no solid `Surface(color = …)` under glass**, no bare
   `.background(0xFF…)` panel fills. The glass brush is the fill.
 - Buttons: primary CTA = `AmberButtonBrush` (`#FBBF24 → #F59E0B → #D97706`)
-  pill with dark text `#0B0F17`; secondary/icon buttons =
+  pill with dark text (`AplexBackground` `#000000`); secondary/icon buttons =
   `aplexGlassPill(elevated = true)` circles; bookmark toggle keeps its spring
   morph. Press feedback = `aplexPressScale` (`0.90–0.98` by control size).
-- The aurora backdrop (`AplexAmbientBackdrop`) is three cached radial glows
-  (amber top-left, sky/indigo top-right, crimson bottom-left) + bottom
-  vignette — **no brown/warm wash**, no animated repaints.
+- The backdrop (`AplexAmbientBackdrop`) is pure `#000000` with three ultra-subtle
+  cached radial glows (amber top-left, neutral white top-right, crimson
+  bottom-left) + bottom vignette — no animated repaints.
 
 ## 🔲 Shapes & spacing
 

@@ -1,6 +1,6 @@
 # Aplex Cinema — External Services & API Overview
 
-> This is a **release-only repository** — no Android or backend source code is included here. This document summarizes public service endpoints used by `Aplex.apk` **v1.0.1** (build `44`).
+> This is a **release-only repository** — no Android or backend source code is included here. This document summarizes public service endpoints used by `Aplex.apk` **v1.0.2** (build `46`).
 
 ## Catalog & Media
 
@@ -9,10 +9,10 @@
 - **Images:** TMDB poster and backdrop CDN (`w780` optimized backdrops with safe-URL checks)
 - **Safety:** All detail, stream, redirect, subtitle-asset, deep-link, and update URLs are validated against private/loopback/reserved/credentialed host rules, backed by `SafePublicDns` across OkHttp clients to reject DNS-rebinding private/ULA/NAT64/Teredo/6to4 IP answers.
 
-## Optional Aplex Cloud (Firebase Auth + Cloudflare Worker + Neon Postgres)
+## Aplex Cloud (Firebase Auth + Cloudflare Worker + Neon Postgres)
 
-- **Base URL:** `https://aplex-api.aplex-cinema.workers.dev` (live Worker deployed `2026-12-26`; verified with `8/8` `node --test` cases + live `/health` and `/api/config` checks)
-- **Database & Auth:** Opt-in **native Google Sign-In** powered by **Firebase Authentication (`aplex-cinema-cloud`, Google-only provider)** + **Android Credential Manager** (displays Aplex logo directly in Android account sheet, zero Chrome redirect or password forms; Worker verifies RS256 Bearer tokens via Google JWKS and maps users atomically via `aplex_auth_links` + **Neon Postgres**, retaining legacy session-cookie fallback); local cloud session marker uses fail-closed Android Keystore AES-256-GCM encryption with volatile-memory fallback on Keystore error
+- **Base URL:** `https://aplex-api.aplex-cinema.workers.dev` (live Worker verified `2026-12-27` with `8/8` `node --test` cases + live `/health` and `/api/config` `HTTP 200` checks)
+- **Database & Auth:** Required **native Google Sign-In** at launch powered by **Firebase Authentication (`aplex-cinema-cloud`, Google-only provider)** + **Android Credential Manager** (displays Aplex logo directly in Android account sheet, zero Chrome redirect or password forms; Worker verifies RS256 Bearer tokens via Google JWKS and maps users atomically via `aplex_auth_links` + **Neon Postgres**, retaining legacy session-cookie fallback); local cloud session marker uses fail-closed Android Keystore AES-256-GCM encryption with volatile-memory fallback on Keystore error
 - **Endpoints:**
   - `GET /health` — public service and database readiness check
   - `GET /api/config` — public config (`apiVersion`, `flags`, `config`, `changelog`; **`authBaseUrl` removed**)

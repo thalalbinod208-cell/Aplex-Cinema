@@ -3,7 +3,25 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Public Release & A–Z Audit (v1.0.1, code 45 — refreshed 27 Dec 2026)
+## Current Public Release & A–Z Audit (v1.0.2, code 46 — 27 Dec 2026)
+
+- **Package / Version:** `com.aplex` · **`1.0.2`** (`versionCode = 46`) · `minSdk 24` · `targetSdk 37`
+- **APK:** `Aplex.apk` (**3,997,635 bytes** / 4.00 MB decimal, 3.81 MiB)
+- **SHA-256:** `2d51e9ef067ca56597cf339fba3fa5de2566432a3bbd1acc713fa37703673cc0`
+- **Signature:** V2 + V3.0 verified; certificate SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (in-place upgrade over `v1.0.1` / `v1.0` / `v1.15.12+`)
+- **Android unit tests:** **121 passed, 0 failed, 0 errors, 0 skipped** across 27 suites (`:app:testDebugUnitTest`)
+- **Cloud Worker unit tests:** **8 passed, 0 failed, 0 skipped** (`node --test test/worker.test.mjs`)
+- **Release lint:** **0 errors**, 191 warnings, 1 hint (`:app:lintRelease`, ran 27 Dec 2026 prior to the final `PlayerScreen.kt` `onRelease` fix; `lintVitalRelease` passed in final `:app:assembleRelease`)
+- **What changed in v1.0.2 (build 46):**
+  - Pure-black launch sequence: `AplexSplashScreen` wordmark wipe (`#000000`) → required native Google Sign-In gate (`AplexLoginScreen`, Firebase Auth + Credential Manager) → 3-page editorial `OnboardingScreen` with 900×900 dark WebP artworks (`76 KB` total) → app; notification permission gated on `cloudSignedIn && !showOnboarding`.
+  - Pure `#000000` OLED canvas + neutral charcoal glass (`#141414` / `#1F1F1F`) with restored Aplex Amber/Gold (`#F59E0B`) primary accents and natural semantic icon colors (`AplexIconGreen`, `AplexIconBlue`, `AplexIconTeal`, `AplexIconPurple`, `AplexIconGold`, `AplexIconOrange`; `Delete account` and mature ratings stay crimson red).
+  - Settings, Home & Help cleanup: removed `Appearance & Accessibility` card and redundant `Developer Support` row, centered all Settings & Help section headers, removed Help dialog top header bar and moved `×` to top-right of the **Aplex Cinema** card, renamed home shelf to **Aplex Picks For You**.
+  - Audit fixes: gated `UpdatePromptDialog` strictly to signed-in + onboarding-complete + unlocked app state (`AplexApp.kt`); bumped `okhttp` `4.10.0` → **`4.12.0`**; suppressed deprecated `isStatusBarContrastEnforced` warning in `MainActivity.kt`; removed unused imports (`Intent`, `Uri`), unused strings (`settings_support_title`, `support_email`), dead `SettingsScreen` params, and stale comments in `Color.kt` / `AplexGlass.kt`.
+  - Next-Episode / Server-Switch playback fix (`PlayerScreen.kt`): removed the racing `DisposableEffect(webViewInstanceKey, session.url, usesNativeVideo)` whose `onDispose` could destroy the newly mounted incoming `WebView`, moved teardown to `AndroidView` `onRelease` on both `VideoView` and `WebView` with identity checks (`=== released`), guarded `AplexPlayerBridge` / `onRenderProcessGone` callbacks against stale views, and added `autoPlayAfterAdvance` so advancing via countdown `0`, countdown `Play`, or HUD next-episode triggers autoplay cleanly instead of hanging on `"Connecting stream…"`.
+  - Live endpoints verified `2026-12-27`: `aplex-api.aplex-cinema.workers.dev/health` (`HTTP 200`, `db: true`), `/api/config` (`HTTP 200`), `hdplay4u.net/` (`HTTP/2 200`).
+  - Documented residuals: `PlayerScreen` keeps `MIXED_CONTENT_COMPATIBILITY_MODE` & fallback WebView third-party cookies for media CDN compatibility (`HdPlay4uDomBridge` stays strict `MIXED_CONTENT_NEVER_ALLOW`); live Worker `/api/config` remote changelog still holds `1.0.1` notes until next DB update; physical `adb` device QA was not executed here.
+
+## Previous Public Release & A–Z Audit (v1.0.1, code 45 — refreshed 27 Dec 2026)
 
 - **Package / Version:** `com.aplex` · **`1.0.1`** (`versionCode = 45`) · `minSdk 24` · `targetSdk 37`
 - **APK:** `Aplex.apk` (**3,953,624 bytes** / 3.95 MB decimal, 3.77 MiB)
