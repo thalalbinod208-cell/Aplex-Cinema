@@ -933,3 +933,18 @@ Why the player offered only Japanese:
   while v1.0.17 gg4.java (same class) decompiles fully (277KB, method body present).
   All previously shipped features (cast photos, languages, blink fix, downloads)
   are included unchanged in this build.
+- Full-page scan (v1.0.18, build 62): every destination audited for
+  loading/empty/error states — Home (hero, shelves, grid skeleton, empty+retry),
+  Discover (categories grid + Trending/Top Rated from browse pool), Search
+  (idle/hints/results/empty/error), Watchlist+History (loading card, rich empty
+  with Explore CTA), Settings (cloud dialogs, fetcher status, cache), Downloads
+  (filter empty state with guidance), Detail, Player, Login, Onboarding.
+  Live provider data re-verified: hdplay4u search API (tag feeds return items
+  with poster+backdrop) and NetMirror browse (TMDB w780 artwork) both healthy.
+  Fix applied: Discover Trending/Top Rated now show shimmer skeletons while the
+  browse pool loads (browsePoolLoading) instead of the misleading "feed empty"
+  card, and refreshBrowsePool no longer wipes a populated pool with an empty
+  snapshot merge. Poster cards gain a "Tap to retry" affordance on image error
+  instead of a dead broken-image icon. No missing-icon placeholders remain:
+  every image surface (hero, cards, detail, cast, downloads, player backdrop)
+  has a shimmer/loading/error treatment.
