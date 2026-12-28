@@ -878,3 +878,15 @@ Why the player offered only Japanese:
   ranking + JS hin/Hindi track match + server-switch choices; English = same
   tier-1 path plus tier-2 fallback when Hindi is absent on a title. Native
   (MP4/MKV) playback applies the same ISO-code preference via MediaPlayer tracks.
+- Detective Conan (TMDB 30983) follow-up (v1.0.15, build 59): detail Audio lists
+  Hindi among 8 languages; Smart has Hindi 1080p/480p + English 1080/720/480/360p
+  progressive (bcdnt MP4s, live-verified 206 with no Referer) and ja/Japanese
+  adaptive. With the preference stuck on Japanese, tier-1 ranking correctly plays
+  Japanese first — but Hindi/English must remain selectable. Remaining drops were
+  budget-driven (none of them language logic): Smart fan-out 9s→14s, per-grant
+  5s→8s, probe 3.5s→5s, warmup join 12s→15s, so a slow mobile-data grant/probe
+  can no longer erase a language from the session. The dock audio chip now shows
+  a choice count (e.g. "JAP·3") so multi-language titles never look single-language.
+  FourKHDHub streams (incl. Pixeldrain MKV "Multi") keep their ingest audio tag in
+  the quality label, stay in the session as direct servers, and play through the
+  native MP4/MKV path with ISO-track preference selection.
