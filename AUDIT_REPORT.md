@@ -3,7 +3,28 @@
 **Historical baseline:** 24 Dec 2026 · **Package:** `com.aplex` · **Version:** 1.15.5 (code 26)
 **Public release baseline:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.15.5
 
-## Current Public Release & A–Z Audit (v1.0.2, code 46 — 27 Dec 2026)
+## Current Local Build & A–Z Audit (v1.0.8, code 52 — 28 Dec 2026)
+
+- **APK:** `Aplex.apk` (**4,101,358 bytes**) · **SHA-256:** `99a99e6b55b455ffdc1b31c165a099e65213b4c3e238391bd1c162e3461a1765` · Signature V2+V3 verified, cert SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (in-place upgrade) · **141/141** Android unit tests pass.
+- **One-server rule (user requirement):** every title now exposes exactly ONE stream server named **"Aplex Player"** with subtitle **"Max Quality · Max Speed"** — best-quality direct/HLS/embed for HDHub, best-resolution NetMirror stream otherwise, sealed page only when nothing resolves. No Server 1..N clutter anywhere (detail list, player session, downloads all share the single server).
+- **NetMirror "not playing" root cause found + fixed:** v1.0.7 signed proxy URLs with the page `data-px` params (403 from streamhub-proxy; that signature is only for the same-origin relative proxy) and played them in native MediaPlayer (CDN 429 for non-Chromium stacks). Verified live against the site JS contract (`Xe()`): proxy suffix is now the **embed-response `exp`/`sig`** with `/?url=` path, and the single best MP4 plays in the app's **own WebView `<video>` page** (`buildOwnMp4PlayerHtml`, Chromium fetch) with one automatic fallback to the direct CDN URL (`StreamServer.variantUrl`, also what the downloader already prefers). `shouldInterceptRequest` explicitly bypasses OkHttp for webview-MP4 URLs. Downloads keep using the direct CDN twin.
+- All v1.0.7 fixes (watchdog/hang, in-app trailer, no external player, HUD ghost, episode search/range) remain in effect. Worker deploy + Neon `neon_auth` DDL still pending from a PC (wrangler unsupported on android-arm64).
+
+## Previous Local Build & A–Z Audit (v1.0.7, code 51 — 28 Dec 2026)
+
+- **Package / Version:** `com.aplex` · **`1.0.7`** (`versionCode = 51`) · `minSdk 24` · `targetSdk 37`
+- **APK:** `Aplex.apk` (**4,101,349 bytes**) · **SHA-256:** `0acc93526048a14e3ad27a09aadf70308651a27c80abec4216c9b5855ba727bd` · Signature V2+V3 verified, cert SHA-256 `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32` (in-place upgrade)
+- **Tests:** Android unit tests **140 passed, 0 failed** (`:app:testDebugUnitTest`, incl. new `NetMirrorEmbedTmdbTest`); Cloud Worker **11/11 passed** (`node --test`)
+- **User-reported fixes (screenshots: external/alag opening + "Connecting stream…" hang + HUD pill over detail):**
+  - Everything now plays inside the app player: removed the HUD "Ext" external-player chip + `openCurrentExternally` ACTION_VIEW chooser; trailer no longer opens YouTube externally — new in-app `TrailerPlayerDialog` (full watch page in WebView, HTML5-fullscreen custom view, off-site navigations cancelled; `/embed/` avoided due to Error 153).
+  - "Connecting stream…" infinite hang root causes fixed in `PlayerScreen.kt`: `onPageStarted` no longer resurrects watchdog-failed loads (`loadFailed=false` race), load watchdog re-arms per page attempt (`pageLoadAttempt`), new 45s hard timeout, new WebView stall watchdog (buffering + frozen position 20s → error card), controller forwards fatal `<video>` errors + `playing` recovery (`WebViewHelpers.kt`), focus poll extended 32→160 tries and accepts protocol-relative iframe srcs, WebView `key()` includes `useOwnHlsPlayer`/`hlsStreamUrl`, `webViewRef` published before `loadUrl`, fullscreen/lock state reset per session and cleared on renderer crash.
+  - HUD ghost over detail: player destination moved OUT of `AnimatedContent` (`AplexPlayerDestination` in `AplexApp.kt`) so an exiting player can never paint its dock over the detail screen; removed forced-visible HUD clauses (`!webViewReady || !canControlTimeline`) that pinned the dock on screen.
+  - NetMirror direct playback wired (was dead code): `/play/` → `/watch-tmdb/` token → `/api/embed-tmdb/` returns signed-proxy MP4s (direct CDN fallback), verified live 2026-12-28 for *The Apothecary Diaries* (tmdb 220542) and *Chibi Maruko-chan* (tmdb 57775); wired into detail, `/play/` episode targets, and `openPageStream`. NetMirror catalog fetches now use the tolerant client (redirects + cookies + 22s). Detail cache no longer poisons titles whose only stream was the detail URL.
+  - HDHub: detail "Success" with only the fake watch-page server now heal-retries once instead of hanging the player; episode cap raised 120 → 2000 (111-episode seasons safe), `EpisodeItem.season` now populated, iframe servers numbered sequentially after filtering; added episode search ("Go to episode"), 100-block range pills, stable episode keys, and a "Download this episode" button on series detail pages.
+  - Cloud: Worker JWKS unknown-`kid` always refetches (key-rotation sign-out fix); `schema.sql` gains the `neon_auth` DDL the Worker joins/inserts on every Firebase sign-in. **Not deployed from this environment** (wrangler/workerd unsupported on android-arm64 + no Neon creds here): deploy `cloud-backend/worker` and apply the `neon_auth` DDL on the live Neon DB from a PC.
+- **Live checks 2026-12-28:** Worker `/health` 200 (`db:true`), `/api/config` 200 (remote changelog still `1.0.1` until DB update), `hdplay4u.net` 200, `netmirror.film` 200, NetMirror `embed-tmdb` verified for both screenshot titles. Physical device QA of the new APK not executed here.
+
+## Previous Public Release & A–Z Audit (v1.0.2, code 46 — 27 Dec 2026)
 
 - **Package / Version:** `com.aplex` · **`1.0.2`** (`versionCode = 46`) · `minSdk 24` · `targetSdk 37`
 - **APK:** `Aplex.apk` (**3,997,635 bytes** / 4.00 MB decimal, 3.81 MiB)
@@ -728,3 +749,95 @@ stream that the provider has removed or that the network blocks.
   progress + cancel; install goes through FileProvider. If the unknown-apps
   permission is missing, the popup offers "Allow Permission" (system settings)
   and refreshes on resume, then "Install Now".
+
+## A-Z Audit Refresh — 2026-12-28 (v1.0.13, build 57)
+
+Scope: full app (UI/player/ViewModel), API/backend/network, and data/downloads/security,
+plus live probes against the real NetMirror backends for Naruto (TMDB 46260 / 4629).
+
+### Naruto "only Japanese" — root causes verified live and fixed
+
+- Detail "Audio & Languages" chips are site metadata (`<dl>` Audio list), not verified
+  streams. Tapping a chip previously searched the catalog; it now sets the preferred
+  audio language (with a selected/check state), which steers ranking + player audio.
+- Live Smart catalog for Naruto S01E01: `ja 720p`, `Multi 1080p`, `Hindi 720/480p`,
+  `Telugu 720/480p`. Grants for ja/Hindi/Telugu 720p resolve to the **identical**
+  muxed HLS file (same segments; ffprobe shows 7 muxed AAC tracks:
+  hin/tam/tel/mal/ben/eng/jpn, Hindi first). The old pipeline kept N duplicate copies
+  of that one file labelled with single languages. Duplicate resolved URLs are now
+  merged into one server carrying every language tag.
+- VidRift master for Naruto is a true multi-audio HLS (`Japanese` DEFAULT + English subs),
+  so hls.js sticks to Japanese unless told otherwise. The own-HLS page and both JS
+  auto-pickers (`buildMaxQualityJs`, controller telemetry) now pick the preferred
+  language first (alias-aware: hin/Hindi/Japanese/JAP…) and only fall back to the
+  manifest-default language lock. The Kotlin one-shot latch now latches only on an
+  actual match instead of burning the preference on the first partial telemetry.
+- `probeAndRankNetMirrorStreams` silently dropped every probed-but-unverified candidate
+  when any stream verified, including WebView-proxy MP4s (unverifiable from OkHttp by
+  design) and preferred-language streams that merely timed out. They are now demoted
+  after verified streams, never discarded. Master-playlist sniffing now reads the whole
+  playlist (64KB cap, up to 12 audio renditions) instead of the first 2KB / 4 languages.
+- Fan-out budgets were too tight for mobile data (Smart 4.8s, grants 3.2s, embed tail
+  900ms) and routinely discarded the only multi-language source. Raised: Smart 9s,
+  VidRift/FourK 5s, grants 5s, embed tail 2s/4.5s; Detail warmup join wait 5.5s → 12s.
+- `openPlayer` re-ranks the expanded server list by the current preference (detail
+  cache hits ranked under an older preference no longer force the wrong language),
+  silent failover now tries preferred-language direct streams first, and player audio
+  choices no longer duplicate one multi-tag server once per tag. Downloads
+  (sheet + episode) also prefer a backup matching the preferred language.
+- `PlaybackUrl.extractLanguageTags` no longer surfaces resolution tokens as languages
+  (`"2160p 4K"` → no tags; `"2160p 4K · Hindi"` → Hindi). FourKHDHub's ingest `audio`
+  field (`Multi`, …) now lands in the quality label so those streams participate in
+  language ranking/selection.
+- Detail server row now shows `+N sources · <languages>` from its hidden backups, so
+  the single-row collapse is visible to the user. Cast columns widened (72→88dp,
+  2-line centered names) to reduce truncation; NetMirror cast photos remain initials
+  because the source page carries names only (no TMDB person API key in-app).
+
+### API / backend (verified, no live regression found)
+
+- C1 "git cannot rebuild" is by design: the public Aplex-Cinema repo is release-only
+  (docs + APK); full source lives in the private backup repo. `.gitignore` whitelist
+  retained deliberately; secrets/keystores stay ignored.
+- C2 expired-URL cache: Smart grant tokens (60s) are never kept un-expanded; cached
+  servers hold resolved CDN URLs whose signatures live far longer than the 30-minute
+  detail TTL. No change needed; noted as verified.
+- C3 single default backend host + www-heal: conditional risk only; heal logic probed
+  and works. Mirror TLD probing deferred (would need an allow-list review).
+- H5 WebView subresource fetches bypassing SafePublicDns is a known platform gap;
+  main-frame/navigation and OkHttp paths are guarded. Left as documented residual risk.
+- H7 NetMirror-tab search: merging already runs for Latest/Search page 1
+  (`fetchNetMirrorMergePage`); provider-tab search stays HdPlay-first by design.
+- Cloud worker: `node --check` clean, 11/11 worker tests pass. Android: 150/150 unit
+  tests pass (3 new regression tests: resolution-as-language, FourK audio tag,
+  own-HLS preferred-audio wiring).
+
+### Data / downloads / security fixes in this build
+
+- High: sign-out and account-delete now re-arm App Lock (`isAppLocked = appLockEnabled`)
+  so a different account signing in cannot inherit the unlocked session/library.
+- Biometric unlock now requires `biometricEnabled` at the ViewModel layer (not just UI),
+  uses BIOMETRIC_STRONG only, is hidden during PIN lockout, and clears the PIN throttle
+  on success. Disabling App Lock also clears the biometric preference.
+- PIN hash + throttle writes now use `commit()` (survive process kill). History upserts
+  merge-preserve rich fields so a sparse catalog item cannot regress an enriched row.
+- Direct downloads: HTTPS→HTTP redirect downgrade blocked; 206 resumes validate
+  `Content-Range` start == resume offset and final size == expected total.
+- HLS downloads: every OkHttp call is registered for cancellation, the segment loop
+  checks coroutine activity, and the resume checkpoint persists on every throttled
+  progress update (process-kill no longer restarts from zero).
+- Download index: evicting past the 100-record cap deletes the evicted record's files;
+  a `.bak` of the last-good index is kept and used on load failure; completed records
+  strip the query (signed tokens) from the persisted source URL.
+- Foreground service: the `hasActiveDownloads && no notification` race now still calls
+  `startForeground` with a placeholder (was `ForegroundServiceDidNotStartInTimeException`
+  risk on Android 12+).
+
+### Accepted / deferred
+
+- Preferred-audio default stays Hindi (product default for the primary audience;
+  Settings offers Hindi/English/Original/Auto and Detail chips can now set any language).
+- Room/downloads remain unencrypted at rest (App Lock is a screen gate; backups are
+  disabled). Cloud merge transactional rework and progress-key redesign remain
+  medium-priority follow-ups; neither blocks playback.
+- Public-repo source exclusion (above) is intentional.
