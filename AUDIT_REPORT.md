@@ -923,3 +923,13 @@ Why the player offered only Japanese:
 - FourKHDHub live re-verified (Your Name movie-372058): 720p MKV "Hindi+English"
   on Pixeldrain; range GET returns 206 video/matroska with and without Referer,
   so the native MP4/MKV player path (ISO-track preference selection) plays it.
+- CRITICAL fix (v1.0.17, build 61): v1.0.16 crash on player open —
+  `VerifyError: Verifier rejected class wc2... register v6 has type Reference:
+  p01 but expected Integer`. Mapping file proved wc2 = PlayerScreenKt, method a =
+  the PlayerScreen composable. Cause: R8 optimization passes corrupted that huge
+  method's bytecode. Fixed with `-dontoptimize` in proguard-rules.pro (shrinking +
+  obfuscation retained; APK 4.0→5.2MB). Verified by decompiling BOTH APKs with jadx:
+  v1.0.16 wc2.java collapses to 17KB with the giant method body un-decompilable,
+  while v1.0.17 gg4.java (same class) decompiles fully (277KB, method body present).
+  All previously shipped features (cast photos, languages, blink fix, downloads)
+  are included unchanged in this build.
