@@ -841,3 +841,40 @@ plus live probes against the real NetMirror backends for Naruto (TMDB 46260 / 46
   disabled). Cloud merge transactional rework and progress-key redesign remain
   medium-priority follow-ups; neither blocks playback.
 - Public-repo source exclusion (above) is intentional.
+
+### Follow-up fix — Chibi Maruko-chan (TMDB 57775) "Japanese only" (v1.0.14, build 58)
+
+Live-verified 2026-12-28: Maruko has NO Hindi anywhere — detail Audio = Japanese,
+English; Smart = English 480/360p progressive (bcdnt.hakunaymatata.com MP4s, verified
+live: 206 only with NO Referer, 429 with any Referer) + Spanish 720/480p adaptive;
+VidRift = Japanese-only 1080p; FourKHDHub = no stream.
+
+Why the player offered only Japanese:
+1. Smart catalog/grant calls rode the 4.5s probe client — one slow first connection
+   on mobile data discarded the entire Smart catalog. Catalog/grant/embed calls now
+   use a dedicated 11s-call-timeout client, and the catalog fetch retries once.
+2. Probe ranking dropped every unverified non-preferred candidate forever. A probe
+   timeout on the English bcdnt MP4s therefore erased English (and Spanish) from the
+   session and from the player's synthesized audio choices. All unverified candidates
+   are now kept after verified ones (tail order only), never discarded.
+3. Preference-overwrite trap: tapping the already-playing language in the player menu
+   saved it as the global preference (e.g. Japanese stuck forever, then shown checked
+   on Detail). Already-selected picks no longer persist; only real changes do.
+4. Missing-preferred fallback: ranking now has an English second tier — when the
+   preferred language (default Hindi) does not exist on a title, English beats a
+   higher-resolution Japanese stream instead of silently playing Japanese. An explicit
+   Japanese preference (Detail chip/Settings) still wins via tier 1.
+- Server-row blink fix: the Stage-1 placeholder row ("Aplex · HD", page URL) is
+  replaced by the resolved direct row after warmup. The LazyColumn item key and the
+  card-entrance key were url-based, so the replacement was a brand-new item whose
+  entrance animation replayed (visible blink), and the "+N sources" subtitle line
+  appearing after warmup grew the row and pushed Episodes down. Item key is now
+  position-based, entrance key is displayName-based, and the subtitle slot is a
+  fixed 16dp box always reserved — same row, same height, no replay, no jump.
+- Original/Auto completion (v1.0.14): all three JS audio pickers now resolve
+  Original/Auto to the manifest DEFAULT/AUTOSELECT rendition explicitly, and the
+  English second-tier fallback is disabled when the preference is Original/Auto
+  (it must not override the original track). Hindi = tier-1 preference match in
+  ranking + JS hin/Hindi track match + server-switch choices; English = same
+  tier-1 path plus tier-2 fallback when Hindi is absent on a title. Native
+  (MP4/MKV) playback applies the same ISO-code preference via MediaPlayer tracks.
