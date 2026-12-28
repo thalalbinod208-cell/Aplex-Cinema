@@ -890,3 +890,36 @@ Why the player offered only Japanese:
   FourKHDHub streams (incl. Pixeldrain MKV "Multi") keep their ingest audio tag in
   the quality label, stay in the session as direct servers, and play through the
   native MP4/MKV path with ISO-track preference selection.
+- A-Z re-scan sweep (v1.0.16, build 60): Smart picked streams capped 18→12 so the
+  probe budget (first 18 candidates) no longer consists solely of Smart grants —
+  VidRift/FourK/Embed candidates are probed too. NetMirror resolve now has a 25s
+  overall deadline (no minutes-long hangs on episode taps). Player: failed-server
+  set keyed by title+episode (no cross-episode leak; manual retry possible),
+  failover uses one auto-failover source, intercept config published via SideEffect,
+  Back closes HUD menus before exiting, subtitle "Off" no longer clears the global
+  subtitle preference, native player auto-selects the preferred subtitle track.
+  Navigation: leaving the player cancels detail warmup work; offline playback
+  clears stale detailState so Back never lands on an unrelated detail page;
+  Legal/Help overlays now handle system Back themselves. Preferred audio language
+  now roams via cloud settings sync (preferred_audio_lang, LWW). Data hardening:
+  malformed JSON list fields fall back to comma-split instead of erasing the list
+  (DB + title genres); release-check fetcher is Wi-Fi-only by default; cloud
+  session cookie writes use commit(); crash logger redacts generic token/session/
+  auth cookies (without swallowing URL query params) and writes atomically;
+  release notifier records seen-ids only after a successful post. Touch targets:
+  genre/tag/director chips taller, episode download button 36→44dp.
+- Server row label: removed the "+N sources · …" subtitle line entirely (it also
+  surfaced pseudo-tags like HDCAM) and centered the server name in the row
+  (horizontal + vertical) per user request; single-line row stays stable across
+  the placeholder→direct swap.
+- Cast photos (real images, "Complete app In Image Aana Chaye Real"): NetMirror
+  pages carry names only (verified live on Your Name: Starring is plain text, no
+  person images anywhere in the page; TMDB API needs a key the app does not have).
+  Detail now resolves blank cast photoUrls from Wikipedia REST summary thumbnails
+  (fast path) → Wikidata search → P18 image claim → Commons MD5 thumb, live-verified
+  for Ryunosuke Kamiki. Parallel (≤10 members), 4.5s overall budget, name-keyed
+  cache (misses cached too), failures silently keep initials. A descriptive
+  User-Agent interceptor is added so Wikimedia does not 403 the requests.
+- FourKHDHub live re-verified (Your Name movie-372058): 720p MKV "Hindi+English"
+  on Pixeldrain; range GET returns 206 video/matroska with and without Referer,
+  so the native MP4/MKV player path (ISO-track preference selection) plays it.
