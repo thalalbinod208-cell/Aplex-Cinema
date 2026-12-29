@@ -1039,3 +1039,13 @@ Why the player offered only Japanese:
   stretch; ZOOM/FILL remain uniform cover crop. Aspect mode now resets per
   stream (session.url + instance key) so a Zoom choice never leaks into the
   next server/episode. OwnHlsPlayerHtmlTest expectations restored to contain.
+- Settings quality slider + centered legal card (v1.0.23, build 67): Default
+  Quality is now a HorizontalPager slider — one perfect screen shows as many
+  equal-width pills as fit (4 on phones, fewer on narrow), the rest on the
+  next page with 48dp dot navigation; selected quality auto-pages into view.
+  Help screen "Legal & Credits" card content is now centered (title, body and
+  support line). Player ratio fix from build 66 retained.
+- History remove (X) button alignment (v1.0.23): the remove circle was offset
+  28dp down / 26dp, misaligned with the bookmark button. It now mirrors the
+  poster-card bookmark exactly (48dp hit area, 6dp padding, 28dp circle,
+  centered icon) on the TopEnd corner — both buttons share one top line.
