@@ -1026,3 +1026,10 @@ Why the player offered only Japanese:
   48dp touch heights (visual pill unchanged), poster/backdrop sizes normalized
   (w500/w780), slider/grid/section components unified, pager resets+dotes.
   DEX re-verified with jadx (PlayerScreen mg4 valid, 277KB). 151 unit tests pass.
+- Player full-bleed fix (v1.0.21): FIT now uses a uniform cover crop in both
+  engines (native VideoView graphicsLayer zoom + WebView object-fit: cover),
+  removing the top/bottom letterbox gaps without stretching faces; Fill is
+  uniform crop only (never non-uniform stretch). Bottom dock was already
+  BottomCenter with symmetric 14dp margins — the apparent right shift in
+  screenshots is gallery cropping, not app layout. OwnHlsPlayerHtmlTest
+  expectations updated contain -> cover. 151 tests pass; DEX jadx-verified valid.
