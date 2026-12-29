@@ -948,3 +948,81 @@ Why the player offered only Japanese:
   instead of a dead broken-image icon. No missing-icon placeholders remain:
   every image surface (hero, cards, detail, cast, downloads, player backdrop)
   has a shimmer/loading/error treatment.
+- Wrong-data sweep (v1.0.19, build 63): all 84 providers verified live against
+  both backends (hdplay4u search-API tags/industry/lang/type + NetMirror browse
+  slugs; catalog counts and artwork agree). Fixed the real data mismatches:
+  1) Language representation was inconsistent — HdPlay items carried 2-letter
+     codes (EN/HI/TA) while NetMirror carried names (English/Hindi/Tamil), so
+     cards, Detail chips and player matching disagreed. All parsers now emit
+     canonical names via LANG_CODE_TO_NAME (extractLanguagesFromJson, PA_PLAY
+     languages, final detail merge, NetMirror fallback canonicalization);
+     codes remain accepted as input.
+  2) Quality badges rendered non-resolution source labels (HDCAM/CAM) as if
+     they were resolutions. normalizeDetailQuality now returns null for
+     anything without a real resolution height.
+  Backend truth noted (not app bugs): `cat=latest` and bare search return 0 —
+  Latest correctly uses the HTML canonical + NetMirror /new-releases merge;
+  the hdplay4u "industry=hollywood" feed is the backend's own tagging.
+- Wrong-text sweep (v1.0.20, build 64): every hardcoded UI string audited.
+  Fixed: site slang language tokens now render as proper names everywhere
+  (Ptbr -> Portuguese, Esla -> Spanish in PlaybackUrl.extractLanguageTags, so
+  Detail chips/cards/player never show "Ptbr"); offline/error status messages
+  standardized to full form ("You are offline", "Could not check for updates",
+  "Could not refresh/read/open…") in ViewModel, PlayerScreen and strings.xml;
+  footer "Developed by-" stray dash removed; search placeholder spelled out
+  ("Search by title, year, IMDb, TMDB, genre or language…"). No TODO/FIXME or
+  lorem-ipsum placeholder text remains in user-facing strings; intentional
+  uppercase display labels (FEATURED hero tag, APLEX splash wordmark) kept.
+- Backend A-Z sweep (v1.0.20, build 64, includes the wrong-text sweep above):
+  * Catalog backends live-verified for all 84 providers: hdplay4u search-API
+    feeds (tags/industry/lang/type) return real items with counts matching the
+    UI; NetMirror browse slugs (13 sampled + pagination) all 200 with cards.
+    `cat=latest` and bare search correctly return 0 — Latest uses the HTML
+    canonical + /new-releases merge by design.
+  * BUG FIXED: searching from a NetMirror tab (Anime + every browse category)
+    previously queried hdplay4u, which has ~no anime (q=naruto -> 0 live), so
+    Anime search returned nothing. fetchCatalogInternal now routes
+    netMirrorPath providers to NetMirror /search first (single-page), falling
+    back to the API search only on transport error.
+  * Cloud gateway live-verified: /health 200 {db:true}, /api/config 200 with
+    flags/changelog, unknown routes 404. executeAuthedJson now retries once
+    on transient 5xx/network failures before surfacing an error.
+  * Update checker verified correct: strict-greater version comparison (no
+    downgrade prompts), GitHub release v1.0.2/Aplex.apk asset present; the
+    already-fixed R8 -dontoptimize remains in force and DEX was re-verified.
+- Dual-backend live re-verification (netmirror.film + hdplay4u.net, v1.0.20):
+  hdplay4u.net 200 in ~0.3s (search API + HTML canonical both serve real
+  catalogs); www.hdplay4u.net 301s to the same site and is the only heal
+  candidate needed (hdplay4u.com returns 521 and .io is unreachable — correctly
+  NOT in the mirror list; mirrorCandidates only toggles www). netmirror.film
+  200 in ~0.4s across browse/search/new-releases/pagination; www 301s to apex;
+  netmirror.hair is dead (000) and correctly unused — NetMirrorParser.BASE_URL
+  stays pinned to https://netmirror.film. All NetMirror API surfaces probed
+  live: smart catalog, native provider-home (822KB), fourkhdhub resolve,
+  search — all 200.
+- Consolidation (v1.0.21, build 65): ships every deferred fix from the code-only
+  passes — wrong-data canonical languages + HDCAM badge drop, API gateway retry +
+  NetMirror-tab search routing, wrong-text standardization (Ptbr/Esla names,
+  offline/error messages), backend cast-photo coverage on the sync path, fetcher
+  job cancel-on-disable, functional Sci-Fi filter slug (science-fiction),
+  Downloads animateItem placement, player/Downloads 48dp touch targets, and the
+  R8 -dontoptimize safety (DEX re-verified with jadx after build).
+- Image quality fix (v1.0.21, build 65): catalogs ship w342 posters
+  (poster_sm/data-poster) and w1280 backdrops; cards/hero/detail rendered the
+  w342 poster stretched (pixelated) and paid full w1280 for backdrops.
+  normalizePosterUrl() maps any TMDB poster to w500 and
+  normalizeBackdropUrl() maps any backdrop to w780, applied in
+  HdPlay4uParser.resolvePosterUrl and both NetMirror catalog parsers
+  (browse HTML + native provider-home). Non-TMDB URLs pass through untouched.
+  Cast portrait sizes normalize the same way via resolvePosterUrl.
+- Backend stall hardening (v1.0.21, build 65): live probes showed the Smart
+  catalog endpoint occasionally stalls past client timeouts (even for valid
+  TMDB ids) and provider-home (822KB) stalls on slow links. netMirrorGetFast /
+  netMirrorPostJson now retry once with a short pause; provider-home has a
+  20s overall deadline; NetMirror resolve deadline 25s -> 32s. All 65 browse
+  slugs live-verified (200 + cards). Full-screen UI pass: hero loading height
+  now matches the loaded hero (200dp, no jump), Watchlist empty-filter text
+  covers All/Movie/Series, Downloads/Watchlist/Mood/Search/Filter pills have
+  48dp touch heights (visual pill unchanged), poster/backdrop sizes normalized
+  (w500/w780), slider/grid/section components unified, pager resets+dotes.
+  DEX re-verified with jadx (PlayerScreen mg4 valid, 277KB). 151 unit tests pass.
