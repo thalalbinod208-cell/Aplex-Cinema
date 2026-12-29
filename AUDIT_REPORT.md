@@ -1033,3 +1033,9 @@ Why the player offered only Japanese:
   BottomCenter with symmetric 14dp margins — the apparent right shift in
   screenshots is gallery cropping, not app layout. OwnHlsPlayerHtmlTest
   expectations updated contain -> cover. 151 tests pass; DEX jadx-verified valid.
+- Player ratio correction (v1.0.22, build 66): revert FIT from cover-crop back
+  to contain in both engines (native VideoView scale 1f + WebView object-fit
+  contain) so portrait/vertical videos show whole without aggressive crop or
+  stretch; ZOOM/FILL remain uniform cover crop. Aspect mode now resets per
+  stream (session.url + instance key) so a Zoom choice never leaks into the
+  next server/episode. OwnHlsPlayerHtmlTest expectations restored to contain.
