@@ -186,11 +186,10 @@ No text below `9sp`, and small text is never muted-on-glass.
 
 ## ▶️ Trailer & loading icons (fixed rules)
 
-- Trailer opens **in YouTube itself** (app/browser) via `ACTION_VIEW` on
-  `youtube.com/watch?v=<key>` — one tap, straight out. There is **no in-app
-  embed/dialog**: every WebView embed pattern (direct, iframe wrapper, or
-  `youtube-nocookie`) reliably fails with Error 153 on device, and a fallback
-  error card is a dead end. Do not reintroduce an embed player.
+- Trailer plays inside the app using a hardened `TrailerPlayerDialog` WebView
+  (`MIXED_CONTENT_NEVER_ALLOW`, no file/content access, no popups, Safe Browsing,
+  third-party cookies disabled, and HTTPS-only exact YouTube domain allowlist).
+  Never pass trailers to an external app or browser.
 - **Every async surface shows the branded `AplexLoadingOrb`** while loading
   and a `BrokenImage`/placeholder icon on error: Downloads
   poster thumbs, cast photos, search-hint posters, hero mini-poster, detail

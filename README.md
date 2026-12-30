@@ -11,19 +11,28 @@
 
 | Version | Build | APK | Size | Date |
 |---------|-------|-----|------|------|
-| **v1.0.2** (`Latest`) | 46 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.2/Aplex.apk) | 4.00 MB (3.81 MiB) | 27 Dec 2026 |
+| **v1.0.28** (`Latest`) | 72 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.28/Aplex.apk) | 5.47 MB (5.22 MiB) | 30 Dec 2026 |
+| v1.0.2 | 46 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.2/Aplex.apk) | 4.00 MB (3.81 MiB) | 27 Dec 2026 |
 | v1.0.1 | 45 | [Aplex.apk](https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/download/v1.0.1/Aplex.apk) | 4.00 MB (3.81 MiB) | 27 Dec 2026 |
 
-- **SHA-256:** `2d51e9ef067ca56597cf339fba3fa5de2566432a3bbd1acc713fa37703673cc0`
-- **Signing cert SHA-256 (V2 + V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
+- **SHA-256:** `7e6ab9d2d05e2888a842871995a21e6508b63b757f50f5a75d9537dc23a3439b`
+- **Signing cert SHA-256 (V3.0):** `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`
 - **Package:** `com.aplex` · **Android:** 7.0+ (`minSdk 24`)
-- **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0.2
+- **Release page:** https://github.com/thalalbinod208-cell/Aplex-Cinema/releases/tag/v1.0.28
 
-> Built with `versionCode = 46` and the same V3.0 signing key so devices on `v1.0.1` / build 45 (or earlier `v1.15.12+`) update cleanly in place without losing Watchlist, History, offline downloads, or settings. Devices coming from `v1.11.0` or earlier should uninstall the old app once before installing `v1.0.2`.
+> Built with `versionCode = 72` and the same V3.0 signing key so devices on `v1.0.2` / build 46 (or earlier `v1.15.12+`) update cleanly in place without losing Watchlist, History, offline downloads, or settings. Devices coming from `v1.11.0` or earlier should uninstall the old app once before installing `v1.0.28`.
 
 ---
 
-## ✨ What's in v1.0.2
+## ✨ What's in v1.0.28 (Complete Audit & All Fixes)
+
+- **Core, Downloader & Services:** Atomic enqueue/quota/duplicate checks, safer partial-file resume (`>= bytesDownloaded`), `attemptId` ownership guards, HTTP 206 `Content-Range` check, AES-128 `initSegmentKey` + `hasByteRange` handling, suspend-safe subtitle sidecar cleanup, `wifiOnly` background release-check scheduling, notification permission result tracking, UTF-8 boundary-safe crash log truncation, and thread-safe preference migrations.
+- **Audio Languages & Parsers:** Strictly 3 core audio choices (**Hindi**, **English**, **Original**); expanded `LANG_ALIAS_GROUPS` + `isKnownLanguageLabel` so non-language words (`Trailer`, `Video`, `The`, `Multi`, `Auto`, `1080p`) never leak into audio pills; preserved `(Original)` suffixes during dedup; `w500` posters / `w780` backdrops; `paIdentityMismatch` clears stale metadata/streams; scoped Wikimedia `User-Agent`; cookie jar domain/expiry/HTTPS matching; safer `AplexAdBlocker` heuristics and Telegram gating.
+- **Player, Detail & WebView:** Fixed NetMirror `__aplexCtrl`/quality injection, long-press `2x` speed release, `AtomicLong` CAS in `AplexPlayerBridge`, core-3 audio fallback, full `AudioFocus` duck/transient/gain handling, `ON_STOP` pause outside PiP, video-aspect clamped PiP `Rational`, `reloadPreservingPosition()` & `switchServerPreservingState()`, `volumeDragFrac` accumulator, `TrailerPlayerDialog` WebView leak/fullscreen fix, and per-episode download state (progress/cancel/play/retry) on Detail.
+- **UI, Accessibility & Cloud:** 120 Hz refresh-rate support with idle shimmer gating, hardened `UpdatePromptDialog` (cancelable checking, error display, scrollable notes, finite progress), `rememberSaveable` filters/lockout deadline, App Lock confirm PIN + reveal toggle + focus flow, centered Cloud dialogs, `48dp` touch targets & TalkBack semantics, and updated legal/FAQ text.
+- **Verified:** `172/172` Android unit tests, `15/15` Cloud Worker tests, `lintRelease` `0` errors (`200` warnings, `0` hints), signed R8 release APK (`-dontoptimize` retained, cert SHA-256 verified).
+
+### Previous Highlights (v1.0.2)
 
 | Feature | Description |
 |---------|-------------|
@@ -55,7 +64,7 @@
 - **User-data security hardening** — on-device crash logs (`last_crash.txt`) redact Bearer tokens, session cookies, database URIs, emails, and sensitive query parameters before saving; SAF local JSON backup imports are bounded to `4 MB` with recognized-section & URL validation; non-finite numeric settings (`NaN`/`Infinity`) are rejected; LWW sync timestamps are clamped against future-clock tampering; background extractors & own-HLS WebViews block third-party cookies; `Referer`/`Origin` headers are stripped on cleartext HTTP hops; stylesheets/fonts match ad-path patterns
 - **Encrypted cloud session marker** — fail-closed Android Keystore **AES-256-GCM** encryption (`encryptStrict`), with volatile-memory fallback instead of plaintext disk writes if OEM Keystore fails; Firebase Authentication persists user identity strictly for on-device Google Sign-In (zero Firebase Analytics/Crashlytics upload)
 - **Privacy & Security controls** — 4-digit PIN App Lock (`v3$` salted PBKDF2-HMAC-SHA256 at 210,000 iterations with JCA fallback and persistent brute-force lockout + Change PIN flow), Screen Privacy (`FLAG_SECURE`), mature-content filter, and on-device privacy-safe crash log
-- **Hardened Cloud API (`aplex-api`)** — parameterized Neon Postgres queries scoped per authenticated user with composite user/updated-at indexes, atomic `pg_advisory_xact_lock` quota enforcement, `SESSION_TOKEN_RE` cookie extraction + SHA-256 session cache purged on sign-out/account deletion, CSRF origin + `X-Aplex-Client: android` enforcement, strict CORS, rate limiting, security headers (`nosniff`, `no-store`, `no-referrer`, `X-Frame-Options: DENY`), and `authBaseUrl` removed from public `/api/config`
+- **Hardened Cloud API (`aplex-api`)** — parameterized Neon Postgres queries scoped per authenticated user with composite user/updated-at indexes, atomic `pg_advisory_xact_lock` quota enforcement, `SESSION_TOKEN_RE` cookie extraction + SHA-256 session cache purged on sign-out/account deletion, CSRF origin + `X-Aplex-Client: android` enforcement, strict CORS, rate limiting, security headers (`nosniff`, `no-store`, `no-referrer`, `X-Frame-Options: DENY`), and `authBaseUrl` removed from public `/api/config` *(Note: 30 Dec 2026 Worker hardening changes await deployment via `wrangler deploy` from PC)*
 - **Safe URL, DNS & WebView guards** — HTTPS enforced (cleartext only for `*.cloudfront.net` / `*.akamaized.net` media CDNs), `SafePublicDns` DNS-rebinding protection across OkHttp clients, file/content access disabled on WebViews, Safe Browsing enabled, private/loopback/reserved/credentialed URLs blocked
 - **Permissions:**
   - `INTERNET` & `ACCESS_NETWORK_STATE` — catalog browsing, streaming, updates, optional cloud sync

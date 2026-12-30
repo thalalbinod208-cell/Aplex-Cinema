@@ -1049,3 +1049,100 @@ Why the player offered only Japanese:
   28dp down / 26dp, misaligned with the bookmark button. It now mirrors the
   poster-card bookmark exactly (48dp hit area, 6dp padding, 28dp circle,
   centered icon) on the TopEnd corner — both buttons share one top line.
+- Detail speed/metadata, Settings Google Profile header, Doraemon audio fix,
+  strict 3-language setup & A-Z full-stack pass (v1.0.27, build 71):
+  * Strict 3-language audio contract (`Hindi` default first -> `English` ->
+    `Original`) unified across `PlaybackUrl`, `AplexPreferences` (auto-heals
+    legacy `"japanese"` / `""` to `"hindi"`), `NetMirrorParser`,
+    `HdPlay4uRepository`, `AplexViewModel`, Settings `Default Audio Language`
+    (removed `Auto`), Detail `Audio & Languages`, and Player HUD (`Hindi·3` /
+    `EN·3` / `ORI·3`).
+  * Doraemon S01E01 root-cause fix (live-verified `mdhd` = `eng` on the `22:30`
+    Hindi MP4): `resolvePlayerAudioChoices` trusts single-stream server
+    language over mislabeled single-track container tags, canonicalizes ISO
+    codes (`eng`/`hin`/`jpn`), prevents duplicate URLs, drops unplayable
+    metadata-only rows on direct streams, and auto-resumes at the current
+    timestamp when switching audio/quality servers.
+  * Detail page metadata & cast photos: added Stage-1 `detailMetaCache`,
+    disk-backed 4-source live-streaming cast-photo resolver (Wikipedia ->
+    TVmaze -> AniList -> Wikidata), rich NetMirror metadata (Director,
+    Duration, Seasons, `ALL` cert, Score, Genres, episode stills/runtime), and
+    `TrailerPlayerDialog` cutout/navigation-bar padding.
+  * Settings expandable Google Profile header: real Google profile photo +
+    display name + email/sync subtitle; tap expands all 8 cloud rows.
+  * Cloud profile deletion: added `DELETE /api/profiles/:id` in
+    `cloud-backend/worker/src/index.mjs` (+ test), `AplexCloud.deleteProfile`,
+    `AplexViewModel.cloudDeleteProfile`, and delete icon button in Settings
+    (note: Cloudflare Worker requires deployment from a PC since `wrangler` is
+    unsupported on `android-arm64`).
+  * A-Z hygiene: aligned `aplexLangGroupCtrl`, cleared stale
+    `"Connecting stream…"` snackbar on `openPlayer`, fixed `playNextEpisode`
+    resume URL & language refresh, cleared stale cloud lists on Delete account,
+    and removed unused `finalFile` in `AplexDownloader`.
+  * Verified: Cloud Worker `12/12` pass, Android unit tests `166/166` pass,
+    `lintRelease` `0` errors (`202` warnings, `1` hint), `apksigner` V2+V3
+    (`61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`),
+    R8 `-dontoptimize` kept intact.
+- 120 fps lag fix, branded loading/icon polish & Settings/Help cleanup
+  (v1.0.28, build 72):
+  * High refresh rate: `MainActivity.enableHighRefreshRate()` selects the
+    highest supported `Display.Mode` refresh rate (`90/120/144 Hz`) at the
+    device's native resolution.
+  * Idle 120Hz Choreographer churn killed: gated `rememberShimmerPhaseState`
+    with `active` across Home, Search, Detail, Watchlist, and History so
+    `rememberInfiniteTransition` stops ticking when loaded/idle; removed
+    per-item infinite `AplexLoadingOrb` loops in `FeaturedHeroCarousel` (x2),
+    Detail Cast row, Detail `EpisodeRow` thumbnails, Search suggestions, and
+    Downloads thumbnails; removed duplicate root `uiState` collector in
+    `AplexApp.kt`; added `contentType` recycling across Home, Detail, and
+    History lazy grids/rows.
+  * Missing icons & branded progress ring: replaced plain Material
+    `CircularProgressIndicator` in Detail Hero Download button with a custom
+    determinate amber `Canvas` ring; added icons to `Saved Titles` (Watchlist)
+    and `All History` (History).
+  * Settings & Help cleanup per user screenshots: removed `Default Audio
+    Language` picker from Settings (Hindi remains automatic default; switch
+    `Hindi · English · Original` on Detail/Player), removed `Cloud profiles`
+    row & dialog branch (Google ID name/photo stay in header), combined
+    `Playback & Data - Default Quality` into a single centered header line
+    (`maxLines = 1`), centered all Cloud dialogs (`Notifications`,
+    `Cloud backups`, `Active devices`, `Delete account`) including `Back up now`
+    and action buttons, and removed the `What's New` changelog section from
+    `HelpDialog`.
+- Full 62-file audit & all-fixes release verification (v1.0.28, build 72,
+  30 Dec 2026):
+  * Core/Local/Services: atomic `AplexDownloader` enqueue/quota/resume guards,
+    `attemptId` ownership, HTTP 206 `Content-Range` check, AES-128
+    `initSegmentKey` + `hasByteRange`, suspend-safe `.vtt` cleanup,
+    `wifiOnly` release-check scheduling, notification return flags, UTF-8
+    boundary-safe crash log truncation, thread-safe `AplexPreferences`.
+  * Parsers/Remote/Cloud: strictly 3 core audio choices (`Hindi`, `English`,
+    `Original`), `PlaybackUrl.isKnownLanguageLabel` + expanded
+    `LANG_ALIAS_GROUPS` (blocks `Trailer`/`Video`/`The`/`Multi`/`Auto`),
+    `(Original)` dedup preservation, `paIdentityMismatch` clearing stale
+    metadata/streams, `w500` posters / `w780` backdrops, scoped Wikimedia UA,
+    cookie jar expiry/match/HTTPS checks, `AplexAdBlocker` heuristics +
+    Telegram gating, `HlsPlaylistParser` anchored `BANDWIDTH_REGEX`,
+    `SmartSearchCorrector` 2-letter word safety, `AplexTasteAi` stopwords,
+    `SubtitleParser` exact header checks, `UpdateChecker` case-insensitive
+    `v`/`V` tags, and Worker JSON depth cap (`>32` → `400`), multi-token
+    account-delete cache purge, and 15s unknown-`kid` JWKS cooldown.
+  * ViewModel/Player/Detail/UI: fixed NetMirror `__aplexCtrl`/quality
+    injection, long-press `2x` speed release, `AtomicLong` CAS in
+    `AplexPlayerBridge`, `AudioFocus` duck/transient/gain, `ON_STOP` pause
+    outside PiP, video-aspect clamped PiP `Rational`,
+    `reloadPreservingPosition()` & `switchServerPreservingState()`,
+    `TrailerPlayerDialog` leak/fullscreen fix, per-episode download state,
+    `UpdatePromptDialog` error/cancel/scroll, filter-only `"Clear Filters"`,
+    48dp touch targets & TalkBack semantics, App Lock confirm PIN/reveal/focus,
+    `rememberSaveable` filters & lockout deadline, updated FAQ/Legal text.
+  * Verified: Cloud Worker `15/15` pass, Android unit tests `172/172` pass
+    (0 failures, 0 errors, 0 skipped), `lintRelease` `0` errors (`200`
+    warnings, `0` hints), `assembleRelease` R8 (`-dontoptimize` retained),
+    `apksigner` V3.0 SHA-256
+    `61963165291410aef12f831c20fcd75169db8ac7d11ffc1d11bbfd305786de32`,
+    APK SHA-256
+    `7e6ab9d2d05e2888a842871995a21e6508b63b757f50f5a75d9537dc23a3439b`
+    (`5,470,162` bytes).
+  * Note: Cloud Worker changes live locally and require `wrangler deploy`
+    from a PC (unsupported on `android-arm64`).
